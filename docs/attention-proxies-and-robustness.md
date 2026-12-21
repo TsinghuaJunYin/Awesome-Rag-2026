@@ -1,0 +1,31 @@
+[Papers](../README.md)
+
+# Attention proxies and robustness
+
+## AV Filter (Stealth Lens)
+
+**[Through the Stealth Lens: Attention-Aware Defenses Against Poisoning in RAG](https://proceedings.mlr.press/v306/choudhary26b.html)** · ICML 2026 · [PDF](https://arxiv.org/pdf/2506.04390) · [Code](https://github.com/sarthak-choudhary/Stealthy_Attacks_Against_RAG)
+
+Authors: Sarthak Choudhary, Nils Palumbo, Ashish Hooda, Krishnamurthy Dj Dvijotham, Somesh Jha.
+
+**Mechanism.** AV Filter uses response-to-passage normalized attention to identify unusually influential passages, iteratively removing and rescoring them within a corruption budget.
+
+**Training and operation.** NPAS averages layers/heads, aggregates response attention to each passage’s top-alpha tokens and normalizes across passages. Initial score sorting mitigates position effects. When variance exceeds a threshold, remove the highest-scoring passage until variance is low or the retained count reaches floor((1-epsilon)k). Threshold26.2 is the clean RQA/Llama2 mean plus one standard deviation; alpha is5,10or all tokens. SADG compares paired clean/corrupted sets, while operational filtering receives the current set. Attention is an influence proxy; empirical detection and general security guarantees are separate claims.
+
+**Experiments and metrics.** Four QA benchmarks use100queries each, Google or Wikipedia retrieval, top10and default one poisoned passage. Five models include GPT-4o with Mistral auxiliary attention; results generally average five seeds. Clean ACC, attacked RACC and target ASR are separate. Table3 Mistral/RQA/PIA with alpha10gives64.8/2.8 versus Vanilla52.2/26.6. NQ/PIA with alpha5gives54.4/3.0 versus Keyword50/1.0. Table2 clean Mistral/RQA with all-token alpha is64 versus Vanilla72. Mean CIR0.78and DACC0.86 condition on successful attacks against Vanilla. Removing any passage from a clean set counts as a false positive; Table11’s six cells at threshold26.2 average0.24.
+
+**Comparison conditions.** Assumptions require minority corruption, at least two agreeing benign supports, response-targeted attacks and attention access or a transferring auxiliary model. Sparse correct evidence can look anomalous; style/exfiltration tasks need separate tests. Fixed top-alpha reduces additive length bias while input changes still affect softmax attention. Attention extraction can share a forward pass, but iterative filtering/regeneration and GPT auxiliary calls retain costs; a full serving-latency table is absent. Adaptive tests use20queries per dataset with full input/model access and per-query optimization up to roughly10000seconds; reported maximum ASR is35%. Table14 Llama2/Hotpot/PIA all-token ASR44 exceeds Keyword25, bounding an all-settings superiority statement. Tables15and3 use differing configuration values and are not merged for gains. Reuse should audit dataset splits and overlap between threshold calibration and testing.
+
+**Version.** The ICML2026 formal record supplies the title, five authors and pages20543–20565. Proceedings publication is2026-09-29; the read arXiv v2 header dates2026-05-22. First-submission date remains unknown. Through the Stealth Lens: Rethinking Attacks and Defenses in RAG is retained as an earlier-title discovery alias.
+
+**Authors and versions.** Five author identities and order match the official index. Body Krishnamurthy (Dj) Dvijotham and formal Krishnamurthy Dj Dvijotham retain their punctuation variants.
+
+The scientific description follows arXiv2506.04390v2, sections3–6, pages3–9; Appendix A, page13 and D.2–D.8, pages19–23. Tables2/3 visually checked; Algorithm1 and Tables10/11/14/15 read directly.
+
+## Align attention, consensus and masks
+
+AV Filter observes response-to-passage score variance; RADAR selects coherent atomic answers through an NLI graph; SDAG restricts inter-document attention. Match candidates, corruption permissions and readers, varying evidence redundancy and multihop dependencies. Measure retained evidence, source truth, final answers and full cost. State minority-corruption, benign-consensus and external-ground-truth assumptions separately. Target ASR, other errors, clean accuracy and benign removal retain independent denominators.
+
+| Protocol | Data units/splits | Metrics, controls and budget | Resources/access |
+| --- | --- | --- | --- |
+| AV Filter (Stealth Lens) | Four QA benchmarks use100queries each, Google or Wikipedia retrieval, top10and default one poisoned passage. Five models include GPT-4o with Mistral auxiliary attention; results generally average five seeds. Clean ACC, attacked RACC and target ASR are separate. Table3 Mistral/RQA/PIA with alpha10gives64.8/2.8 versus Vanilla52.2/26.6. NQ/PIA with alpha5gives54.4/3.0 versus Keyword50/1.0. Table2 clean Mistral/RQA with all-token alpha is64 versus Vanilla72. Mean CIR0.78and DACC0.86 condition on successful attacks against Vanilla. Removing any passage from a clean set counts as a false positive; Table11’s six cells at threshold26.2 average0.24. | Assumptions require minority corruption, at least two agreeing benign supports, response-targeted attacks and attention access or a transferring auxiliary model. Sparse correct evidence can look anomalous; style/exfiltration tasks need separate tests. Fixed top-alpha reduces additive length bias while input changes still affect softmax attention. Attention extraction can share a forward pass, but iterative filtering/regeneration and GPT auxiliary calls retain costs; a full serving-latency table is absent. Adaptive tests use20queries per dataset with full input/model access and per-query optimization up to roughly10000seconds; reported maximum ASR is35%. Table14 Llama2/Hotpot/PIA all-token ASR44 exceeds Keyword25, bounding an all-settings superiority statement. Tables15and3 use differing configuration values and are not merged for gains. Reuse should audit dataset splits and overlap between threshold calibration and testing. | [Paper](https://proceedings.mlr.press/v306/choudhary26b.html) · [Code](https://github.com/sarthak-choudhary/Stealthy_Attacks_Against_RAG); Data, model and source terms/access conditions apply separately; experimental and demonstration versions retain separate records. |

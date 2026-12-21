@@ -1,0 +1,31 @@
+[Papers](../README.md)
+
+# Asynchronous speech retrieval
+
+## MoshiRAG
+
+**[MoshiRAG: Asynchronous Knowledge Retrieval for Full-Duplex Speech Language Models](https://proceedings.mlr.press/v306/chien26b.html)** · ICML 2026 · [PDF](https://raw.githubusercontent.com/mlresearch/v306/main/assets/chien26b/chien26b.pdf) · [Code](https://github.com/kyutai-labs/moshi-rag)
+
+Authors: Chung-Ming Chien, Manu Orsini, Eugene Kharitonov, Neil Zeghidour, Karen Livescu, Alexandre Défossez.
+
+**Mechanism.** MoshiRAG predicts retrieval triggers during full-duplex speech generation,asynchronously obtains reference text and streams it into model inputs. It uses the interval between response onset and informative keywords to incorporate external knowledge.
+
+**Training and operation.** A7B Moshi and1B streaming ASR form the front end; retrieval uses Gemma3-27B or web search. After a trigger,ASR receives.5seconds to complete transcription. Frozen ARC-Encoder compresses references4times,a trainable projection adds them to12.5Hz temporal inputs. Other Moshi parameters fine-tune for100000updates/lr2e-6/batch32,reference dropout.2; training retrieval delays depend on lead duration. Three multi-turn styles plus single-turn data total1901376conversations/47770hours:476810/474457/478573/471536conversations and12381/14030/19405/1954hours. QA topics use training splits; validation conversations derive from validation questions. Audit source-question duplication across styles.
+
+**Experiments and metrics.** Main Table1 Gemma-backend response accuracy on LlamaQ/WebQ/TriviaQA/HaluEval is80.3/67.2/69.6/36.3%,versus vanilla62.3/26.6/22.8/10.5%. HaluEval reference42.0% differs from response36.3%; evaluation synthesizes the first1000QA questions. TTFAT/KD/E2EKD are0/3.1/3.1seconds,versus0/2.1/2.1; TTFAT excludes codec-to-waveform conversion. The front end uses one H100 and local Gemma another GPU. Non-Gemma experiments assume uniform1.5-second retrieval,leaving online tail latency unmeasured. GSM8K gives vanilla2.1%,default33.9%,summarized references51.2%. Full-Duplex-Bench interruption GPT score3.75versus.77 coexists with latency1.02versus.26seconds.
+
+**Comparison conditions.** The two-second target and observed latency distribution remain separate. Appendix accuracy drops above1.5-second retrieval; the current repository describes sensitivity above3seconds,retaining version/deployment conditions. Equation2 calls fr a rate in Hz but uses d/fr for a step offset; its units need clarification. Describe injection at actual return time. Table5 NQ validation-hour rows208+240+324+10sum to782,while the printed total is882; retain this discrepancy. Main and appendix Gemma-scored WebQ/Trivia results differ and are not pooled. Reference and response accuracy remain separate. Conservative turn-taking and interruption quality/latency trade off; all interaction metrics do not improve uniformly. Topic/test/pretraining overlap,repeat seeds and realistic multi-turn retrieval evaluation need provenance. Synthetic speech/voices are not real user samples; model/data licenses remain separate.
+
+**Version.** arXiv metadata dates first submission2026-04-14,followed by April17/May12versions. The read24-page formal PDF leaves revision date unstated; proceedings publication2026-09-29 is separate. Different bodies are not asserted byte-identical.
+
+**Authors and versions.** Six ordered first-page author identities match the formal volume. D´efossez/formal Défossez is a print-encoding variant,not a name change. The author inference wrapper/reference encoder service are located at a fixed commit.
+
+The scientific description follows Formal PDF sections3–5,pages3–8; Appendices A/B/C,pages12–16 and relevant prompts. Main Table1/data Tables4–5 visually checked with targeted latency/data/scoring searches. Author pinned inference wrapper/reference-encoder service read statically only.
+
+## Compare temporal windows and information channels in spoken retrieval
+
+MoshiRAG streams references into speech that has not yet been delivered; Stream RAG overlaps tool use with speech generation. Match ASR,backend,reference length and hardware,reporting trigger success,reference accuracy,response accuracy,first audio and key-content time separately. Sweep real latency distributions to test late evidence. Synthetic single-turn QA,prerecorded interruption tests and real multi-turn dialogue retain separate evaluations.
+
+| Protocol | Data units/splits | Metrics, controls and budget | Resources/access |
+| --- | --- | --- | --- |
+| MoshiRAG | Main Table1 Gemma-backend response accuracy on LlamaQ/WebQ/TriviaQA/HaluEval is80.3/67.2/69.6/36.3%,versus vanilla62.3/26.6/22.8/10.5%. HaluEval reference42.0% differs from response36.3%; evaluation synthesizes the first1000QA questions. TTFAT/KD/E2EKD are0/3.1/3.1seconds,versus0/2.1/2.1; TTFAT excludes codec-to-waveform conversion. The front end uses one H100 and local Gemma another GPU. Non-Gemma experiments assume uniform1.5-second retrieval,leaving online tail latency unmeasured. GSM8K gives vanilla2.1%,default33.9%,summarized references51.2%. Full-Duplex-Bench interruption GPT score3.75versus.77 coexists with latency1.02versus.26seconds. | The two-second target and observed latency distribution remain separate. Appendix accuracy drops above1.5-second retrieval; the current repository describes sensitivity above3seconds,retaining version/deployment conditions. Equation2 calls fr a rate in Hz but uses d/fr for a step offset; its units need clarification. Describe injection at actual return time. Table5 NQ validation-hour rows208+240+324+10sum to782,while the printed total is882; retain this discrepancy. Main and appendix Gemma-scored WebQ/Trivia results differ and are not pooled. Reference and response accuracy remain separate. Conservative turn-taking and interruption quality/latency trade off; all interaction metrics do not improve uniformly. Topic/test/pretraining overlap,repeat seeds and realistic multi-turn retrieval evaluation need provenance. Synthetic speech/voices are not real user samples; model/data licenses remain separate. | [Paper](https://proceedings.mlr.press/v306/chien26b.html) · [Code](https://github.com/kyutai-labs/moshi-rag); Data, model and source terms/access conditions apply separately; experimental and demonstration versions retain separate records. |
