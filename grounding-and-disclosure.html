@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>grounding-and-disclosure</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="grounding-verification-and-disclosure-measure-different-objects">Grounding, verification and disclosure measure different objects</h1>
+<p>Evidence availability, answer correctness, semantic consistency, executable tools and limited knowledge disclosure need separate tests. These six studies intervene before generation, during evidence use or after output, with distinct risk and utility measures.</p>
+<table>
+<thead>
+<tr>
+  <th>Work and scientific body</th>
+  <th>Mechanism and target</th>
+  <th>Main experimental support</th>
+  <th>Interpretation conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://arxiv.org/abs/2608.07006v1">ECF</a>, sections 3–5/Appendices E/F</td>
+  <td>First-step answer-block entropy and geometry-matched blank controls select visual companion evidence; retain top-one and at most two images</td>
+  <td>Three DLMs by five visual-QA datasets; candidate-page recall and final use separate; mean +2.62 points against each combination's best fixed top-k; crop/admission/rank/blank ablations</td>
+  <td>Low entropy can be confidently wrong; local source-region/residual assumptions are not universally validated; probing/cropping costs remain</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2605.14192v1">RAG Attribution Graph</a>, sections 3–6</td>
+  <td>Token attribution graphs from local replacement models predict correctness; layer-specific attention weights alter question/context routing</td>
+  <td>Supervised balanced correct/incorrect graphs on three datasets; 667 Mix-MuSiQue intervention examples improve 56.5% to 61.6%, or 5.1 points</td>
+  <td>Topological association does not establish a complete causal chain; balanced detection differs from deployment; correctness differs from faithfulness; white-box construction costs remain</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/13d08d8dee96cacff8ccac07d512bf2e-Abstract-Conference.html">Aria</a>, sections 3–4/Appendix C</td>
+  <td>Mathlib retrieval and dependency graphs synthesize Lean statements; compilation and terminology-grounded model checks are layered</td>
+  <td>ProofNet compilation 91.6% versus Final 68.5%; six of fourteen conjectures manually checked; checker calibration uses 69 items and two experts</td>
+  <td>Formalizing a conjecture does not prove it; sorry can compile; semantic checks have false positives and also define the Final metric</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/fef3866b639fd798066e38d2bc6dbbee-Abstract-Conference.html">M2R</a>, sections 3–5</td>
+  <td>Macro retrieval saves key/value evidence; micro lookup moves it near output; GRPO learns calls/saving</td>
+  <td>Four multi-hop QA datasets and concatenated Hotpot two/three-question tests; single-injection ablation changes 24.12 to 23.38 EM; calls/tool-inclusive time separate</td>
+  <td>Multi-hop QA is distinct from open long-form fact verification; saving rewards use gold answers; consistent memory/output can share errors; lookup still needs policy calls</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e54a9889f1048526365ed8fb56c8c8cd-Abstract-Conference.html">Tool-REX</a>, sections 2–4</td>
+  <td>Query-independent, source-supported documentation expansion trains embeddings/binary-logit reranking</td>
+  <td>7,615 tasks/43,215 tools; 50k/200k training pairs; three metrics, unexpanded training controls and Code/Customized category-OOD tests</td>
+  <td>Retrieval does not establish execution; 100 human checks cover revised samples; recall can decrease for some models</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2974844555dc383ea16c5f35833c7a57-Abstract-Conference.html">Silent Leaks/IKEA</a>, sections 2–4/Appendices C/D</td>
+  <td>Ordinary-looking black-box queries accumulate semantic knowledge beyond malicious-input/verbatim-output filters</td>
+  <td>Two LLMs/two embedders, five domains and 256 queries; extraction efficiency, accepted responses, lexical/semantic overlap and surrogate QA are separate</td>
+  <td>ASR is not whole-corpus disclosure; paraphrases and usable knowledge differ from verbatim recovery; selected defenses do not establish universal DP failure</td>
+</tr>
+</tbody>
+</table>
+<h2 id="three-distinctions-in-the-evidence-chain">Three distinctions in the evidence chain</h2>
+<p>Selection signals and validation outcomes differ. ECF's entropy change is an admission proxy connected to first-step sampling risk under local assumptions. Without those assumptions it is not a factual certificate. The attribution-graph classifier uses correct/incorrect labels, unlike an unlabeled confidence signal. Signal source, labels, threshold selection and error distribution are all evaluation inputs.</p>
+<p>Grounded generation and semantic proof differ. M2R brings stored content near output, with ablations supporting micro lookup, while permitting a shared stored/output error. Aria's Lean compiler rejects syntax/type mistakes; semantic fidelity additionally depends on definitions, LLM checks and limited expert review. A formal conjecture does not require a proof of its truth. Correctness, source consistency and rule satisfaction retain separate denominators.</p>
+<p>Improved usability and restricted disclosure may concern the same system. Tool-REX makes tool descriptions more retrievable; source support and actual execution remain validation targets. Silent Leaks shows why malicious-prompt detection and verbatim overlap alone underdescribe cumulative disclosure through accepted queries. Evaluate that risk alongside ordinary-user utility rather than substituting refusal rate or similarity.</p>
+<h2 id="versions-and-statistical-interpretation">Versions and statistical interpretation</h2>
+<p>Tool-REX section 2.3 mentions removing when-to-use, while subsequent text and section 2.4 remove example usage and retain four other fields. The latter defines the final interface here, with the inconsistency retained. Earlier Tool-DE and formal Tool-REX count once. Aria's abnormal formal name fields are kept separate from its PDF authors. M2R's first arXiv date follows the record, not the identifier prefix.</p>
+<p>ECF does not win all fifteen model/dataset combinations, and M2R-3B's Bamboogle judge result is below ReSearch. Means should accompany task-specific failure conditions. The attribution intervention's approximately 9% improvement is relative; the absolute movement is 56.5% to 61.6%. The <a href="data/papers.json">structured records</a> retain versions, datasets, implementation status and scientific reading locations; the <a href="README.html">catalogue</a> gives compact navigation.</p>
+</main></body></html>

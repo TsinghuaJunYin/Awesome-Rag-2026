@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awesome Retrieval-Augmented Generation</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><h1 id="awesome-retrieval-augmented-generation">Awesome Retrieval-Augmented Generation</h1>
+<p>A research catalogue of retrieval-augmented generation, author implementations and evaluation resources. The analysis distinguishes evidence selection, search control, representations, serving cost and factual support.</p>
+<p><a href="paper-notes.html">Methods and protocols</a> · <a href="protocol-comparison.html">Method comparison</a> · <a href="benchmarks.html">Datasets and metrics</a> · <a href="development.html">Development</a> · <a href="graph-navigation-and-composition.html">Graph structures</a> · <a href="privacy-and-dynamics.html">Privacy and dynamics</a> · <a href="compression-routing-and-credit.html">Compression and credit</a> · <a href="cache-validity-and-privacy.html">Cache and privacy</a> · <a href="diffusion-and-joint-execution.html">Diffusion and joint execution</a> · <a href="structure-and-visual-interfaces.html">Visual/graph interfaces</a> · <a href="selection-and-credit.html">Selection and credit</a> · <a href="grounding-and-disclosure.html">Grounding/disclosure</a> · <a href="evolution-and-video.html">Index/video updates</a> · <a href="evidence-context-and-transfer.html">Evidence and transfer</a> · <a href="faithfulness-and-control.html">Faithfulness/control</a> · <a href="benchmark-protocols.html">Data protocols</a> · <a href="control-map.html">Control map</a> · <a href="timeline.html">Timeline</a> · <a href="evidence-links-and-recovery.html">Evidence recovery</a> · <a href="feedback-and-evaluation.html">Feedback</a> · <a href="knowledge-units-and-verification.html">Knowledge units</a> · <a href="comparisons.html">Comparisons</a> · <a href="research-questions.html">Research questions</a> · <a href="implementation.html">Author implementations</a> · <a href="resources.html">Resources</a> · <a href="data/papers.json">JSON</a> · <a href="data/papers.csv">CSV</a></p>
+<figure class="paper-figure paper-hero"><p class="figure-image"><a href="assets/figures/sara-fig-02.png"><img alt="Text and compressed vectors enter the answering model together" decoding="async" height="584" loading="eager" src="assets/figures/sara-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>Text and compressed vectors enter the answering model together.</strong> SARA organizes retrieval, compression, evidence reranking and answering around a mixed context: selected text retains detail, while compressed vectors extend evidence coverage.</p>
+<p class="figure-credit">Figure 2 · Yiqiao Jin et al. · <a href="https://aclanthology.org/2026.acl-long.661/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<p><strong>Research resources:</strong> <a href="#data-and-metrics">Data and metrics</a> · <a href="#code-and-data">Author code and implementations</a> · <a href="docs/figure-credits.md">Figure credits</a></p>
+<h2 id="news">News</h2>
+<ul>
+<li><strong>2026-12-09</strong>: Added revision-specific interfaces for draft retrieval, citation-language probes, boundary filtering, preference memory and conflict retrieval, distinguishing dispatch, scoring and service calls. Added proceedings/body byline variants. <a href="implementation-interfaces.html">Implementation interfaces</a> · <a href="authors-and-versions.html">Authors and versions</a>.</li>
+<li><strong>2026-12-09</strong>: Added MoshiRAG full-duplex asynchronous retrieval,distinguishing response-onset/keyword latency,reference/response accuracy,synthetic conversations/hours and pinned inference-wrapper/reference-encoder interfaces. <a href="asynchronous-speech-retrieval.html">Asynchronous speech retrieval</a>.</li>
+<li><strong>2026-12-09</strong>: Added Binary RAR training-time whole-response contradiction rewards and MA-RAG inference-time conflict retrieval,retaining evidence coverage,reward noise,abstention,candidate agreement and full-pipeline budgets. <a href="reward-verification-and-conflict-retrieval.html">Reward verification and conflict retrieval</a>.</li>
+<li><strong>2026-12-09</strong>: Added P3A/P2A reranker-aware security evaluation, separating benign reranker training,targeted-answer ASR,malicious-document retrieval F1,character edits and defense response costs. <a href="reranking-and-security-protocols.html">Reranking and security protocols</a>.</li>
+<li><strong>2026-12-09</strong>: Added ExpWeaver per-step latent-experience retrieval and fixed-query set aggregation, retaining small-task splits, training/bank permissions, gated scaling and token-versus-wall-clock cost boundaries. <a href="latent-experience-and-retrieval-costs.html">Latent experience and retrieval costs</a>.</li>
+<li><strong>2026-12-09</strong>: Added controlled citation-language probes from Linguistic Nepotism and preference-based storage admission from EPIC. Comparisons preserve query/statement/language units, source-pool versus indexed-chunk scale, and retrieval/generation/device-construction cost boundaries. <a href="preferences-and-citation-language.html">Preferences and citation language</a>.</li>
+<li><strong>2026-12-09</strong>: Added AV Filter attention-based pruning with minority-corruption/redundancy assumptions and conditional detection denominators. Completed the English specialist essays and73revision-linked source entries. <a href="attention-proxies-and-robustness.html">Attention proxies and robustness</a>.</li>
+<li><strong>2026-12-09</strong>: Added METEORA rationale selection and RADAR dynamic defense, comparing evidence volume, attack rank, retrieval year and per-document generation cost. Expanded complete English treatments of evidence recovery, feedback evaluation and verifiable knowledge units. <a href="rationale-selection-and-dynamic-defense.html">Rationale selection and dynamic defense</a>.</li>
+<li><strong>2026-12-09</strong>: Added VideoTrace-R1 index verification, CausalRAG2 inter-module gates and VimRAG multimodal state graphs. Comparisons separate frozen-host/training modes, logical paths/source truth and trajectory rewards/graph masks, alongside expanded protocols and chronology. <a href="ordered-evidence-and-memory-graphs.html">Ordered evidence and graph memory</a>.</li>
+<li><strong>2026-12-09</strong>: Added MAD-RAG dual-question attention-output mixing with separate oracle-context, real-CLIP-retrieval, regression and per-sample inference-cost comparisons. Expanded bilingual protocols for evidence conversion, retrieval control and classic methods. <a href="visual-grounding-context-control.html">Visual grounding and context</a>.</li>
+<li><strong>2026-12-09</strong>: Added HGMem online hypergraph memory, BAR-RAG training-time boundary selection and LazyAttention deferred positional encoding. Comparisons distinguish task memory, generator adaptation and cross-request physical-cache reuse. <a href="working-memory-training-and-cache-reuse.html">Memory, training and caching</a>.</li>
+<li><strong>2026-12-09</strong>: Added CORE-RAG text compression, SeRAG vector hierarchies and ProphetKV query-guided recomputation. Summary retention, indexing tokens and KV recomputation use separate denominators, with quality, construction, retrieval and TTFT compared explicitly. <a href="efficiency-interface-and-budget.html">Interfaces and budgets</a>.</li>
+<li><strong>2026-12-09</strong>: Added SARDI draft-guided diffusion retrieval and JADE joint planning/execution, with reasoning-SFT, evidence-refresh, team-reward and cost-penalty controls. Expanded comparisons of KV agreement, evidence authorization and DP budgets. <a href="diffusion-and-joint-execution.html">Methods and protocols</a> · <a href="cache-validity-and-privacy.html">Cache and privacy</a>.</li>
+<li><strong>2026-12-09</strong>: Added GRIP token-controlled retrieval, CRAFT fixed-evidence auditing, Psi-RAG abstract trees and DeepControl training-time information control. Comparisons separate training gold access, repeated evaluations and independent questions. <a href="new-methods.html">Methods</a> · <a href="coverage.html">Coverage</a>.</li>
+<li><strong>2026-12-09</strong>: Added ten mechanism comparisons covering retrieval values, stopping, corpus operations, granularity, caching and attribution, with six explicit experimental-protocol groups.</li>
+<li><strong>2026-12-09</strong>: Cost comparisons retain FrugalRAG Appendix B.2 tokens/latency/recall and MergePRAG whole-pipeline/component times separately.</li>
+</ul>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#research-insights">Research Insights</a></li>
+<li><a href="#papers">Papers</a></li>
+<li><a href="paper-notes.html">Methods and experimental protocols</a></li>
+<li><a href="benchmarks.html">Datasets and metrics</a></li>
+<li><a href="development.html">Development</a></li>
+<li><a href="resources.html">Author resources</a></li>
+</ul>
+<h2 id="research-insights">Research Insights</h2>
+<h3 id="1-retrieval-decisions-connect-evidence-selection-knowledge-boundaries-and-stopping">1. Retrieval decisions: connect evidence selection, knowledge boundaries and stopping</h3>
+<ul>
+<li><p><strong>Action values and stopping.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/372dee09e0c3c17df69d990b4735adac-Abstract-Conference.html">Q-RAG</a> estimates action value through state–chunk embedding scores; <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ede6f43d254731152970009c172d5561-Abstract-Conference.html">FrugalRAG</a> learns when to emit FINISH. Holding the corpus, reader and top-k fixed while replacing each component separately exposes whether a gain comes from evidence selection or termination. Supporting-fact recall, final-answer quality and budget curves reveal different parts of this mechanism.</p>
+</li>
+<li><p><strong>Parametric knowledge and external retrieval.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/bdff657cb9351656c025da8e1dc538a4-Abstract-Conference.html">DeepRAG</a> separates continuation from the choice between parametric knowledge and external retrieval. Correct low-retrieval synthesized paths supervise calibration. Offline preference learning and online GRPO can be compared through knowledge-boundary metrics, the rule for discarding unsuccessful synthesis and teacher-generation cost, followed by evaluation on unseen questions.</p>
+</li>
+<li><p><strong>Composable primitives and concurrent calls.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/b61f288da3c106f65d57b0d45b470b6b-Abstract-Conference.html">Interact-RAG</a> combines exact search, semantic search, entity matching and document inclusion/exclusion under one agent. A round can execute several concurrent primitives and return consolidated context. Recording rounds, underlying calls, returned tokens and index costs makes the action interface measurable; primitive, SFT and RL ablations then isolate its contribution.</p>
+</li>
+<li><p><strong>Tentative information and committed output.</strong> <a href="https://proceedings.mlr.press/v306/junger26a.html">SARDI</a> uses a low threshold to expose tentative tokens to search and a higher threshold to commit output. A whole-answer draft can surface bridge entities early. Match reasoning SFT, top-k and total documents touched, then report final answers, early evidence recall and question latency together. The HotpotQA static-diffusion control shows why quality and speed must be checked at each operating point.</p>
+</li>
+</ul>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/autosearch-fig-02.png"><img alt="Match search depth to the question and model capability" decoding="async" height="688" loading="lazy" src="assets/figures/autosearch-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>Match search depth to the question and model capability.</strong> AutoSearch varies fixed search depth on NQ and Bamboogle and compares answer EM and over-searching across model sizes. The four panels connect task complexity, model capability and stopping points to the retrieval-control comparisons above.</p>
+<p class="figure-credit">Figure 2 · Jingbo Sun et al. · <a href="https://aclanthology.org/2026.findings-acl.1399/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h3 id="2-granularity-and-indexes-organize-evidence-around-the-task">2. Granularity and indexes: organize evidence around the task</h3>
+<ul>
+<li><p><strong>Question-dependent hierarchy selection.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/5c1ff00b27ba052039bb41531236baac-Abstract-Conference.html">SmartChunk</a> predicts a chunk-level range for each query and directly builds higher-level embeddings with a compressor. A useful comparison fixes the reader, isolates planner and compressor effects and accounts for training, hierarchy construction and online queries. Figure 3's approximately 2,000-query crossover should be recomputed for the intended models, prices and workload.</p>
+</li>
+<li><p><strong>Representation optimization within a candidate pool.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/015d6a156390d23c19d17651d60b3db6-Abstract-Conference.html">GQR</a> refines the primary query embedding using a consensus distribution over the union of two top-K lists. Ranking-level, score-level and representation-level fusion can be compared on the same candidate pool, with pool recall and NDCG reported together. Gradient-step latency and two-index storage complete the trade-off.</p>
+</li>
+<li><p><strong>Summary trees, entity bridges and navigation.</strong> <a href="https://proceedings.mlr.press/v306/zhao26bk.html">Ψ-RAG</a> combines similarity-driven abstract trees, lexical retrieval and iterative answering. Fact QA, narrative QA and summarization have different protocols; summarization disables iteration and lexical retrieval. Comparisons with <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ee1955739b91db042e659b6f782a5e79-Abstract-Conference.html">LinearRAG</a> and <a href="https://aclanthology.org/2026.findings-emnlp.172/">Corpus2Skill</a> can fix source scope, reader, evidence tokens and offline cost to isolate summary coverage, entity bridges and navigation overhead.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/hierarchical-abstract-tree-fig-02.png"><img alt="Connect abstract-tree construction to multi-granular retrieval" decoding="async" height="500" loading="lazy" src="assets/figures/hierarchical-abstract-tree-fig-02.png" width="1960"/></a></p>
+<p class="figure-caption"><strong>Connect abstract-tree construction to multi-granular retrieval.</strong> The left Ψ-RAG panel builds an abstract tree through similarity-ranked merging/collapse and summative or keyword abstractions. The right panel separates multi-granular agentic QA and document summarization. Compare construction cost, evidence granularity and the retrieval paths enabled for each task.</p>
+<p class="figure-credit">Figure 2 · Ziwen Zhao et al. · <a href="https://proceedings.mlr.press/v306/zhao26bk.html">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="3-feedback-and-joint-adaptation-locate-the-interfaces-changed-by-learning">3. Feedback and joint adaptation: locate the interfaces changed by learning</h3>
+<ul>
+<li><p><strong>Step checks and task-level credit.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/85255cf8f2d2318cc7cffd0b1bc66625-Abstract-Conference.html">HiPRAG</a> reanswers a search query independently, compares the resulting conclusion with a judge and verifies non-search steps. This supplies parsable behavioral feedback. Comparisons should retain separate search/non-search denominators, detector cost and the matched process-reward ablation. Continuing the same history after masking one retrieval would test an additional task-level credit question.</p>
+</li>
+<li><p><strong>Index rewards and graph-update masks.</strong> <a href="https://proceedings.mlr.press/v306/cao26m.html">VideoTrace-R1</a> sums four index checks into trajectory GRPO, while <a href="https://proceedings.mlr.press/v306/wang26ip.html">VimRAG</a> uses answer ancestry and references to choose update masks. Match outcome rewards, evidence-label access and sampling budgets, then remove index rewards or graph masks separately. Measure typed-claim errors, retained useful retrievals, answers and training costs; audit extracted events and graph-ancestor necessity independently.</p>
+</li>
+<li><p><strong>Evidence audits and search trajectories.</strong> <a href="https://aclanthology.org/2026.emnlp-main.1447/">CRAFT</a> fixes retrieved documents and audits plans, citation boundaries, reasoning and answers. <a href="https://aclanthology.org/2026.acl-long.196/">GRIP</a> and <a href="https://aclanthology.org/2026.findings-emnlp.52/">DeepControl</a> instead change retrieval timing, queries or evidence expansion. First fix documents to test generation grounding, then fix the generator to test search trajectories. The gold_docs field is a model declaration; support labels supervise its reward. Repeated evaluations and independent questions retain separate counts.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/faithful-post-retrieval-fig-02.png"><img alt="Map reasoning templates to four reward audits" decoding="async" height="860" loading="lazy" src="assets/figures/faithful-post-retrieval-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>Map reasoning templates to four reward audits.</strong> CRAFT retains trace variants, a structured trace, four rewards and faithfulness checks. Format, supporting-document labels, grounded reasoning and answers supply distinct signals. Hold retrieved documents fixed when comparing template and reward components.</p>
+<p class="figure-credit">Figure 2 · Yu Liu et al. · <a href="https://aclanthology.org/2026.emnlp-main.1447/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Planners, selectors and executors.</strong> <a href="https://proceedings.mlr.press/v306/chen26gh.html">JADE</a> changes two-dataset mean F1 from 41.74 to 41.13 when a selector is added to a frozen backbone, and from 57.10 to 58.24 after joint training. Fixing the planner while replacing executors, or fixing the reader while changing search, isolates interface adaptation. Team F1 propagated through GAE provides shared feedback; marginal retrieval credit requires additional intervention. Workflow collapse under joint penalties motivates measuring answers, turns, calls and actual expense together.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/jade-fig-02.png"><img alt="Train dynamic planning together with executor feedback" decoding="async" height="956" loading="lazy" src="assets/figures/jade-fig-02.png" width="1960"/></a></p>
+<p class="figure-caption"><strong>Train dynamic planning together with executor feedback.</strong> JADE unfolds multi-turn planner/executor workflows on the left and aggregates transition triplets for shared-policy updates on the right. With reader, trajectories and sampling budgets fixed, compare the interfaces changed by workflow selection, executor adaptation and joint updates.</p>
+<p class="figure-credit">Figure 2 · Yiqun Chen et al. · <a href="https://proceedings.mlr.press/v306/chen26gh.html">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="4-robustness-connect-filtering-mechanisms-to-attacks-and-answers">4. Robustness: connect filtering mechanisms to attacks and answers</h3>
+<ul>
+<li><p><strong>Rationale filtering and consistency graphs.</strong> <a href="https://proceedings.mlr.press/v306/saxena26a.html">METEORA</a> selects and filters chunks with explicit rationales; <a href="https://proceedings.mlr.press/v306/chen26cw.html">RADAR</a> selects a coherent cluster of atomic answers. Fix candidate pools, attack ranks and answer models. Report benign recall/answers, detection F1 and attack success separately, including rationale, atomic-answer and verification costs. For temporal updates, audit question/event/entity/year labels and test sparse new evidence and false majorities separately.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/meteora-fig-02.png"><img alt="Carry explicit rationales through evidence selection and verification" decoding="async" height="964" loading="lazy" src="assets/figures/meteora-fig-02.png" width="1960"/></a></p>
+<p class="figure-caption"><strong>Carry explicit rationales through evidence selection and verification.</strong> METEORA organizes evidence selection and DPO-tuned rationale generation above an inference sequence of rationale generation, chunk selection, verification and answering. Compare benign evidence retention, answer quality and rationale/verification call costs together.</p>
+<p class="figure-credit">Figure 2 · Yash Saxena et al. · <a href="https://proceedings.mlr.press/v306/saxena26a.html">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Attention anomalies and contamination.</strong> <a href="https://proceedings.mlr.press/v306/choudhary26b.html">AV Filter</a> measures response-to-passage attention anomalies. Match corruption, evidence redundancy, queries and backbone; track clean removal, target attack success, other wrong answers and answer recall. Report paired-set discrimination, detection conditional on successful Vanilla attacks and operational single-set filtering separately, including iterative generation and auxiliary models.</p>
+</li>
+<li><p><strong>Verification rewards and conflict-driven evidence.</strong> <a href="https://proceedings.mlr.press/v306/chen26a.html">Binary RAR</a> uses retrieval verification for training rewards. Fix cache, verifier and reference policy, then compare verifier-assessed consistency, claim support, abstention and correct detail counts. Its exact KL optimum preserves relative probabilities inside each reward class; noisy verification and finite GRPO require utility curves. <a href="https://proceedings.mlr.press/v306/wu26ba.html">MA-RAG</a> uses inference-time candidate conflict to locate missing evidence. Fix eight documents per round while varying query count, and match generation budgets when comparing stopping/history ranking. Evaluate agreement under shared errors separately from answer correctness.</p>
+</li>
+<li><p><strong>Reranking attacks and targeted answer manipulation.</strong> <a href="https://proceedings.mlr.press/v306/yang26ap.html">P3A/P2A</a> separates reranking filters from targeted-answer manipulation. Fix J/K, insertion budget and white-box access; align benign reranker fine-tuning and question-appending normalization before comparing malicious-document retrieval F1 and first-sentence target ASR. Report clean answers, edits, construction and defense wall-clock costs separately. P2A has higher ASR in some HotpotQA/larger-K settings, so method choice depends on retrieval competition and access.</p>
+</li>
+</ul>
+<h3 id="5-evidence-representations-and-attribution-trace-information-into-answers">5. Evidence representations and attribution: trace information into answers</h3>
+<ul>
+<li><p><strong>Sentence-removal attribution and factual support.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ed67dff7cb96e7e86c4d91c0d5db49bb-Abstract-Conference.html">ARC-JSD</a> locates influential sentences through distribution changes for a fixed response and studies internal components through ablations. Applications can jointly report sentence attribution, joint multi-hop evidence and factual answer quality. The 200-example gating demonstration requires its selection rule and hallucination denominator; the 13.4% to 8.2% change accompanies factual F1 moving from 76.1 to 75.9.</p>
+</li>
+<li><p><strong>Visual cues and context placement.</strong> <a href="https://proceedings.mlr.press/v306/zhao26g.html">MAD-RAG</a> places the same question before and after retrieved text, then mixes per-layer question outputs to preserve visual cues. Fix candidates and model while comparing [I, Q, C], [I, C, Q], [I, QI, C, QC] and added mixing to separate position, repetition and internal intervention. Report oracle and real-CLIP retrieval separately, stratify previously correct/incorrect samples, and retain both LLaVA-7B OK accuracy 65.46 to 70.22 and the stated inference time 0.30 to 0.34 seconds.</p>
+</li>
+<li><p><strong>Source language, preferences and selection.</strong> <a href="https://proceedings.mlr.press/v306/ki26a.html">Linguistic Nepotism</a> probes language effects through single-token citation IDs after supplied statements; <a href="https://proceedings.mlr.press/v306/lee26u.html">EPIC</a> uses available preferences for storage admission. Fix queries, preferences, candidate support and compute, then measure source choice, retained evidence, preference following and factual answers separately. Cluster multiple statements by query and separate million-scale source pools from sampled indexes, construction and retrieval costs.</p>
+</li>
+<li><p><strong>Parametric memory and explicit text.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f7bf351cd45a377901780e90a4bc0897-Abstract-Conference.html">MergePRAG</a> injects passage KV memory at a critical FFN layer and distinguishes within-hop from across-hop merging; the plus variant also reads explicit text. Comparing pure memory with the plus variant tests their complementarity. Table 11 reports 0.712, 6.389 and 2.517 seconds for RAG, RAG-CoT and MergePRAG+, respectively, with component timing kept separate.</p>
+<p><a href="https://proceedings.mlr.press/v306/feng26i.html">ExpWeaver</a> encodes summaries as final-layer vectors and retrieves per step. Fix the experience bank and budget, then freeze selected sets, learned query u, gates and LoRA separately. Measure selection, norm drift, answers and ranking benefit. Separate training success/failure summaries from test-write permissions, including old-key re-encoding and per-step retrieval costs.</p>
+</li>
+</ul>
+<h3 id="6-quality-and-cost-report-construction-online-execution-and-useful-output">6. Quality and cost: report construction, online execution and useful output</h3>
+<ul>
+<li><p><strong>Cache reuse and progressive reading.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0c0d84e06a860e20ccd2907bff2b6339-Abstract-Conference.html">AdaCache</a> reuses KV states through different prefix matches and recomputation ratios, then processes context incrementally after one top-k retrieval. Cache warmth, request reuse and thresholds should be controlled while measuring EM, TTFT and complete answer latency. Its final-token signal from the last four layers controls prefill depth and benefits from calibration on independent questions.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/prophetkv-fig-05.png"><img alt="Select context tokens for recomputation through query attention" decoding="async" height="442" loading="lazy" src="assets/figures/prophetkv-fig-05.png" width="956"/></a></p>
+<p class="figure-caption"><strong>Select context tokens for recomputation through query attention.</strong> ProphetKV retains precomputed KV, query–key scoring, layer-information fusion, Top-K selection and partial recomputation. Record recomputation ratio, query processing and full prefill time separately, then select cache-reuse operating points alongside answer quality.</p>
+<p class="figure-credit">Figure 5 · Shihao Wang et al. · <a href="https://proceedings.mlr.press/v306/wang26y.html">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Intermediate metrics in a common task.</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/372dee09e0c3c17df69d990b4735adac-Abstract-Conference.html">Q-RAG</a> separates fact and answer EM/F1; <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ede6f43d254731152970009c172d5561-Abstract-Conference.html">FrugalRAG</a> implements both answer-hit and title recall; <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0c0d84e06a860e20ccd2907bff2b6339-Abstract-Conference.html">AdaCache</a> measures TTFT; <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/015d6a156390d23c19d17651d60b3db6-Abstract-Conference.html">GQR</a> measures visual-document ranking. A shared task can retain these intermediate quantities while adding final-answer quality, training/index cost, complete latency and domain transfer to locate where improvements arise.</p>
+</li>
+<li><p><strong>The computation components affected by compression.</strong> <a href="https://proceedings.mlr.press/v306/cui26i.html">CORE-RAG</a> reduces evidence text seen by the large reader, <a href="https://proceedings.mlr.press/v306/wei26ae.html">SeRAG</a> removes textual community summaries, and <a href="https://proceedings.mlr.press/v306/wang26y.html">ProphetKV</a> reduces recomputed KV tokens. A matched corpus/reader/question comparison can itemize compressor input/output, index updates, query expansion, recomputation and complete-answer time. CORE transfer can fall below full context, SeRAG retrieval is slower than RAPTOR, and EPIC has lower TTFT than ProphetKV in the cited cells. Named operating points expose these trade-offs.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/sara-fig-03.png"><img alt="Retain task-specific F1 under a fixed token budget" decoding="async" height="860" loading="lazy" src="assets/figures/sara-fig-03.png" width="888"/></a></p>
+<p class="figure-caption"><strong>Retain task-specific F1 under a fixed token budget.</strong> The SARA radar compares compression methods across five tasks under a512-token budget with a Mistral-7B reader. Each axis retains its original F1 scale. Preserve task-specific scales and read the plot alongside natural-language evidence and compression-vector configurations.</p>
+<p class="figure-credit">Figure 3 · Yiqiao Jin et al. · <a href="https://aclanthology.org/2026.acl-long.661/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>Speech onset and factual delivery.</strong> <a href="https://proceedings.mlr.press/v306/chien26b.html">MoshiRAG</a> separates reference arrival from informative speech onset. Fix backend/reference length, then measure first audio, keywords and retrieval tail latency. Replace ASR transcripts, reference content and encoding/injection in stages to locate information loss. Preserve the preferred metric directions for pauses, turn taking and interruptions; early speech onset and timely correct information are distinct endpoints.</p>
+</li>
+</ul>
+<span hidden id="1-evaluate-action-scoring-and-stopping-separately"></span><span hidden id="10-match-each-metric-to-the-mechanism-under-test"></span><span hidden id="11-use-separate-controls-for-fixed-evidence-auditing-and-search-policy"></span><span hidden id="12-match-tree-granularity-to-the-task"></span><span hidden id="13-set-separate-thresholds-for-speculative-retrieval-and-committed-output"></span><span hidden id="14-test-joint-adaptation-through-executor-replacement-and-module-removal"></span><span hidden id="15-match-each-compression-ratio-to-the-computing-interface"></span><span hidden id="16-separate-speech-onset-from-timely-correct-information"></span><span hidden id="2-define-the-object-measured-by-process-rewards"></span><span hidden id="3-choose-the-information-source-at-each-subquestion"></span><span hidden id="4-expose-composable-corpus-operations"></span><span hidden id="5-adapt-granularity-and-amortize-training-over-workload"></span><span hidden id="6-measure-cache-reuse-and-incremental-context-processing"></span><span hidden id="7-query-space-refinement-inherits-the-candidate-ceiling"></span><span hidden id="8-evaluate-influence-and-factual-support-separately"></span><span hidden id="9-separate-parameterized-memory-from-explicit-context"></span>
+<h2 id="data-and-metrics">Data and metrics</h2>
+<p><a href="docs/benchmarks.md">Tasks and metrics</a> · <a href="docs/benchmark-protocols.md">Data protocols</a> · <a href="docs/protocol-comparison.md">Methods and protocols</a> · <a href="docs/paper-notes.md">Per-paper experiments</a> · <a href="data/papers.json">JSON</a> · <a href="data/papers.csv">CSV</a></p>
+<p>Read comparisons by task, inputs and outputs, splits, metrics and budget; record retrieval calls, tokens and elapsed time separately alongside answer quality.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/autosearch-fig-06.png"><img alt="Track search time, actions, depth and tokens together" decoding="async" height="716" loading="lazy" src="assets/figures/autosearch-fig-06.png" width="884"/></a></p>
+<p class="figure-caption"><strong>Track search time, actions, depth and tokens together.</strong> AutoSearch training curves show search time, valid-action ratio, search depth and token length together. Compare these dimensions under the same task and training settings to examine how policy updates change online retrieval behavior and resource use.</p>
+<p class="figure-credit">Figure 6 · Jingbo Sun et al. · <a href="https://aclanthology.org/2026.findings-acl.1399/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h2 id="code-and-data">Code and data</h2>
+<p><a href="docs/implementation.md">Author implementations</a> · <a href="docs/implementation-interfaces.md">Implementation interfaces</a> · <a href="docs/resources.md">Resource entry points</a></p>
+<h2 id="papers">Papers</h2>
+<p>Technical sections use descending stated dates; classics are chronological. First submission, read version and formal proceedings dates remain separate.</p>
+<h3 id="classics-and-earlier-representatives">Classics and earlier representatives</h3>
+<ul>
+<li><p><strong>[2020-04-10 · first submission][DPR] Dense Passage Retrieval for Open-Domain Question Answering</strong> [EMNLP 2020] <a href="https://aclanthology.org/2020.emnlp-main.550/">Paper</a> · <a href="https://aclanthology.org/2020.emnlp-main.550.pdf">PDF</a> · <a href="https://github.com/facebookresearch/DPR">Code</a>
+DPR learns inner-product retrieval with separate BERT query/passage encoders, in-batch negatives and BM25 hard negatives, enabling an offline passage index.</p>
+</li>
+<li><p><strong>[2020-05-22 · first submission][RAG] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</strong> [NeurIPS 2020] <a href="https://proceedings.neurips.cc/paper/2020/hash/6b493230-Abstract.html">Paper</a> · <a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf">PDF</a> · <a href="https://github.com/huggingface/transformers">Code</a>
+RAG treats DPR-retrieved documents as latent variables and marginalizes their BART generation probabilities at sequence or token level.</p>
+</li>
+<li><p><strong>[2023-10-17 · first submission][Self-RAG] Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</strong> [ICLR 2024] <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/25f7be9694d7b32d5cc670927b8091e1-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/25f7be9694d7b32d5cc670927b8091e1-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/AkariAsai/self-rag">Code</a>
+Self-RAG learns reflection tokens for retrieval decisions and evidence/answer self-evaluation, allowing decoding-time preference control.</p>
+</li>
+<li><p><strong>[2024-01-31 · first submission][RAPTOR] RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval</strong> [ICLR 2024] <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/8a2acd174940dbca361a6398a4f9df91-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/8a2acd174940dbca361a6398a4f9df91-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/parthsarthi03/raptor">Code</a>
+RAPTOR builds a multi-level semantic tree through recursive clustering and summarization, retrieving original chunks and summaries at several granularities.</p>
+</li>
+<li><p><strong>[2024-10-14 · first submission][VisRAG] VisRAG: Vision-based Retrieval-augmented Generation on Multi-modality Documents</strong> [ICLR 2025] <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/3640a1997a4c9571cea9db2c82e1fc35-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/3640a1997a4c9571cea9db2c82e1fc35-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/OpenBMB/VisRAG">Code</a>
+VisRAG retrieves and answers from entire page images using VLM page embeddings, preserving visual information through the retrieval interface.</p>
+</li>
+<li><p><strong>[2025-01-10 · first submission][VideoRAG] VideoRAG: Retrieval-Augmented Generation over Video Corpus</strong> [Findings of ACL 2025] <a href="https://aclanthology.org/2025.findings-acl.1096/">Paper</a> · <a href="https://github.com/starsuzi/VideoRAG">Code</a>
+VideoRAG retrieves videos from a query and feeds selected frames together with transcripts to an LVLM, learning separate frame-subset scores for retrieval and generation.</p>
+</li>
+<li><p><strong>[2025-02-03 · first submission][VideoRAG] VideoRAG: Retrieval-Augmented Generation with Extreme Long-Context Videos</strong> [arXiv] <a href="https://arxiv.org/abs/2502.01549">Paper</a> · <a href="https://github.com/HKUDS/VideoRAG">Code</a>
+VideoRAG combines a textual entity graph with visual segment embeddings for long-video collections, then re-describes retrieved segments before LLM answering.</p>
+</li>
+<li><p><strong>[2025-05-28 · first submission][VRAG-RL] VRAG-RL: Empower Vision-Perception-Based RAG for Visually Rich Information Understanding via Iterative Reasoning with Reinforcement Learning</strong> [NeurIPS 2025] <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/529b876b5d87f997e98ed925a3ce9f01-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/529b876b5d87f997e98ed925a3ce9f01-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/Alibaba-NLP/VRAG">Code</a>
+VRAG-RL adds region cropping, zooming and re-encoding to search actions and trains visual evidence acquisition and multi-turn reasoning with GRPO.</p>
+</li>
+</ul>
+<h3 id="multi-step-retrieval-and-budget-control">Multi-step retrieval and budget control</h3>
+<ul>
+<li><p><strong>[2026-11-01 · first submission][EAGR] EAGR: Evidence-Guided Adaptive Graph Retrieval</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2611.01910">Paper</a> · <a href="https://arxiv.org/pdf/2611.01910v1">PDF</a>
+EAGR explores an implicit graph frontier using accumulated evidence and VectorDB metadata descriptors, keeping the graph unmaterialized.</p>
+</li>
+<li><p><strong>[2026-10 · publication month][DeepControl] Adaptive Information Control for Search-Augmented LLM Reasoning</strong> [Findings of EMNLP 2026] <a href="https://aclanthology.org/2026.findings-emnlp.52/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.52.pdf">PDF</a> · <a href="https://github.com/xiongsiheng/DeepControl">Code</a>
+DeepControl monitors novelty and task utility to control both search continuation and evidence granularity, then anneals away external intervention.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/deepcontrol-fig-03.png"><img alt="Connect information utility to search resolution and continuation" decoding="async" height="784" loading="lazy" src="assets/figures/deepcontrol-fig-03.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>Connect information utility to search resolution and continuation.</strong> DeepControl combines novelty and effectiveness into information utility, guiding evidence-expansion resolution and search continuation/stopping. The timeline retains intervention positions. Track controller messages, search/expand actions, evidence tokens and answer gains separately.</p>
+<p class="figure-credit">Figure 3 · Siheng Xiong et al. · <a href="https://aclanthology.org/2026.findings-emnlp.52/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>[2026-09-29 · proceedings publication][SARDI] Self-Augmenting Retrieval for Diffusion Language Models</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/junger26a.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/junger26a/junger26a.pdf">PDF</a> · <a href="https://github.com/pauljngr/SARDI">Code</a>
+SARDI turns partially denoised answer drafts into retrieval queries, allowing speculative bridge entities to obtain evidence before their output tokens are committed.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/sardi-fig-04.png"><img alt="Compare accuracy and throughput in the same plot" decoding="async" height="696" loading="lazy" src="assets/figures/sardi-fig-04.png" width="1960"/></a></p>
+<p class="figure-caption"><strong>Compare accuracy and throughput in the same plot.</strong> Both SARDI panels retain2WikiMultiHopQA and CofCA, tracing operating points by varying commit thresholdτc. Questions per second and answer EM remain separate axes; compare static, fixed-step and adaptive retrieval through both quality and speed.</p>
+<p class="figure-credit">Figure 4 · Paul Jünger et al. · <a href="https://proceedings.mlr.press/v306/junger26a.html">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>[2026-09-14 · first submission][CWM] CWM: Controllable White-Box Meta-Prompting for Adaptive Retrieval-Augmented Generation and Reasoning Ability</strong> [Findings of EMNLP 2026] <a href="https://aclanthology.org/2026.findings-emnlp.56/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.56.pdf">PDF</a> · <a href="https://github.com/JeongEunhye00/CWM">Code</a>
+CWM steers retrieval-module selection by perturbing retrieval-keyword embeddings according to question self-perplexity.</p>
+</li>
+<li><p><strong>[2026-07 · publication month][GRIP] Retrieval as Generation: A Unified Framework with Self-Triggered Information Planning</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-long.196/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.196.pdf">PDF</a> · <a href="https://github.com/WisdomShell/GRIP">Code</a>
+GRIP expresses retrieval triggering, query reformulation and termination through four control tokens within generation, learned with structured SFT followed by DAPO.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/grip-fig-01.png"><img alt="Express retrieval control within a unified decoding trajectory" decoding="async" height="920" loading="lazy" src="assets/figures/grip-fig-01.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>Express retrieval control within a unified decoding trajectory.</strong> GRIP uses four behavior types for supervised fine-tuning followed by reinforcement learning. Control tokens then trigger retrieval, new queries or termination within one decoding trajectory. Retain control actions, evidence and answers together when comparing supervision and search policies.</p>
+<p class="figure-credit">Figure 1 · Bo Li et al. · <a href="https://aclanthology.org/2026.acl-long.196/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>[2026-06-08 · read version][MA-RAG] From Conflict to Consensus: Boosting Medical Reasoning via Multi-Round Agentic RAG</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/wu26ba.html">Paper</a> · <a href="https://arxiv.org/pdf/2603.03292">PDF</a> · <a href="https://github.com/NJU-RL/MA-RAG">Code</a>
+MA-RAG turns semantic conflict among candidate reasoning paths into retrieval queries,then scores/ranks previous-round candidates. It alternates medical evidence updates with history-context organization for test-time reasoning.</p>
+</li>
+<li><p><strong>[2026-05-29 · first submission][Retriever Portfolios] Retriever Portfolios: A Principled Approach to Adaptive RAG</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/stouras26a.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/stouras26a/stouras26a.pdf">PDF</a>
+Retriever portfolios select a small complementary set of retrieval configurations and route each query to a subset.</p>
+</li>
+<li><p><strong>[2026-04-22 · first submission][R³AG] R^3AG: Retriever Routing for Retrieval-Augmented Generation</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-long.939/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.939.pdf">PDF</a>
+R3AG routes queries across heterogeneous retrievers using dedicated learned retriever tokens.</p>
+</li>
+<li><p><strong>[2026-04-19 · first submission][AutoSearch] AutoSearch: Adaptive Search Depth for Efficient Agentic RAG via Reinforcement Learning</strong> [Findings of ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.1399/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1399.pdf">PDF</a> · <a href="https://github.com/bofusun/AutoSearch">Code</a>
+AutoSearch shapes intermediate rewards to reduce unnecessary multi-step retrieval.</p>
+</li>
+<li><p><strong>[2026 · year only][SE-Search] SE-Search: Self-Evolving Search Agent via Memory and Dense Reward</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2603.03293">Paper</a> · <a href="https://arxiv.org/pdf/2603.03293v1">PDF</a>
+SE-Search combines Think–Search–Memorize trajectories with atomic-query constraints and trains search agents using answer, memory and formatting/search rewards.</p>
+</li>
+<li><p><strong>[2025-11-10 · first submission][Q-RAG] Q-RAG: Long Context Multi-Step Retrieval via Value-Based Embedder Training</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/372dee09e0c3c17df69d990b4735adac-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/372dee09e0c3c17df69d990b4735adac-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/griver/Q-RAG">Code</a>
+Q-RAG trains state and candidate-chunk embedders to estimate retrieval action values through an inner product while keeping the answer generator separate.</p>
+</li>
+<li><p><strong>[2025-10-31 · first submission][Interact-RAG] Interact-RAG: Reason and Interact with the Corpus, Beyond Black-Box Retrieval</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/b61f288da3c106f65d57b0d45b470b6b-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/b61f288da3c106f65d57b0d45b470b6b-Paper-Conference.pdf">PDF</a>
+Interact-RAG exposes semantic search, exact search, entity matching and context-shaping primitives so an agent can control how it interacts with a corpus.</p>
+</li>
+<li><p><strong>[2025-10-21 · first submission][WebSeer] WebSeer: Training Deeper Search Agents through Reinforcement Learning with Self-Reflection</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ad922aa85d4027ff3502e8e5f406e828-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ad922aa85d4027ff3502e8e5f406e828-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/99hgz/WebSeer">Code</a>
+WebSeer trains search agents with correction-guided cold-start traces and repeated answer attempts during RL, then evaluates single final submissions.</p>
+</li>
+<li><p><strong>[2025-10-09 · first submission][HiPRAG] HiPRAG: Hierarchical Process Rewards for Efficient Agentic Retrieval Augmented Generation</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/85255cf8f2d2318cc7cffd0b1bc66625-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/85255cf8f2d2318cc7cffd0b1bc66625-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/qualidea1217/HiPRAG">Code</a>
+HiPRAG represents trajectories as parsable search and non-search steps and adds hierarchical process rewards to encourage useful retrieval decisions.</p>
+</li>
+<li><p><strong>[2025-09-08 · first submission][RGS] Beyond Sequential Reranking: Reranker-Guided Search Improves Reasoning Intensive Retrieval</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/b8c194e385f1d116710e24c30315dd2f-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/b8c194e385f1d116710e24c30315dd2f-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/xuhaike/Reranker-Guided-Search">Code</a>
+Reranker-Guided Search allows a reranker to explore a document-neighbor graph beyond an initially fixed dense candidate list.</p>
+</li>
+<li><p><strong>[2025-08-26 · first submission][HybridDeepSearcher] Hybrid Deep Searcher: Scalable Parallel and Sequential Search Reasoning</strong> [arXiv] <a href="https://arxiv.org/abs/2508.19113">Paper</a> · <a href="https://arxiv.org/pdf/2508.19113">PDF</a> · <a href="https://github.com/dayoon-ko/HybridDeepSearcher">Code</a>
+Hybrid Deep Searcher combines parallel query exploration with sequential reasoning through supervised hybrid search trajectories.</p>
+</li>
+<li><p><strong>[2025-07-10 · first submission][FrugalRAG] FrugalRAG: Less is More in RL Finetuning for Multi-hop Question Answering</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ede6f43d254731152970009c172d5561-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ede6f43d254731152970009c172d5561-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/microsoft/FrugalRAG">Code</a>
+FrugalRAG first builds an exploratory query policy with supervised fine-tuning, then uses GRPO to learn a FINISH action conditioned on accumulated evidence.</p>
+</li>
+<li><p><strong>[2025-06-08 · first submission][CONFRAG / CONFQA] CONFRAG: Confidence-Guided Retrieval-Augmented Generation</strong> [EMNLP Industry 2026] <a href="https://aclanthology.org/2026.emnlp-industry.171/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-industry.171.pdf">PDF</a>
+CONFRAG runs a confidence-tuned answer/abstain model alongside retrieval and cancels later processing for confident static answers.</p>
+</li>
+<li><p><strong>[2025-02-03 · first submission][DeepRAG] DeepRAG: Thinking to Retrieve Step by Step for Large Language Models</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/bdff657cb9351656c025da8e1dc538a4-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/bdff657cb9351656c025da8e1dc538a4-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/icip-cas/DeepRAG">Code</a>
+DeepRAG separates whether to continue reasoning from whether each subquery should use parametric knowledge or external retrieval.</p>
+</li>
+</ul>
+<h3 id="parameterized-evidence-and-knowledge-injection">Parameterized evidence and knowledge injection</h3>
+<ul>
+<li><p><strong>[2026-08-03 · first submission][RING] RING: Retrieval-Internalized Generation for Continual Large-Scale Knowledge Injection</strong> [Findings EMNLP 2026] <a href="https://aclanthology.org/2026.findings-emnlp.1940/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.1940.pdf">PDF</a>
+RING stores a corpus in a knowledge-specialist feed-forward branch and generates a short retrieval text before answering.</p>
+</li>
+<li><p><strong>[2026 · year only][MergePRAG] MergePRAG: Orthogonal Merging of Passage-experts for Multi-hop Parametric RAG</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f7bf351cd45a377901780e90a4bc0897-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/f7bf351cd45a377901780e90a4bc0897-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/Liu-Xuebing/MhQA_hypernetwork">Code</a>
+MergePRAG encodes retrieved passages into key–value memory experts inserted at a critical feed-forward layer and continually merges their representations across hops.</p>
+</li>
+</ul>
+<h3 id="granularity-compression-and-caching">Granularity, compression and caching</h3>
+<ul>
+<li><p><strong>[2026-11 · publication month][SAFE-KV] SAFE-KV: Causal Suffix Repair for Behavior-Preserving Non-Prefix KV Cache Reuse in RAG</strong> [Findings of IJCNLP-AACL 2026] <a href="https://aclanthology.org/2026.findings-aacl.155/">Paper</a> · <a href="https://aclanthology.org/2026.findings-aacl.155.pdf">PDF</a> · <a href="https://github.com/XingjianZhang-dev/safe-kv">Code</a>
+SAFE-KV repairs the causal suffix affected when independently cached documents are composed outside an exact prefix match.</p>
+</li>
+<li><p><strong>[2026-10 · publication month][SSC] Safe and Sufficient Caching: Validated Evidence Reuse for Production Retrieval-Augmented Generation</strong> [EMNLP 2026 Industry] <a href="https://aclanthology.org/2026.emnlp-industry.75/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-industry.75.pdf">PDF</a>
+SSC caches evidence chunks with document identity, version hashes, access-control metadata and trust scores.</p>
+</li>
+<li><p><strong>[2026-09-29 · proceedings publication][CORE-RAG] Less Is More: Elevating RAG via Performance-Driven Context Compression</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/cui26i.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/cui26i/cui26i.pdf">PDF</a> · <a href="https://github.com/ziqiangcui/CORE-RAG-ICML26">Code</a>
+CORE-RAG learns a query-conditioned textual compressor using downstream frozen-reader answer quality.</p>
+</li>
+<li><p><strong>[2026-09-29 · proceedings publication][ProphetKV] ProphetKV: User-Query-Driven Selective Recomputation for Efficient KV Cache Reuse in Retrieval-Augmented Generation</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/wang26y.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26y/wang26y.pdf">PDF</a>
+ProphetKV uses query-to-context attention across layers to prioritize selective recomputation of independently cached document KV states.</p>
+</li>
+<li><p><strong>[2026-09-15 · first submission][ORDER] ORDER: Task-Conditioned Routing for Retrieval-Augmented Generation</strong> [Findings EMNLP 2026] <a href="https://aclanthology.org/2026.findings-emnlp.2026/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.2026.pdf">PDF</a> · <a href="https://github.com/atomegoyan/ORDER_EMNLP2026">Code</a>
+ORDER learns query-cluster-specific chunking and a source-selection policy for historical-document QA.</p>
+</li>
+<li><p><strong>[2026-07 · publication month][ConvX] ConvX: A Lightweight Converter to Bridge Indexed Dense Representations and Large Language Models for Retrieval-Augmented Generation</strong> [Findings of ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.1823/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1823.pdf">PDF</a> · <a href="https://github.com/NLPlab-skku/ConvX">Code</a>
+ConvX converts stored retrieval embeddings into memory slots for a generation model.</p>
+</li>
+<li><p><strong>[2026-06-03 · first submission][LazyAttention] LazyAttention: Efficient Retrieval-Augmented Generation with Deferred Positional Encoding</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/xia26f.html">Paper</a> · <a href="https://arxiv.org/pdf/2606.04302">PDF</a> · <a href="https://github.com/illinoisdata/lazy-attention">Code</a>
+LazyAttention defers positional adjustment into attention kernels so one physical document KV copy can serve different logical offsets.</p>
+</li>
+<li><p><strong>[2026-05-18 · first submission][EPIC] From Volume to Value: Preference-Aligned Memory Construction for On-Device RAG</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/lee26u.html">Paper</a> · <a href="https://arxiv.org/pdf/2605.18271">PDF</a> · <a href="https://github.com/UbiquitousAILab/EPIC">Code</a>
+EPIC moves user preferences into storage admission: coarse filtering, language-model verification and instruction indexing select retained content, then queries shift toward the closest preference.</p>
+</li>
+<li><p><strong>[2026-04-10 · first submission][M²R] Micro-Macro Retrieval: Reducing Long-Form Hallucination in Large Language Models</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/fef3866b639fd798066e38d2bc6dbbee-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/fef3866b639fd798066e38d2bc6dbbee-Paper-Conference.pdf">PDF</a>
+Micro-Macro Retrieval saves evidence as key/value memory during reasoning and accesses it near the answer-generation step.</p>
+</li>
+<li><p><strong>[2026-03-10 · first submission][EnComp] EnComp: Lightweight Encoder-Only Context Compression for Retrieval-Augmented Question Answering</strong> [IJCNLP-AACL 2026] <a href="https://aclanthology.org/2026.aacl-long.39/">Paper</a> · <a href="https://aclanthology.org/2026.aacl-long.39.pdf">PDF</a>
+EnComp selects original sentences with query-aware scores from one encoder pass per passage.</p>
+</li>
+<li><p><strong>[2026-01-23 · first submission][DF-RAG] DF-RAG: Query-Aware Diversity for Retrieval-Augmented Generation</strong> [Findings EACL 2026] <a href="https://aclanthology.org/2026.findings-eacl.150/">Paper</a> · <a href="https://aclanthology.org/2026.findings-eacl.150.pdf">PDF</a>
+DF-RAG selects query-specific diversity parameters from planned evidence support instead of assigning every query the same MMR weight.</p>
+</li>
+<li><p><strong>[2026 · year only][SmartChunk] SmartChunk Retrieval: Query-Aware Chunk Compression with Planning for Efficient Document RAG</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/5c1ff00b27ba052039bb41531236baac-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/5c1ff00b27ba052039bb41531236baac-Paper-Conference.pdf">PDF</a>
+SmartChunk predicts query-specific minimum and maximum chunk levels and directly constructs higher-level embeddings with a compression encoder.</p>
+</li>
+<li><p><strong>[2026 · year only][AdaCache] AdaCache: Adaptive Caching and Context Augmentation for Efficient LLM Serving</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0c0d84e06a860e20ccd2907bff2b6339-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/0c0d84e06a860e20ccd2907bff2b6339-Paper-Conference.pdf">PDF</a>
+AdaCache combines hard-prefix, soft-prefix and independent KV caches with progressive processing of retrieved chunks during prefill.</p>
+</li>
+<li><p><strong>[2025-11-13 · first submission][A³] A3: Attention-Aware Accurate KV Cache Fusion for Fast Large Language Model Serving</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.113/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.113.pdf">PDF</a> · <a href="https://github.com/yczhounlp/ragkv">Code</a>
+A3 fuses independently cached document KV states and selectively recomputes tokens guided by query attention.</p>
+</li>
+<li><p><strong>[2025-10-26 · first submission][Tool-REX] Tools are under-documented: Simple Document Expansion Boosts Tool Retrieval</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e54a9889f1048526365ed8fb56c8c8cd-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/e54a9889f1048526365ed8fb56c8c8cd-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/EIT-NLP/Tool-REX">Code</a>
+Tool-REX expands tool documentation with query-independent structured descriptions for retrieval.</p>
+</li>
+<li><p><strong>[2025-09-26 · first submission][LDAR] Beyond RAG vs. Long-Context: Learning Distraction-Aware Retrieval for Efficient Knowledge Grounding</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c7201deff8d507a8fe2e86d34094e154-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/c7201deff8d507a8fe2e86d34094e154-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/ku-dmlab/LDAR">Code</a>
+LDAR learns a continuous quantile interval over query–passage similarities to balance information coverage and distraction.</p>
+</li>
+<li><p><strong>[2025-07-08 · first submission][SARA] SARA: Selective and Adaptive Retrieval-augmented Generation with Context Compression</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-long.661/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.661.pdf">PDF</a> · <a href="https://github.com/Ahren09/SARA">Code</a>
+SARA combines a small number of raw passages with compressed soft representations to retain exact details under a reader-token budget.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/sara-fig-05.png"><img alt="Fix the context count to examine text–compression allocation" decoding="async" height="488" loading="lazy" src="assets/figures/sara-fig-05.png" width="884"/></a></p>
+<p class="figure-caption"><strong>Fix the context count to examine text–compression allocation.</strong> SARA fixes the total context count at N=10 on QASPER, varies the number k retained as text, and reports F1 and ROUGE-L. The two metrics and compression toggle expose the effect of mixed-evidence allocation.</p>
+<p class="figure-credit">Figure 5 · Yiqiao Jin et al. · <a href="https://aclanthology.org/2026.acl-long.661/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>[2025 · year only][OSCAR] OSCAR: Online Soft Compression for RAG</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/064aae662bdd38d031e33596b215d50c-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/064aae662bdd38d031e33596b215d50c-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/naver/pisco">Code</a>
+OSCAR maps query-conditioned documents to soft tokens and uses the same forward pass to support reranking.</p>
+</li>
+</ul>
+<h3 id="graph-structure-and-evidence-organization">Graph structure and evidence organization</h3>
+<ul>
+<li><p><strong>[2026-10-20 · first submission][RANGER] RANGER: Retrieval Agent for Navigating Graphs with Semantic Evaluation Rewards</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2610.28010">Paper</a> · <a href="https://arxiv.org/pdf/2610.28010v1">PDF</a>
+RANGER trains a small graph-navigation policy with target edges masked and terminal-path semantic rewards for retrieval.</p>
+</li>
+<li><p><strong>[2026-10 · publication month][HEAR-RAG] HEAR-RAG: A Hypergraph-Based Evidence-Aware Retrieval-Augmented Generation Framework for Multi-Hop Question Answering</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.2210/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.2210.pdf">PDF</a>
+HEAR-RAG groups source-sentence evidence into factual hyperedges while retaining entity aliases and provenance for multi-hop paths.</p>
+</li>
+<li><p><strong>[2026-09-29 · proceedings publication][SeRAG] Token-Free Hierarchical Indexing for RAG beyond LLM-based Summarization</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/wei26ae.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/wei26ae/wei26ae.pdf">PDF</a> · <a href="https://github.com/weiyifan1023/SeRAG">Code</a>
+SeRAG replaces recursive textual community summaries with structural-entropy hierarchy and weighted vector aggregation.</p>
+</li>
+<li><p><strong>[2026-09-29 · proceedings publication][HGMem] HGMem: Hypergraph-based Working Memory to Improve Multi-step RAG for Long-Context Complex Relational Modeling</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/zhou26bk.html">Paper</a> · <a href="https://iris-backend.cuhk.edu.hk/ws/portalfiles/portal/718615224/icml2026_camera-ready.pdf">PDF</a> · <a href="https://github.com/Encyclomen/HGMem">Code</a>
+HGMem maintains query-specific hypergraph working memory whose descriptions and entity sets evolve across retrieval steps.</p>
+</li>
+<li><p><strong>[2026-09 · publication month][Ψ-RAG] Hierarchical Abstract Tree for Cross-Document Retrieval Augmented Generation</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/zhao26bk.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhao26bk/zhao26bk.pdf">PDF</a>
+Psi-RAG builds abstract trees by similarity-ranked merging/collapse and combines tree retrieval, BM25 and an iterative answering agent for cross-document evidence.</p>
+</li>
+<li><p><strong>[2026-08-31 · first submission][EvLink] EvLink: Source-Grounded Evidence Linking for Graph RAG</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.29695">Paper</a> · <a href="https://arxiv.org/pdf/2609.29695v2">PDF</a>
+EvLink keeps passages as evidence units and exposes bridge passages through source-supported relation links before selecting complementary evidence.</p>
+</li>
+<li><p><strong>[2026-08-30 · first submission][PAGE-RAG] PAGE-RAG: Provenance-Aware Graph Evidence Promotion for Fixed-Budget Multi-hop Retrieval-Augmented Generation</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2608.29753">Paper</a> · <a href="https://arxiv.org/pdf/2608.29753v1">PDF</a>
+PAGE-RAG uses a local graph over an expanded candidate pool for evidence selection, distinguishing graph reachability from answer support.</p>
+</li>
+<li><p><strong>[2026-08-26 · first submission][PonsRAG] PonsRAG: A Pons-Inspired RAG Bridging Cognitive Islands for Coordinated Long Narrative Reasoning</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.2299/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.2299.pdf">PDF</a>
+PonsRAG bridges character and event indexes, then uses cross-layer propagation, sparse matching and temporal filtering for narrative evidence.</p>
+</li>
+<li><p><strong>[2026-07 · publication month][Momoka-RAG] Momoka-RAG: MCTS-Organized Mapping of Knowledge Associations for Long-Document Retrieval Augmented Generation</strong> [Findings of ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.183/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.183.pdf">PDF</a>
+Momoka-RAG builds within-document semantic-completion paths through offline MCTS and expands retrieved candidates online.</p>
+</li>
+<li><p><strong>[2026-06-29 · first submission][TIGRAG] Efficient Retrieval-Augmented Generation via Token Co-occurrence Graphs</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2606.30093">Paper</a> · <a href="https://arxiv.org/pdf/2606.30093v1">PDF</a>
+TIGRAG replaces LLM relation extraction with a sliding-window token co-occurrence graph, PPR expansion, candidate filtering and entity-driven multi-hop retrieval.</p>
+</li>
+<li><p><strong>[2026-04-16 · first submission][Corpus2Skill] Corpus2Skill: Distilling Enterprise Knowledge into Navigable Agent Skills for QA and RAG</strong> [Findings of EMNLP 2026] <a href="https://aclanthology.org/2026.findings-emnlp.172/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.172.pdf">PDF</a> · <a href="https://github.com/dukesun99/Corpus2Skill">Code</a>
+Corpus2Skill compiles enterprise documents into a navigable hierarchy that an agent browses before reading original sources.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/corpus2skill-fig-02.png"><img alt="Measure offline corpus compilation and online navigation separately" decoding="async" height="876" loading="lazy" src="assets/figures/corpus2skill-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>Measure offline corpus compilation and online navigation separately.</strong> Corpus2Skill compiles document embeddings, hierarchical clusters and level-wise summaries into navigable skills. At serving time, an agent uses file navigation and document lookup to reach source evidence. Measure offline compilation, online tool calls and final answers separately.</p>
+<p class="figure-credit">Figure 2 · Yiqun Sun et al. · <a href="https://aclanthology.org/2026.findings-emnlp.172/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>[2026-02-22 · first submission][TopoRAG] Topology of Reasoning: Retrieved Cell Complex-Augmented Generation for Textual Graph Question Answering</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/283066055b0256ca8e3e0c8c96019357-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/283066055b0256ca8e3e0c8c96019357-Paper-Conference.pdf">PDF</a>
+TopoRAG lifts fundamental text-graph cycles into two-dimensional cells and retrieves a connected subcomplex for QA.</p>
+</li>
+<li><p><strong>[2026-02-04 · first submission][CausalRAG2] CausalRAG2: Hierarchical Causal Knowledge Graph Design for RAG</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/wang26ea.html">Paper</a> · <a href="https://arxiv.org/pdf/2602.05143">PDF</a> · <a href="https://github.com/Pwnb/CausalRAG2">Code</a>
+CausalRAG2 connects hierarchical modules through model-judged textual dependencies, expands across modules and filters the online evidence subgraph.</p>
+</li>
+<li><p><strong>[2026 · year only][CFT-RAG] CFT-RAG: An Entity Tree Based Retrieval Augmented Generation Algorithm With Cuckoo Filter</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/823e0a705f4661a8901ec0dd95429eba-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/823e0a705f4661a8901ec0dd95429eba-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/TUPYP7180/CFT-RAG-2025">Code</a>
+CFT-RAG accelerates entity-tree node lookup with a cuckoo filter, access-frequency ordering and occurrence-address chains, then supplies related nodes as generation context.</p>
+</li>
+<li><p><strong>[2025-10-11 · first submission][LinearRAG] LinearRAG: Linear Graph Retrieval Augmented Generation on Large-scale Corpora</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ee1955739b91db042e659b6f782a5e79-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ee1955739b91db042e659b6f782a5e79-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/DEEP-PolyU/LinearRAG">Code</a>
+LinearRAG links entities, sentences and passages without explicitly extracting entity relations, activates bridge entities semantically and retrieves passages with personalized PageRank.</p>
+</li>
+<li><p><strong>[2025-09-29 · first submission][G-reasoner] G-reasoner: Foundation Models for Unified Reasoning over Graph-structured Knowledge</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/67e2da8af2476c7441c881fc253042a6-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/67e2da8af2476c7441c881fc253042a6-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/RManLuo/gfm-rag">Code</a>
+G-reasoner uses a unified four-level graph and a 34M query-conditioned model to predict retrieval relevance across node types.</p>
+</li>
+<li><p><strong>[2025-08-27 · first submission][Youtu-GraphRAG] Youtu-GraphRAG: Vertically Unified Agents for Graph Retrieval-Augmented Complex Reasoning</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e8618f2038b0209705e4d5e3cd496e1d-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/e8618f2038b0209705e4d5e3cd496e1d-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/TencentCloudADP/Youtu-GraphRAG">Code</a>
+Youtu-GraphRAG unifies schema-constrained extraction, a four-level knowledge tree and multi-route retrieval/reflection through a shared schema.</p>
+</li>
+<li><p><strong>[2025-05-20 · first submission][SPLIT-RAG] Divide by Question, Conquer by Agent: SPLIT-RAG with Question-driven graph partitioning</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.2110/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.2110.pdf">PDF</a> · <a href="https://github.com/cruiseresearchgroup/SPLIT-RAG">Code</a>
+SPLIT-RAG partitions a knowledge graph by question type, activates subgraph agents and filters conflicting evidence.</p>
+</li>
+<li><p><strong>[2025-02-16 · first submission][RAS] RAS: Retrieval-And-Structuring for Knowledge-Intensive LLM Generation</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2341b14df6b4f684a30eb4e99807bea6-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/2341b14df6b4f684a30eb4e99807bea6-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/pat-jj/RAS">Code</a>
+RAS alternates retrieval planning with triple extraction, builds a query-specific graph and combines graph representations with the retrieval history for generation.</p>
+</li>
+<li><p><strong>[2024-10-22 · first submission][Distill-SynthKG] Scaling Knowledge Graph Construction through Synthetic Data Generation and Distillation</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/b144c7c9d0c0e050a0d83b7b8c8734e8-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/b144c7c9d0c0e050a0d83b7b8c8734e8-Paper-Conference.pdf">PDF</a>
+Distill-SynthKG trains an 8B model to produce decontextualized proposition/entity graphs for multi-hop retrieval.</p>
+</li>
+</ul>
+<h3 id="evaluation-benchmarks-and-evidence-quality">Evaluation, benchmarks and evidence quality</h3>
+<ul>
+<li><p><strong>[2026-11 · publication month][Visual Position Bias] An Empirical Study of Position Bias in Visualized Text Retrieval</strong> [IJCNLP-AACL 2026] <a href="https://aclanthology.org/2026.aacl-long.259/">Paper</a> · <a href="https://aclanthology.org/2026.aacl-long.259.pdf">PDF</a>
+Visual Position Bias compares evidence placement in text and rendered-image retrieval under common position bins.</p>
+</li>
+<li><p><strong>[2026-10-07 · first submission][TopoGraphRAG-Bench] TopoGraphRAG-Bench: Evaluating Multimodal GraphRAG on Layout-Grounded Evidence Reasoning</strong> [arXiv] <a href="https://arxiv.org/abs/2610.09360">Paper</a> · <a href="https://github.com/RichardLRC/TopoGraphRAG-Bench">Code</a>
+TopoGraphRAG-Bench constructs single-hop, bridge and multi-source synthesis questions from layout evidence units, using necessity probes to inspect evidence topology and step coverage.</p>
+</li>
+<li><p><strong>[2026-08-25 · first submission][Agent to Blame] Who is the Agent to Blame? Localizing Faithfulness and Citation Mistakes in Agentic Deep Research</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.1681/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1681.pdf">PDF</a> · <a href="https://github.com/eranhirs/who-is-the-agent-to-blame">Code</a>
+Agent to Blame localizes faithfulness and citation errors in each agent’s input/output and traces final-report errors backward through logs.</p>
+</li>
+<li><p><strong>[2026-03-01 · first submission][MC-Search] MC-Search: Evaluating and Enhancing Multimodal Agentic Search with Structured Long Reasoning Chains</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0d46e6f166d05ce51bad7fa42ad9cdd5-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/0d46e6f166d05ce51bad7fa42ad9cdd5-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/YennNing/MC-Search">Code</a>
+MC-Search constructs five multimodal search-chain topologies to evaluate answers, gold-evidence coverage and step-count deviation.</p>
+</li>
+<li><p><strong>[2025-10-28 · first submission][SynthWorlds] SynthWorlds: Controlled Parallel Worlds for Disentangling Reasoning and Knowledge in Language Models</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/b213d870740582dd6af77bbdaed900c9-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/b213d870740582dd6af77bbdaed900c9-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/behavioral-data/synthworlds">Code</a>
+SynthWorlds creates real-name and synthetic-name parallel corpora from the same fact graph to measure familiarity-related knowledge advantages.</p>
+</li>
+<li><p><strong>[2025-08-12 · first submission][SciRerankBench] SciRerankBench: Benchmarking Rerankers Towards Scientific Retrieval-Augmented Generation with LLMs</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.2613/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.2613.pdf">PDF</a>
+SciRerankBench evaluates scientific candidate ranking and downstream answering separately under random, similar-unanswerable and counterfactual distractions.</p>
+</li>
+<li><p><strong>[2025-07-02 · first submission][CompactDS] Frustratingly Simple Retrieval Improves Challenging, Reasoning-Intensive Benchmarks</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/114273bb8d7969c60ab2a97adad609e1-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/114273bb8d7969c60ab2a97adad609e1-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/Alrope123/compactds-retrieval">Code</a>
+CompactDS tests simple RAG on reasoning-intensive benchmarks using a diverse large datastore and approximate retrieval followed by stronger exact reranking.</p>
+</li>
+<li><p><strong>[2025-06-06 · first submission][GraphRAG-Bench] When to use Graphs in RAG: A Comprehensive Analysis for Graph Retrieval-Augmented Generation</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6c9e01d6cefbbf4cdd265032550e767f-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/6c9e01d6cefbbf4cdd265032550e767f-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark">Code</a>
+GraphRAG-Bench separates factual queries, complex reasoning, summarization and creative tasks across fiction and medical corpora to study when graph retrieval helps.</p>
+</li>
+</ul>
+<h3 id="knowledge-conflicts-clarification-and-faithfulness">Knowledge conflicts, clarification and faithfulness</h3>
+<ul>
+<li><p><strong>[2026-11-26 · first submission][ReCon] ReCon: Toward Balanced Learning under Inter-Context and Context-Memory Conflicts</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2611.35803">Paper</a> · <a href="https://arxiv.org/pdf/2611.35803v1">PDF</a>
+ReCon balances inter-context and context–memory conflict learning by triggering failure-trajectory branch sampling from conflict-specific absolute-advantage signals.</p>
+</li>
+<li><p><strong>[2026-11 · publication month][CoMMA] CoMMA: Conflict-Aware Read-Time Control for Conversational Memory QA</strong> [IJCNLP-AACL 2026] <a href="https://aclanthology.org/2026.aacl-long.88/">Paper</a> · <a href="https://aclanthology.org/2026.aacl-long.88.pdf">PDF</a>
+CoMMA preserves conflicting memory versions at read time and selects an answer, qualification, clarification or abstention according to intent.</p>
+</li>
+<li><p><strong>[2026-09 · publication month][Critic–Reasoner] From Extraction to Deduction: Resolving Functional Misalignment in RAG via a Collaborative Critic-Reasoner Framework</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/chen26et.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/chen26et/chen26et.pdf">PDF</a> · <a href="https://github.com/Attention-1999/From-Extraction-to-Deduction">Code</a>
+Critic–Reasoner uses a shared LLM to filter irrelevant background, mask erroneous answer spans and reason over retained evidence or parametric knowledge.</p>
+</li>
+<li><p><strong>[2026-05-13 · first submission][RAG Attribution Graph] Why Retrieval-Augmented Generation Fails: A Graph Perspective</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2605.14192">Paper</a> · <a href="https://arxiv.org/pdf/2605.14192v1">PDF</a>
+RAG-Circuit diagnoses evidence routing through internal attribution graphs and tests layer-specific attention reweighting on mixed-evidence QA.</p>
+</li>
+<li><p><strong>[2026-04-02 · first submission][NeuRIT] Where Does Robustness Live? Neuron-Guided Adaptation for Retrieval-Augmented Language Models</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.2083/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.2083.pdf">PDF</a> · <a href="https://github.com/HYU-ARK-Lab/NeuRIT">Code</a>
+NeuRIT uses context-relevance neuron probes to select adaptation layers and train evidence extraction.</p>
+</li>
+<li><p><strong>[2026 · year only][GPS] GPS: Graph-guided Proactive Information Seeking in Large Language Models</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/1f49b7fbd7c7afc52c1db0d4ed1a338d-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/1f49b7fbd7c7afc52c1db0d4ed1a338d-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/lrq111/GPS">Code</a>
+GPS builds a conditional reasoning DAG from rule documents and follows it to ask users for missing conditions.</p>
+</li>
+<li><p><strong>[2025-12-09 · first submission][RAGLens] Toward Faithful Retrieval-Augmented Generation with Sparse Autoencoders</strong> [arXiv] <a href="https://arxiv.org/abs/2512.08892">Paper</a> · <a href="https://arxiv.org/pdf/2512.08892">PDF</a> · <a href="https://github.com/Teddy-XiongGZ/RAGLens">Code</a>
+RAGLens pools SAE features over tokens, selects features using label mutual information and fits an additive detector for unfaithful responses.</p>
+</li>
+<li><p><strong>[2025-10-20 · first submission][Binary RAR] Train for Truth, Keep the Skills: Binary Retrieval-Augmented Reward Mitigates Hallucinations</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/chen26a.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/chen26a/chen26a.pdf">PDF</a>
+Binary RAR retrieves evidence during training and supplies binary whole-response contradiction rewards to KL-regularized online GRPO. Evaluation generation uses model parameters; retrieval belongs to the reward-verification pipeline.</p>
+</li>
+<li><p><strong>[2025-09-26 · first submission][LUMINA] LUMINA: Detecting Hallucinations in RAG System with Context–Knowledge Signals</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f5846131aa6a72d1df3bd6d43a4a960b-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/f5846131aa6a72d1df3bd6d43a4a960b-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/deeplearning-wisc/LUMINA">Code</a>
+LUMINA combines sensitivity to document replacement with cross-layer prediction-convergence signals to score hallucination risk without supervised detector fitting.</p>
+</li>
+<li><p><strong>[2025-09-17 · first submission][Linguistic Nepotism] Linguistic Nepotism: Trading-off Quality for Language Preference in Multilingual RAG</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/ki26a.html">Paper</a> · <a href="https://arxiv.org/pdf/2509.13930">PDF</a> · <a href="https://github.com/dayeonki/lang_preference">Code</a>
+Linguistic Nepotism varies a cited passage’s language under parallel evidence and a fixed statement, using citation-ID prediction to separate language, relevance and position effects on source selection.</p>
+</li>
+<li><p><strong>[2025-06-05 · first submission][Knowledgeable-R1] Resisting Contextual Interference in RAG via Parametric-Knowledge Reinforcement</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/4dbcd4ba82866fdefc7ea0d15e9a72f2-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/4dbcd4ba82866fdefc7ea0d15e9a72f2-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/lcy80366872/knowledgeable-R1">Code</a>
+Parametric-Knowledge Reinforcement jointly trains query-only answers, context-conditioned answers and the retention of parametric-answer trajectories under context.</p>
+</li>
+<li><p><strong>[2025-05-22 · first submission][ARC-JSD] Attributing Response to Context: A Jensen–Shannon Divergence Driven Mechanistic Study of Context Attribution in Retrieval-Augmented Generation</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ed67dff7cb96e7e86c4d91c0d5db49bb-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ed67dff7cb96e7e86c4d91c0d5db49bb-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/ruizheliUOA/ARC_JSD">Code</a>
+ARC-JSD attributes a fixed generated response to context sentences by measuring output-distribution changes after sentence deletion.</p>
+</li>
+<li><p><strong>[2025-04-04 · first submission][CrossRAG] Multilingual Retrieval-Augmented Generation for Knowledge-Intensive Question Answering Task</strong> [Findings EACL 2026] <a href="https://aclanthology.org/2026.findings-eacl.35/">Paper</a> · <a href="https://aclanthology.org/2026.findings-eacl.35.pdf">PDF</a>
+CrossRAG retrieves across languages and translates the resulting evidence into English before answering in the query language.</p>
+</li>
+<li><p><strong>[2025-03-20 · first submission][CK-PLUG] Parameters vs. Context: Fine-Grained Control of Knowledge Reliance in Language Models</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ae82a60c5ce50b5c4d18cfe3214eb684-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ae82a60c5ce50b5c4d18cfe3214eb684-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/byronBBL/CK-PLUG">Code</a>
+CK-PLUG uses entropy changes with and without retrieved context to detect knowledge conflict and control reliance on parametric versus contextual knowledge during decoding.</p>
+</li>
+</ul>
+<h3 id="multimodal-retrieval-and-generation">Multimodal retrieval and generation</h3>
+<ul>
+<li><p><strong>[2026-08-07 · first submission][ECF] Does More Retrieved Evidence Help Visual Retrieval-Augmented Generation with Diffusion Language Models?</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2608.07006">Paper</a> · <a href="https://arxiv.org/pdf/2608.07006v1">PDF</a> · <a href="https://github.com/wjkuser/ECF">Code</a>
+ECF uses geometry-matched blank-image controls to select additional visual evidence before a multimodal diffusion language model generates its answer.</p>
+</li>
+<li><p><strong>[2026-06 · publication month][MR-RAG] MR-RAG: Multimodal Relevance-Aware Retrieval-Augmented Generation for Medical Visual Question Answering</strong> [CVPR 2026] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_MR-RAG_Multimodal_Relevance-Aware_Retrieval-Augmented_Generation_for_Medical_Visual_Question_Answering_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Li_MR-RAG_Multimodal_Relevance-Aware_Retrieval-Augmented_Generation_for_Medical_Visual_Question_Answering_CVPR_2026_paper.pdf">PDF</a>
+MR-RAG learns to fuse image/report, image/image and question/text relevance, then biases report-to-question attention.</p>
+</li>
+<li><p><strong>[2026-05-13 · first submission][Utility-MRAG] Utility-Oriented Visual Evidence Selection for Multimodal Retrieval-Augmented Generation</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-long.1620/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.1620.pdf">PDF</a> · <a href="https://github.com/Hcnaeg/utility-mrag">Code</a>
+Utility-MRAG scores helpful visual evidence with a small vision model before one final generation by the main model.</p>
+</li>
+<li><p><strong>[2026-02-25 · first submission][RobustVisRAG] RobustVisRAG: Causality-Aware Vision-Based Retrieval-Augmented Generation under Visual Degradations</strong> [CVPR 2026] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_RobustVisRAG_Causality-Aware_Vision-Based_Retrieval-Augmented_Generation_under_Visual_Degradations_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_RobustVisRAG_Causality-Aware_Vision-Based_Retrieval-Augmented_Generation_under_Visual_Degradations_CVPR_2026_paper.pdf">PDF</a>
+RobustVisRAG trains degradation-aware visual representations for retrieval and QA on damaged documents.</p>
+</li>
+<li><p><strong>[2026-02-13 · first submission][VimRAG] Navigating Massive Visual Context in Retrieval-Augmented Generation via Multimodal Memory Graph</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/wang26ip.html">Paper</a> · <a href="https://arxiv.org/pdf/2602.12735">PDF</a> · <a href="https://github.com/Alibaba-NLP/VRAG">Code</a>
+VimRAG stores subqueries, parents, summaries and visual memory in a dynamic DAG, allocates resolution by graph energy and masks selected policy updates through pruning.</p>
+</li>
+<li><p><strong>[2026-01-30 · first submission][MAD-RAG] When RAG Hurts: Diagnosing and Mitigating Attention Distraction in Retrieval-Augmented LVLMs</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/zhao26g.html">Paper</a> · <a href="https://arxiv.org/pdf/2602.00344">PDF</a> · <a href="https://github.com/ubc-tea/MAD-RAG">Code</a>
+MAD-RAG places the question both after the image and after retrieved text, then mixes per-layer question attention outputs to preserve visual grounding when relevant context still degrades visual QA.</p>
+</li>
+<li><p><strong>[2026 · year only][RAG4DMC] RAG4DMC: Retrieval-Augmented Generation for Data-Level Modality Completion</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/d1b4076ae067dd23bad5ac2693547a01-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/d1b4076ae067dd23bad5ac2693547a01-Paper-Conference.pdf">PDF</a>
+RAG4DMC aligns internal and external multimodal databases and retrieves examples to generate raw missing modalities for downstream training.</p>
+</li>
+<li><p><strong>[2025-10-06 · first submission][GQR] Guided Query Refinement: Multimodal Hybrid Retrieval with Test-Time Optimization</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/015d6a156390d23c19d17651d60b3db6-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/015d6a156390d23c19d17651d60b3db6-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/IBM/test-time-hybrid-retrieval">Code</a>
+Guided Query Refinement uses a complementary retriever's scores to optimize the primary retriever's query representation at test time.</p>
+</li>
+<li><p><strong>[2025-09-28 · first submission][DualFlow] Unified Multi-Modal Interactive and Reactive 3D Motion Generation via Rectified Flow</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/a783b0bba6aaa9dec34aca6500d853cd-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/a783b0bba6aaa9dec34aca6500d853cd-Paper-Conference.pdf">PDF</a>
+DualFlow retrieves motion examples using spatial, bodily and rhythmic cues and combines them with rectified flow for paired interaction and reaction generation.</p>
+</li>
+<li><p><strong>[2025-05-20 · first submission][RAVENEA] RAVENEA: A Benchmark for Multimodal Retrieval-Augmented Visual Culture Understanding</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/1f2dbafda518a76a57381548453f337a-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/1f2dbafda518a76a57381548453f337a-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/yfyuan01/RAVENEA">Code</a>
+RAVENEA uses human-labelled culturally relevant image–document pairs to train multimodal retrieval and separately evaluate cultural QA and captioning.</p>
+</li>
+<li><p><strong>[2025-05-20 · first submission][SCAN] SCAN: Semantic Document Layout Analysis for Textual and Visual Retrieval-Augmented Generation</strong> [Findings EACL 2026] <a href="https://aclanthology.org/2026.findings-eacl.82/">Paper</a> · <a href="https://aclanthology.org/2026.findings-eacl.82.pdf">PDF</a>
+SCAN preserves table/figure/text relationships in coarse semantically complete image blocks, supporting both OCR-text and visual RAG.</p>
+</li>
+<li><p><strong>[2025-04-29 · first submission][UniversalRAG] UniversalRAG: Retrieval-Augmented Generation over Corpora of Diverse Modalities and Granularities</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-long.177/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.177.pdf">PDF</a> · <a href="https://github.com/wgcyeo/UniversalRAG">Code</a>
+UniversalRAG routes queries to appropriate modality/granularity-specific retrieval spaces.</p>
+</li>
+<li><p><strong>[2025-02-13 · first submission][ImageRAG] ImageRAG: Dynamic Image Retrieval for Reference-Guided Image Generation</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/136729ae4b0fee25a0d28077442506da-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/136729ae4b0fee25a0d28077442506da-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/rotem-shalev/ImageRAG">Code</a>
+ImageRAG diagnoses concepts missing from an initial generated image and retrieves references to guide a second generation.</p>
+</li>
+</ul>
+<h3 id="privacy-safety-and-generation-constraints">Privacy, safety and generation constraints</h3>
+<ul>
+<li><p><strong>[2026-10 · publication month][SAFER-RAG] Towards Robust Retrieval-Augmented Generation via Reliability-Aware Adaptive Evidence Selection</strong> [Findings EMNLP 2026] <a href="https://aclanthology.org/2026.findings-emnlp.2302/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.2302.pdf">PDF</a>
+SAFER-RAG estimates evidence reliability from ranking behavior across query rewrites, answering from a safe set before conditional fallback.</p>
+</li>
+<li><p><strong>[2026-09-29 · proceedings publication][AV Filter (Stealth Lens)] Through the Stealth Lens: Attention-Aware Defenses Against Poisoning in RAG</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/choudhary26b.html">Paper</a> · <a href="https://arxiv.org/pdf/2506.04390">PDF</a> · <a href="https://github.com/sarthak-choudhary/Stealthy_Attacks_Against_RAG">Code</a>
+AV Filter uses response-to-passage normalized attention to identify unusually influential passages, iteratively removing and rescoring them within a corruption budget.</p>
+</li>
+<li><p><strong>[2026-09-29 · proceedings publication][P3A / P2A] Reranker Helps, but Not Enough: Towards Strong Poisoning Attacks Against Retrieval-Augmented Generation</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/yang26ap.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26ap/yang26ap.pdf">PDF</a> · <a href="https://github.com/YyyxKun/P3A">Code</a>
+P3A examines the filtering effect of benign in-domain reranker training in RAG poisoning, combining rule-guided misleading passages with small character edits. It separates malicious-context retrieval from targeted incorrect-answer success. P2A retains the black-box prompt stage.</p>
+</li>
+<li><p><strong>[2026-09-23 · first submission][SparsePay-RAG] Only Pay What You Must Spend: On-Demand Privacy Budget Payment for Differentially Private RAG</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.1990/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1990.pdf">PDF</a> · <a href="https://github.com/szzhh/SparsePay-RAG">Code</a>
+SparsePay-RAG spends a bounded private-generation budget only when a public-model gate requests private information.</p>
+</li>
+<li><p><strong>[2026-08-28 · first submission][CamoDocs] CamoDocs: A Poisoning Attack Against Retrieval-Augmented Language Models Using Camouflaged Documents</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.477/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.477.pdf">PDF</a> · <a href="https://github.com/jaewonalive/CamoDocs">Code</a>
+CamoDocs studies how camouflaged inserted documents evade RAG filtering and how evidence removal harms utility.</p>
+</li>
+<li><p><strong>[2026-07 · publication month][HoG-GRAG] Defense Against Knowledge Poisoning Attack on GraphRAG</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-short.47/">Paper</a> · <a href="https://aclanthology.org/2026.acl-short.47.pdf">PDF</a> · <a href="https://github.com/CyberScienceLab/HoG-GRAG">Code</a>
+HoG-GRAG detects missing/ambiguous hop evidence and repairs a graph through backtracking and minimal support insertion.</p>
+</li>
+<li><p><strong>[2026-05-21 · first submission][RADAR] RADAR: Defending RAG Dynamically against Retrieval Corruption</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/chen26cw.html">Paper</a> · <a href="https://arxiv.org/pdf/2605.22041">PDF</a> · <a href="https://github.com/Etherealllllll/RADAR_code">Code</a>
+RADAR selects retrieved evidence with an NLI consistency graph and minimum cut, carrying a previous-answer memory node across retrieval times.</p>
+</li>
+<li><p><strong>[2026-02-04 · first submission][SDAG] Addressing Corpus Knowledge Poisoning Attacks on RAG Using Sparse Attention</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.1399/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1399.pdf">PDF</a> · <a href="https://github.com/sagie-dekel/Sparse-Document-Attention-RAG">Code</a>
+SDAG blocks document-to-document attention while allowing the question and generation to read all documents.</p>
+</li>
+<li><p><strong>[2026 · year only][Pisces] Pisces: Cryptography-based Private Retrieval-Augmented Generation with Dual-Path Retrieval</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6529ad2d7e2cf7bbc76785684b794d57-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/6529ad2d7e2cf7bbc76785684b794d57-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/liang-xiaojian/Pisces">Code</a>
+Pisces combines private semantic and BM25 retrieval under a two-party semi-honest protocol.</p>
+</li>
+<li><p><strong>[2026 · year only][FHE-Coder] FHE-Coder: Benchmarking Secure Agentic Code Generation for Fully Homomorphic Encryption</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/837bc5db12f3d394d220815a7687340c-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/837bc5db12f3d394d220815a7687340c-Paper-Conference.pdf">PDF</a>
+FHE-Coder combines security-parameter estimation, API retrieval and compilation/function/security feedback to constrain fully homomorphic encryption code generation.</p>
+</li>
+<li><p><strong>[2025-12-01 · first submission][EPD] Ensemble Privacy Defense for Knowledge-Intensive LLMs against Membership Inference Attacks</strong> [Findings of EACL 2026] <a href="https://aclanthology.org/2026.findings-eacl.145/">Paper</a> · <a href="https://aclanthology.org/2026.findings-eacl.145.pdf">PDF</a> · <a href="https://github.com/RageFu2004/Ensemble-Privacy-Defense">Code</a>
+EPD combines target-model and base-model evidence through an external judge to reduce membership-inference success against knowledge-intensive models.</p>
+</li>
+<li><p><strong>[2025-10-21 · first submission][RESCUE] RESCUE: Retrieval Augmented Secure Code Generation</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/7eb9349690db0925a9fb09dbe2ee7cf0-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/7eb9349690db0925a9fb09dbe2ee7cf0-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/steven1518/RESCUE">Code</a>
+RESCUE retrieves security guidance and sliced secure-code examples to guide code generation and repair.</p>
+</li>
+<li><p><strong>[2025-10-08 · first submission][DP-SynRAG] Differentially Private Synthetic Text Generation for Retrieval-Augmented Generation (RAG)</strong> [Findings of ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.62/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.62.pdf">PDF</a>
+DP-SynRAG releases a differentially private synthetic corpus that can support repeated retrieval and answering.</p>
+</li>
+<li><p><strong>[2025-09-29 · first submission][TTS] Incentive-Aligned Multi-Source LLM Summaries</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/cba5f2c37ed6599fb9338e470a05e05a-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/cba5f2c37ed6599fb9338e470a05e05a-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/jeffjiang1204/incentive-aligned-multi-source-LLM-summaries">Code</a>
+TTS excludes each source from its own scoring-claim construction, then filters sources by agreement beyond chance before summarizing.</p>
+</li>
+<li><p><strong>[2025-08-24 · first submission][GraphRAG Privacy] Exposing Privacy Risks in Graph Retrieval-Augmented Generation</strong> [Findings of ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.899/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.899.pdf">PDF</a> · <a href="https://github.com/liule66/ACL26-GraphRAG-Privacy">Code</a>
+Graph-based RAG exposes graph entities, relations and descriptions as additional objects of black-box knowledge extraction.</p>
+</li>
+<li><p><strong>[2025-08-08 · first submission][ABack] Adaptive Backtracking for Privacy Protection in Large Language Models</strong> [Findings of ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.1857/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1857.pdf">PDF</a>
+ABack detects emerging private-content disclosure during generation and rewrites a short preceding span.</p>
+</li>
+<li><p><strong>[2025-07-31 · first submission][Knowledge Asymmetry] Fine-Grained Privacy Extraction from Retrieval-Augmented Generation Systems by Exploiting Knowledge Asymmetry</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/dc0397f6e6269018ebb8d5b56595ad90-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/dc0397f6e6269018ebb8d5b56595ad90-Paper-Conference.pdf">PDF</a>
+Knowledge-asymmetry extraction contrasts sentence-level answers from a RAG target and a base LLM to identify response segments originating in the private knowledge base.</p>
+</li>
+<li><p><strong>[2025-05-21 · first submission][IKEA / Silent Leaks] Silent Leaks: Implicit Knowledge Extraction Attack on RAG Systems</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2974844555dc383ea16c5f35833c7a57-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/2974844555dc383ea16c5f35833c7a57-Paper-Conference.pdf">PDF</a>
+Silent Leaks explores a RAG knowledge base through ordinary-looking questions and semantic anchors.</p>
+</li>
+</ul>
+<h3 id="dynamic-knowledge-and-continual-evaluation">Dynamic knowledge and continual evaluation</h3>
+<ul>
+<li><p><strong>[2026-11-17 · first submission][BRIDGE] RAG in a Trenchcoat: When Minimal Memory Is Enough for Agentic Systems, and When It Isn’t</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2611.22179">Paper</a> · <a href="https://arxiv.org/pdf/2611.22179">PDF</a> · <a href="https://github.com/Jingyu6/rag-in-a-trenchcoat">Code</a>
+BRIDGE establishes a minimal baseline with sequential observation notes, sparse/dense retrieval and chronological presentation to test the gap between recalling information and applying it.</p>
+</li>
+<li><p><strong>[2026-09-20 · first submission][Q-TIE] Q-TIE: A Lightweight and Generalizable Re-ranking Framework for Temporal Information Retrieval</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.2611/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.2611.pdf">PDF</a>
+Q-TIE extracts query time windows with a 0.6B model and fuses temporal proximity with semantic retrieval scores through a product of experts.</p>
+</li>
+<li><p><strong>[2026-09-17 · first submission][SELF-INDEX] Self-Evolving Search Index</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.19656">Paper</a> · <a href="https://arxiv.org/pdf/2609.19656v1">PDF</a> · <a href="https://github.com/augustinLib/Self-Index">Code</a>
+SELF-INDEX keeps the retriever and source text fixed while diagnosing co-retrieved keys and iteratively rewriting and validating index keys.</p>
+</li>
+<li><p><strong>[2026-09-10 · first submission][VikingRAG] VikingRAG: Accurate and Token-efficient Retrieval-augmented Generation over Structured Documents</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.11390">Paper</a> · <a href="https://arxiv.org/pdf/2609.11390v2">PDF</a> · <a href="https://github.com/rucdatascience/VikingRAG">Code</a>
+VikingRAG navigates structured documents through URI hierarchies and converts historical multi-turn retrieval traces into query-activated experience edges.</p>
+</li>
+<li><p><strong>[2026-08-26 · first submission][Evidence Utility] Assessing the Downstream Utility of Evidence-Aware Retrieval in RAG</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2608.26379">Paper</a> · <a href="https://arxiv.org/pdf/2608.26379v1">PDF</a>
+Evidence Utility uses random controls, cross-retriever selection and fixed-length evidence interventions to test whether evidence-aware retrieval metrics predict downstream answers.</p>
+</li>
+<li><p><strong>[2026-08-03 · first submission][CoEvo-Mem] CoEvo-Mem: Co-Evolving Retrieval Policy and Memory Bank for LLM Agents</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2608.01739">Paper</a> · <a href="https://arxiv.org/pdf/2608.01739">PDF</a>
+CoEvo-Mem freezes the answer LLM while alternating sparse/dense routing and utility-valued relational-memory updates to connect reading and writing feedback.</p>
+</li>
+<li><p><strong>[2026-05-31 · first submission][ExpWeaver] ExpWeaver: LLM Agents Learn from Experience via Latent RAG</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/feng26i.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/feng26i/feng26i.pdf">PDF</a>
+ExpWeaver encodes experience summaries as final-layer LLM vectors, retrieves at each decoding step and fuses the selected set through aggregation and gated residuals for generation and ranking.</p>
+</li>
+<li><p><strong>[2026-04-06 · first submission][Chronos] RAG or Learning? Understanding the Limits of LLM Adaptation under Continuous Knowledge Drift in the Real World</strong> [Findings ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.546/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.546.pdf">PDF</a> · <a href="https://github.com/hbing-l/chronos">Code</a>
+Chronos organizes timestamped quadruples into evolving event graphs, reconstructing history and entity trajectories for temporal QA.</p>
+</li>
+<li><p><strong>[2026 · year only][ChronoPlay] ChronoPlay: A Framework for Modeling Dual Dynamics and Authenticity in Game RAG Benchmarks</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/78abb5f1206ca54c375084223de9c2ef-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/78abb5f1206ca54c375084223de9c2ef-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/hly1998/ChronoPlay">Code</a>
+ChronoPlay maintains RAG benchmark slices that track changing game knowledge and shifting player interests.</p>
+</li>
+<li><p><strong>[2025-05-21 · first submission][METEORA] Ranking Free RAG: Replacing Re-ranking with Selection in RAG for Sensitive Domains</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/saxena26a.html">Paper</a> · <a href="https://arxiv.org/pdf/2505.16014">PDF</a> · <a href="https://github.com/YashSaxena21/METEORA">Code</a>
+METEORA learns query-specific retrieval rationales, selects evidence through rationale embeddings and an adaptive elbow, then filters chunks with the same rationales.</p>
+</li>
+</ul>
+<h3 id="video-speech-and-streaming-evidence">Video, speech and streaming evidence</h3>
+<ul>
+<li><p><strong>[2026-11-11 · first submission][VTG-RAG] VTG-RAG: Long-Video Reasoning via Query-Adaptive Coarse-to-Fine Sampling and Temporal Graph Retrieval</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2611.18746">Paper</a> · <a href="https://arxiv.org/pdf/2611.18746v1">PDF</a>
+VTG-RAG first selects query-relevant video segments, builds a temporal multimodal graph, retrieves across frames/text/graph and compresses evidence into working memory for a second retrieval round.</p>
+</li>
+<li><p><strong>[2026-09-29 · proceedings publication][VideoTrace-R1] VideoTrace-R1: Long Video-based Retrieval-Augmented Generation via Reinforcement Learning</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/cao26m.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/cao26m/cao26m.pdf">PDF</a>
+VideoTrace-R1 indexes ordered video-event chains as TRT primitives, using them separately for training rewards and retrieved context for frozen models.</p>
+</li>
+<li><p><strong>[2026-06-11 · first submission][CARVE / V-RAGBench] Rethinking RAG in Long Videos: What to Retrieve and How to Use It?</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2606.13141">Paper</a> · <a href="https://arxiv.org/pdf/2606.13141v2">PDF</a>
+CARVE chooses visual/textual and frame/segment representations for each video chunk, then carries the winning configuration into generation. V-RAGBench separates retrieval from answering using long-video evidence checks.</p>
+</li>
+<li><p><strong>[2026-04-14 · first submission][MoshiRAG] MoshiRAG: Asynchronous Knowledge Retrieval for Full-Duplex Speech Language Models</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/chien26b.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/chien26b/chien26b.pdf">PDF</a> · <a href="https://github.com/kyutai-labs/moshi-rag">Code</a>
+MoshiRAG predicts retrieval triggers during full-duplex speech generation,asynchronously obtains reference text and streams it into model inputs. It uses the interval between response onset and informative keywords to incorporate external knowledge.</p>
+</li>
+<li><p><strong>[2026-04-06 · first submission][G2F-RAG] Graph-to-Frame RAG: Visual-Space Knowledge Fusion for Training-Free and Auditable Video Reasoning</strong> [CVPR 2026] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Graph-to-Frame_RAG_Visual-Space_Knowledge_Fusion_for_Training-Free_and_Auditable_Video_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Graph-to-Frame_RAG_Visual-Space_Knowledge_Fusion_for_Training-Free_and_Auditable_Video_CVPR_2026_paper.pdf">PDF</a>
+G2F-RAG renders a compact retrieved video-knowledge subgraph as one visual frame and routes difficult questions to that augmented input.</p>
+</li>
+<li><p><strong>[2026-03-28 · first submission][SceneBench / Scene-RAG] Seeing the Scene Matters: Revealing Forgetting in Video Understanding Models with a Scene-Aware Long-Video Benchmark</strong> [CVPR 2026] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Seeing_the_Scene_Matters_Revealing_Forgetting_in_Video_Understanding_Models_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_Seeing_the_Scene_Matters_Revealing_Forgetting_in_Video_Understanding_Models_CVPR_2026_paper.pdf">PDF</a>
+SceneBench tests scene-level long-range video understanding, while Scene-RAG adds aligned visual/audio scene memory.</p>
+</li>
+<li><p><strong>[2026-01-20 · first submission][Hierarchical Long Video Understanding with Audiovisual Entity Cohesion and Agentic Search] Hierarchical Long Video Understanding with Audiovisual Entity Cohesion and Agentic Search</strong> [CVPR 2026] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yin_Hierarchical_Long_Video_Understanding_with_Audiovisual_Entity_Cohesion_and_Agentic_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yin_Hierarchical_Long_Video_Understanding_with_Audiovisual_Entity_Cohesion_and_Agentic_CVPR_2026_paper.pdf">PDF</a>
+Hierarchical audiovisual retrieval consolidates cross-clip entities through speakers and indexes global, scene, clip and entity information.</p>
+</li>
+<li><p><strong>[2026 · year only][StreamRAG] StreamRAG: Enhancing Real-Time Video Understanding with Retrieval Augmentation</strong> [CVPR 2026] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Xie_StreamRAG_Enhancing_Real-Time_Video_Understanding_with_Retrieval_Augmentation_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Xie_StreamRAG_Enhancing_Real-Time_Video_Understanding_with_Retrieval_Augmentation_CVPR_2026_paper.pdf">PDF</a>
+StreamRAG detects event boundaries in arrived video, validates and reuses previous caption prefixes, and chooses historical knowledge injection according to query recency.</p>
+</li>
+<li><p><strong>[2025-10-02 · first submission][Stream RAG] Stream RAG: Instant and Accurate Spoken Dialogue Systems with Streaming Tool Usage</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/arora26a.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/arora26a/arora26a.pdf">PDF</a>
+Stream RAG predicts and schedules retrieval before a user finishes speaking, overlapping tool delay with speech.</p>
+</li>
+</ul>
+<h3 id="domain-specific-knowledge-units">Domain-specific knowledge units</h3>
+<ul>
+<li><p><strong>[2026 · year only][Reaction-Thinker] Towards Knowledge‑and‑Data‑Driven Organic Reaction Prediction: RAG‑Enhanced and Reasoning‑Powered Hybrid System with LLMs</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/788eacd23404e97282e465be89cf7a99-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/788eacd23404e97282e465be89cf7a99-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/GuliGuli-Boom/Reaction-Thinker">Code</a>
+Reaction-Thinker routes organic-reaction inputs to a retrieval-based predictor or an SFT/GRPO reasoning predictor according to the availability of similar examples.</p>
+</li>
+<li><p><strong>[2025-10-12 · first submission][PRISM] PRISM: Enhancing PRotein Inverse Folding through Fine- Grained Retrieval on Structure-Sequence Multimodal Representations</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/fb3e5143caec480036c43b063e1a55a1-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/fb3e5143caec480036c43b063e1a55a1-Paper-Conference.pdf">PDF</a>
+PRISM retrieves residue-neighborhood structure/sequence representations to improve protein inverse folding through mixed self- and cross-attention.</p>
+</li>
+<li><p><strong>[2025-10-06 · first submission][Aria] Aria: an Agent for Retrieval and Iterative Auto-Formalization via Dependency Graph</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/13d08d8dee96cacff8ccac07d512bf2e-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/13d08d8dee96cacff8ccac07d512bf2e-Paper-Conference.pdf">PDF</a>
+Aria decomposes concepts through Mathlib retrieval and dependency graphs, synthesizes Lean statements bottom-up and retrieves term definitions for semantic checking.</p>
+</li>
+</ul>
+<h3 id="process-supervision-and-retrieval-credit">Process supervision and retrieval credit</h3>
+<ul>
+<li><p><strong>[2026-10-29 · first submission][On-policy State Training] Retrieving from Your Own Mistakes: On-Policy Training of Embedding Models for Multi-Hop Retrieval-Augmented Generation</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2610.40409">Paper</a> · <a href="https://arxiv.org/pdf/2610.40409v1">PDF</a> · <a href="https://github.com/yausankit/on-policy-state-training">Code</a>
+On-policy retriever training exposes the query encoder to states reached after its own errors, closing part of the gap between gold evidence histories and deployment.</p>
+</li>
+<li><p><strong>[2026-10 · publication month][CRAFT] Does Faithfulness-Guided Alignment Hurt Accuracy? Unlocking Accurate and Faithful Post-Retrieval Reasoning</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.1447/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1447.pdf">PDF</a>
+CRAFT structures post-retrieval responses into plan, gold_docs, reason and answer fields and trains them with format, citation, answer and semantic-audit rewards.</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/faithful-post-retrieval-fig-03.png"><img alt="Track total reward and individual audit components separately" decoding="async" height="456" loading="lazy" src="assets/figures/faithful-post-retrieval-fig-03.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>Track total reward and individual audit components separately.</strong> CRAFT Figure3 retains four training panels for0.5B,1.5B,3B and7B models. The left axis reports total reward and the right axis its format,support-document,faithfulness and answer components. With the CRAFTv1 template fixed, compare component dynamics across model scales.</p>
+<p class="figure-credit">Figure 3 · Yu Liu et al. · <a href="https://aclanthology.org/2026.emnlp-main.1447/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>[2026-09-29 · first submission][BRIDGE] BRIDGE: Bilevel Retrieval-Credit-Aware Agentic Reinforcement Learning</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.36505">Paper</a> · <a href="https://arxiv.org/pdf/2609.36505">PDF</a>
+BRIDGE couples retrieval and search-agent learning through bilevel optimization, adapting retrieval before policy updates and combining answer likelihood with outcome rewards.</p>
+</li>
+<li><p><strong>[2026-07 · publication month][Eval-RAR] Eval-RAR: Evaluation-Driven Retrieval-Augmented Reasoning via Reinforcement Learning</strong> [Findings ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.189/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.189.pdf">PDF</a>
+Eval-RAR adds an explicit evaluation after each search and supplies answer-hit feedback when the final answer is wrong.</p>
+</li>
+<li><p><strong>[2025-08-31 · first submission][EviNoteRAG] EviNoteRAG: Enhancing RAG Models via Quality-Augmented Evidence Notes</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.2108/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.2108.pdf">PDF</a>
+EviNoteRAG inserts evidence notes into a retrieval trajectory and rewards their support for the reference answer.</p>
+</li>
+<li><p><strong>[2025-05-27 · first submission][RioRAG] Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-long.612/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.612.pdf">PDF</a> · <a href="https://github.com/RUCAIBox/RioRAG">Code</a>
+RIO-RAG uses information-nugget coverage from live web evidence to train concise, information-rich long-form answers.</p>
+</li>
+</ul>
+<h3 id="retriever-training-and-alignment">Retriever training and alignment</h3>
+<ul>
+<li><p><strong>[2026-10-26 · first submission][ACARe] ACARE: Agent-Context-Aware Reranker for Iterative Search</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2610.35840">Paper</a> · <a href="https://arxiv.org/pdf/2610.35840v1">PDF</a>
+ACARe gives a reranker the original goal and current search reasoning, restoring intent omitted from a subquery.</p>
+</li>
+<li><p><strong>[2026-04-29 · first submission][RRK] Efficient Listwise Reranking with Compressed Document Representations</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.1336/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1336.pdf">PDF</a>
+RRK performs listwise reranking directly over compressed document representations.</p>
+</li>
+<li><p><strong>[2026-02-21 · first submission][CoRAG] Rethinking Retrieval-Augmented Generation as a Cooperative Decision-Making Problem</strong> [Findings of ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.2157/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.2157.pdf">PDF</a> · <a href="https://github.com/CoderrrSong/CoRAG">Code</a>
+CoRAG jointly adapts reranking and reading through a shared answer reward.</p>
+</li>
+<li><p><strong>[2026-02-03 · first submission][BAR-RAG] Rethinking the Reranker: Boundary-Aware Evidence Selection for Robust Retrieval-Augmented Generation</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/sun26p.html">Paper</a> · <a href="https://arxiv.org/pdf/2602.03689">PDF</a> · <a href="https://github.com/GasolSun36/BAR-RAG">Code</a>
+BAR-RAG trains a selector to construct challenging evidence for generator training, then discards that selector for ordinary retrieval-time inference.</p>
+</li>
+<li><p><strong>[2026-01-17 · first submission][Agentic-R] Agentic-R: Learning to Retrieve for Agentic Search</strong> [Findings ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.785/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.785.pdf">PDF</a> · <a href="https://github.com/8421BCD/Agentic-R">Code</a>
+Agentic-R alternates retriever and search-agent training using relevance and continuation success after evidence replacement.</p>
+</li>
+<li><p><strong>[2025-11-20 · first submission][ARK] ARK: Answer-Centric Retriever Tuning via KG-augmented Curriculum Learning</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-long.371/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.371.pdf">PDF</a> · <a href="https://github.com/valleysprings/ARK">Code</a>
+ARK selects answer-aligned retrieval positives and trains a retriever through a knowledge-graph curriculum.</p>
+</li>
+<li><p><strong>[2025-05-16 · first submission][DRAGON] DRAGON: Domain-specific Robust Automatic Data Generation for RAG Optimization</strong> [Findings EACL 2026] <a href="https://aclanthology.org/2026.findings-eacl.56/">Paper</a> · <a href="https://aclanthology.org/2026.findings-eacl.56.pdf">PDF</a>
+DRAGON synthesizes domain retrieval training data across logical complexity and evidence completeness using question/answer/clue/source-sentence mappings.</p>
+</li>
+</ul>
+<h3 id="process-rewards-and-retrieval-credit">Process rewards and retrieval credit</h3>
+<ul>
+<li><strong>[2026-01-29 · first submission][JADE] JADE: Bridging the Strategic-Operational Gap in Dynamic Agentic RAG</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/chen26gh.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/chen26gh/chen26gh.pdf">PDF</a> · <a href="https://github.com/chenyiqun/JADE">Code</a>
+JADE jointly trains a workflow planner and role-conditioned executors on one shared LLM for dynamic retrieval-augmented QA.</li>
+</ul>
+</main></body></html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>evidence-links-and-recovery</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="from-reachable-candidates-to-complete-evidence-links-selection-and-recovery">From reachable candidates to complete evidence: links, selection and recovery</h1>
+<p>Graph connectivity, semantic similarity, complete evidence coverage and correct answers are different objects. This comparison follows the stated scientific versions, intervention stages, supervision and cost, leaving cross-paper scores within their original protocols.</p>
+<table>
+<thead>
+<tr>
+  <th>Work and body</th>
+  <th>Controlled object</th>
+  <th>Evidence and controls</th>
+  <th>Budget and conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.01910v1">EAGR</a>, sections 3–5</td>
+  <td>Accumulated evidence guides implicit graph exploration; descriptors are VectorDB metadata</td>
+  <td>Four seeds, at most thirty passages; three multi-hop sets with 1,000 questions each; evidence/edge/reranking removals; separate substring/model accuracy with matched reader</td>
+  <td>Offline extraction and node/frontier LLM calls remain. Evidence-chain values are support proxies. Table 1 gains 7.3 points over vanilla; the abstract's 17% has a different stated magnitude</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2608.29753v1">PAGE-RAG</a>, Method/Tables 1–3/Appendix A</td>
+  <td>Temporary candidate-pool graph; provenance, specificity and hub penalties guide paths</td>
+  <td>Five sentences or five native backend documents/passages/chunks; support scoring/selection ablations and candidate noise</td>
+  <td>Units leave tokens/build budgets distinct. GraphRAG is a controlled local-connectivity baseline. Abstract +3.3 and main-table +7.00 points remain separate</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.29695v2">EvLink</a>, sections 3–4/Appendix A</td>
+  <td>Source-backed relation links expose bridge passages; noisy-OR selects complementary evidence</td>
+  <td>Five QA sets with 1,000 questions each; matched seeds/edges/degrees; R@5 versus All@5</td>
+  <td>11.85M offline and 1.51M online auxiliary tokens for 1,000 questions exclude final answers. Some baselines are quoted. Fixed-score coverage guarantees leave source truth separate</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2606.30093v1">TIGRAG</a>, sections 3–4/Tables 1–10</td>
+  <td>Token co-occurrence PPR, then new-entity query expansion</td>
+  <td>Three sets with 1,000 questions each; common Gemma3/Nomic/hardware; BM25/PPR/cosine/hop controls</td>
+  <td>Table 4 online time includes generation. NER/encoding/indexing remain despite avoiding LLM relation extraction. MuSiQue EM is slightly below HippoRAG2</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.40409v1">On-policy State Training</a>, sections 3–5/Appendices B/E/F</td>
+  <td>Query encoder learns recovery from its own erroneous histories, with fixed document index</td>
+  <td>Dynamic gold-evidence oracle; half standard histories/half per-epoch policy states; fixed-state recovery, error deletion, synthetic corruption and shared negatives</td>
+  <td>Supervision remains despite no LLM reward. Dagger-marked long-chain graph baselines use smaller corpora. Main results use five seeds; most mechanism probes use one</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.11390v2">VikingRAG</a>, sections 3–6/Tables 2–7</td>
+  <td>URI access, query-conditioned experience edges and one-round-to-multi-round escalation</td>
+  <td>Six structured-document sets; independently generated historical questions and edges frozen before test access; cold/warm conditions separate</td>
+  <td>Query-token ratios exclude historical question generation/answering. Ingestion previews add cost. Same-document history differs from unseen-document transfer; N/A denotes twenty-four-hour ingestion failure</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/b144c7c9d0c0e050a0d83b7b8c8734e8-Abstract-Conference.html">Distill-SynthKG</a>, sections 3–7</td>
+  <td>Synthetic decontextualized propositions/quadruples distilled into 8B, then a proposition/entity graph</td>
+  <td>100K synthetic items, 30K main training; three sets of 1,000 questions; KG-source/retrieval-framework crossings and human triple/output checks</td>
+  <td>Recall coverage differs from precision. Average previous-chunk reference distance leaves arbitrary distant-reference guarantees open. Synthesis/training, indexing and reranking have separate costs</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/b8c194e385f1d116710e24c30315dd2f-Abstract-Conference.html">RGS</a>, sections 3–5/Appendix A</td>
+  <td>Reranker-guided DiskANN traversal expands beyond an initial pool</td>
+  <td>BRIGHT/FollowIR/M-BEIR; 100/300/500 scanned documents; embedding, graph and reranker controls</td>
+  <td>Scan limits leave calls/tokens unmatched, though Appendix A Figure 7 separately compares real API/tokens and retains BRIGHT gains. nDCG measures retrieval; navigability assumptions bound graph guarantees</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/114273bb8d7969c60ab2a97adad609e1-Abstract-Conference.html">CompactDS</a>, sections 3–4/Appendix C</td>
+  <td>Diverse high-quality corpora, ANN and stronger encoder reranking test simple retrieval</td>
+  <td>Five reasoning sets/multiple bases; same-Contriever and GRIT reranking separate; 13-gram and post-hoc LLM decontamination</td>
+  <td>Main index uses 456GB RAM. Subsecond timing covers retrieval. Gold-answer oracle is privileged; decontamination leaves pretraining/semantic overlap unresolved</td>
+</tr>
+</tbody>
+</table>
+<h2 id="differences-that-change-the-conclusion">Differences that change the conclusion</h2>
+<p>EAGR stores shared descriptors for implicit neighbors and lets online evidence guide exploration. EvLink constructs directed transitions backed by source facts offline. PAGE-RAG forms a graph inside an existing pool, while RGS searches a larger document-neighbor graph with a reranker. Final top-five outputs therefore have different reachability conditions.</p>
+<p>TIGRAG reduces relation-extraction cost using statistical co-occurrence. SynthKG instead distills extraction from synthetic supervision into a smaller model. The former offers weaker semantic edges; the latter pays synthesis/training costs. CompactDS further shows that corpus diversity and a strong encoder can change reasoning scores. Complex control policies need a well-tuned simple-retrieval comparator.</p>
+<p>On-policy training's fixed erroneous-state evaluation reduces the possibility that a new encoder merely encounters easier states. Shared-negative-pool tests retain gains while acknowledging that changing negatives explains part of the improvement. Gold-guided error deletion remains a research oracle. VikingRAG's experience edges come from historical task traces, so history coverage and warming cost accompany results.</p>
+<h2 id="fields-to-retain-in-a-common-evaluation">Fields to retain in a common evaluation</h2>
+<table>
+<thead>
+<tr>
+  <th>Object</th>
+  <th>Report</th>
+  <th>Interpretation to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Complete recall</td>
+  <td>Supporting R@k, complete C@k/All@k and candidate recall ceiling</td>
+  <td>High average recall establishes a complete chain</td>
+</tr>
+<tr>
+  <td>Evidence units</td>
+  <td>Sentences/passages/documents, tokens/bytes and summaries/propositions</td>
+  <td>Five items establish equal input budgets</td>
+</tr>
+<tr>
+  <td>Supervision</td>
+  <td>Gold passages, synthetic QA, answer rewards and threshold/checkpoint selection sets</td>
+  <td>Avoiding LLM training removes supervision</td>
+</tr>
+<tr>
+  <td>Cost</td>
+  <td>Synthesis/training, ingestion, historical warming, online retrieval/verification/final generation</td>
+  <td>Query-token savings establish lifecycle savings</td>
+</tr>
+<tr>
+  <td>Truth/auditability</td>
+  <td>Source spans, relation audits, independent answer scoring and error sets</td>
+  <td>Traceability establishes relation truth or factual answers</td>
+</tr>
+</tbody>
+</table>
+<p>Versions, implementations and limitations remain in the <a href="data/papers.json">structured index</a> and <a href="README.html">home</a>. These studies do not jointly constitute a shared-corpus, shared-base, full-budget leaderboard.</p>
+</main></body></html>

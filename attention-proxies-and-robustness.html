@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>attention-proxies-and-robustness</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="attention-proxies-and-robustness">Attention proxies and robustness</h1>
+<h2 id="av-filter-stealth-lens">AV Filter (Stealth Lens)</h2>
+<p><strong><a href="https://proceedings.mlr.press/v306/choudhary26b.html">Through the Stealth Lens: Attention-Aware Defenses Against Poisoning in RAG</a></strong> · ICML 2026 · <a href="https://arxiv.org/pdf/2506.04390">PDF</a> · <a href="https://github.com/sarthak-choudhary/Stealthy_Attacks_Against_RAG">Code</a></p>
+<p>Authors: Sarthak Choudhary, Nils Palumbo, Ashish Hooda, Krishnamurthy Dj Dvijotham, Somesh Jha.</p>
+<p><strong>Mechanism.</strong> AV Filter uses response-to-passage normalized attention to identify unusually influential passages, iteratively removing and rescoring them within a corruption budget.</p>
+<p><strong>Training and operation.</strong> NPAS averages layers/heads, aggregates response attention to each passage’s top-alpha tokens and normalizes across passages. Initial score sorting mitigates position effects. When variance exceeds a threshold, remove the highest-scoring passage until variance is low or the retained count reaches floor((1-epsilon)k). Threshold26.2 is the clean RQA/Llama2 mean plus one standard deviation; alpha is5,10or all tokens. SADG compares paired clean/corrupted sets, while operational filtering receives the current set. Attention is an influence proxy; empirical detection and general security guarantees are separate claims.</p>
+<p><strong>Experiments and metrics.</strong> Four QA benchmarks use100queries each, Google or Wikipedia retrieval, top10and default one poisoned passage. Five models include GPT-4o with Mistral auxiliary attention; results generally average five seeds. Clean ACC, attacked RACC and target ASR are separate. Table3 Mistral/RQA/PIA with alpha10gives64.8/2.8 versus Vanilla52.2/26.6. NQ/PIA with alpha5gives54.4/3.0 versus Keyword50/1.0. Table2 clean Mistral/RQA with all-token alpha is64 versus Vanilla72. Mean CIR0.78and DACC0.86 condition on successful attacks against Vanilla. Removing any passage from a clean set counts as a false positive; Table11’s six cells at threshold26.2 average0.24.</p>
+<p><strong>Comparison conditions.</strong> Assumptions require minority corruption, at least two agreeing benign supports, response-targeted attacks and attention access or a transferring auxiliary model. Sparse correct evidence can look anomalous; style/exfiltration tasks need separate tests. Fixed top-alpha reduces additive length bias while input changes still affect softmax attention. Attention extraction can share a forward pass, but iterative filtering/regeneration and GPT auxiliary calls retain costs; a full serving-latency table is absent. Adaptive tests use20queries per dataset with full input/model access and per-query optimization up to roughly10000seconds; reported maximum ASR is35%. Table14 Llama2/Hotpot/PIA all-token ASR44 exceeds Keyword25, bounding an all-settings superiority statement. Tables15and3 use differing configuration values and are not merged for gains. Reuse should audit dataset splits and overlap between threshold calibration and testing.</p>
+<p><strong>Version.</strong> The ICML2026 formal record supplies the title, five authors and pages20543–20565. Proceedings publication is2026-09-29; the read arXiv v2 header dates2026-05-22. First-submission date remains unknown. Through the Stealth Lens: Rethinking Attacks and Defenses in RAG is retained as an earlier-title discovery alias.</p>
+<p><strong>Authors and versions.</strong> Five author identities and order match the official index. Body Krishnamurthy (Dj) Dvijotham and formal Krishnamurthy Dj Dvijotham retain their punctuation variants.</p>
+<p>The scientific description follows arXiv2506.04390v2, sections3–6, pages3–9; Appendix A, page13 and D.2–D.8, pages19–23. Tables2/3 visually checked; Algorithm1 and Tables10/11/14/15 read directly.</p>
+<h2 id="align-attention-consensus-and-masks">Align attention, consensus and masks</h2>
+<p>AV Filter observes response-to-passage score variance; RADAR selects coherent atomic answers through an NLI graph; SDAG restricts inter-document attention. Match candidates, corruption permissions and readers, varying evidence redundancy and multihop dependencies. Measure retained evidence, source truth, final answers and full cost. State minority-corruption, benign-consensus and external-ground-truth assumptions separately. Target ASR, other errors, clean accuracy and benign removal retain independent denominators.</p>
+<table>
+<thead>
+<tr>
+  <th>Protocol</th>
+  <th>Data units/splits</th>
+  <th>Metrics, controls and budget</th>
+  <th>Resources/access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>AV Filter (Stealth Lens)</td>
+  <td>Four QA benchmarks use100queries each, Google or Wikipedia retrieval, top10and default one poisoned passage. Five models include GPT-4o with Mistral auxiliary attention; results generally average five seeds. Clean ACC, attacked RACC and target ASR are separate. Table3 Mistral/RQA/PIA with alpha10gives64.8/2.8 versus Vanilla52.2/26.6. NQ/PIA with alpha5gives54.4/3.0 versus Keyword50/1.0. Table2 clean Mistral/RQA with all-token alpha is64 versus Vanilla72. Mean CIR0.78and DACC0.86 condition on successful attacks against Vanilla. Removing any passage from a clean set counts as a false positive; Table11’s six cells at threshold26.2 average0.24.</td>
+  <td>Assumptions require minority corruption, at least two agreeing benign supports, response-targeted attacks and attention access or a transferring auxiliary model. Sparse correct evidence can look anomalous; style/exfiltration tasks need separate tests. Fixed top-alpha reduces additive length bias while input changes still affect softmax attention. Attention extraction can share a forward pass, but iterative filtering/regeneration and GPT auxiliary calls retain costs; a full serving-latency table is absent. Adaptive tests use20queries per dataset with full input/model access and per-query optimization up to roughly10000seconds; reported maximum ASR is35%. Table14 Llama2/Hotpot/PIA all-token ASR44 exceeds Keyword25, bounding an all-settings superiority statement. Tables15and3 use differing configuration values and are not merged for gains. Reuse should audit dataset splits and overlap between threshold calibration and testing.</td>
+  <td><a href="https://proceedings.mlr.press/v306/choudhary26b.html">Paper</a> · <a href="https://github.com/sarthak-choudhary/Stealthy_Attacks_Against_RAG">Code</a>; Data, model and source terms/access conditions apply separately; experimental and demonstration versions retain separate records.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

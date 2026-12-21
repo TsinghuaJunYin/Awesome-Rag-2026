@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>evolution-and-video</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="from-fixed-retrieval-to-index-evolution-and-streaming-video">From fixed retrieval to index evolution and streaming video</h1>
+<p>Updating may mean reselecting evidence, rewriting current-task memory, changing index keys, training model parameters or adding arriving video. These six methods change different states under different feedback permissions. Version and formal publication records remain separate.</p>
+<h2 id="state-feedback-and-access">State, feedback and access</h2>
+<table>
+<thead>
+<tr>
+  <th>Work</th>
+  <th>State changed</th>
+  <th>Feedback/supervision</th>
+  <th>Main experiments</th>
+  <th>Interpretation conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://arxiv.org/abs/2005.11401">RAG, Lewis et al.</a></td>
+  <td>Query encoder and BART tuned; index/document encoder frozen</td>
+  <td>Marginal task-answer likelihood; DPR initialization already has retrieval supervision</td>
+  <td>Four open QA datasets, generation/FEVER, retriever ablations and index replacement for 82 changed offices</td>
+  <td>RAG-Token mixes a fixed top-k set rather than searching per token; no task-document labels does not mean no retrieval supervision</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.19656">SELF-INDEX</a></td>
+  <td>Document retrieval keys rewritten while model/source text stay fixed</td>
+  <td>Co-retrieval diagnosis, model validation and simulated queries</td>
+  <td>BRIGHT/table retrieval, search agents, memory applications, validation ablations and offline costs</td>
+  <td>Held-out evaluation queries do not ensure unbiased simulations or monotonic future-task improvement</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2603.03293">SE-Search</a></td>
+  <td>Search-policy RL and current-task memory</td>
+  <td>Answer F1, memory answer-string CEM, atomic-query and format rewards</td>
+  <td>Seven QA datasets, matched retrieval, incremental components, search count and scale</td>
+  <td>Current-task memory is not a cross-task experience database; answer coverage is not evidence sufficiency or marginal causal retrieval credit</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2606.13141">CARVE/V-RAGBench</a></td>
+  <td>Per-chunk modality/granularity selection passed to generation</td>
+  <td>No task-specific training; pretrained embeddings/reranking and model-filtered benchmark</td>
+  <td>216 long videos/2,100 questions; retrieval/ranking and answers separate; routing/configuration ablations</td>
+  <td>Within-video retrieval; four representations, captions and multimodal reranking still cost resources; uniqueness checks have bounded coverage</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.18746">VTG-RAG</a></td>
+  <td>Query-relevant clips selected before graph construction; memory guides further retrieval</td>
+  <td>Similarity rules, captions/ASR/extraction and iterative generation</td>
+  <td>Video-MME/LongVideoBench, matched answer-frame counts and three component controls</td>
+  <td>Text sources differ; subtitle-free still uses ASR; timestamp filtering alone does not exclude all future information</td>
+</tr>
+<tr>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Xie_StreamRAG_Enhancing_Real-Time_Video_Understanding_with_Retrieval_Augmentation_CVPR_2026_paper.html">StreamRAG</a></td>
+  <td>Arrived events enter a caption database; query recency selects history</td>
+  <td>Frame-similarity boundaries, caption-confidence checks and model recency scores</td>
+  <td>OVO/StreamingBench, SES/KEA/DKI, prefix reuse and latency</td>
+  <td>Text-prefix reuse differs from old visual-KV reuse; offline full-video and online-prefix access differ; full-response timeliness remains separate</td>
+</tr>
+</tbody>
+</table>
+<h2 id="separate-model-index-and-task-memory-learning">Separate model, index and task-memory learning</h2>
+<p>Original RAG tunes the query encoder/generator by task likelihood. SELF-INDEX diagnoses and validates nonparametric key changes. SE-Search uses GRPO to improve search trajectories. Index keys differ from source evidence, and task memory differs from a persistent skill. A combined system needs explicit cross-query persistence, update timing and error rollback rules.</p>
+<p>SELF-INDEX's main setup optimizes with simulated queries and excludes evaluation queries. This tests transfer outside those evaluation queries, not lifelong learning from real user traffic. Its appendix accounts for simulation, diagnosis, rewriting, validation and rejected proposals. Online API cost excludes index optimization, retrieval services and evaluation; deployment should amortize them over query volume.</p>
+<p>SE-Search memory rewards check reference-answer strings. Query rewards encourage fewer or additional searches according to final correctness; GRPO uses the combined trajectory score. This provides richer feedback than terminal EM while leaving the effect of deleting a particular retrieval unmeasured. The <a href="protocol-comparison.html">process-reward comparison</a> uses the same distinction.</p>
+<h2 id="test-video-evidence-necessity-and-representation-separately">Test video evidence necessity and representation separately</h2>
+<p>V-RAGBench removes questions answerable without video or from alternative chunks, with independent human spot checks. Version 2 reports 577 QA answerability checks, 10,206 nonevidence-window/query checks and 2,648 same-video query-pair deduplication checks. These are different counting units. The 97.1% unanswerable nonevidence-window result does not establish unique evidence for every question/model. Removing repeated events clarifies retrieval measurement while changing real-world video coverage.</p>
+<p>CARVE reranks four representation routes with configuration labels and supplies only the best representation of each chunk to the reader. Gains can come from both which chunk is retrieved and how it is read. Fixed-recalled-chunk query-routing controls help isolate the second factor. Multiroute indexing, visual descriptions, reranking and generation require separate cost accounts.</p>
+<p>VTG-RAG truncates timestamped documents only when a query cutoff exists; LongVideoBench uses the complete video. Merged entities or summaries may already encode later information, so document filtering does not guarantee temporal causality throughout the pipeline. Large-model gains at 24 frames are 2.40 and 1.19 points. Systems with different text sources test the complete pipeline, leaving graph-only attribution conditional.</p>
+<p>StreamRAG restricts input to arrived frames, but event detection, captions, probability checks and retrieval all add delay. Table 3 trades faster operation at greater prefix reuse for lower accuracy. Those component numbers do not establish sustained-stream backlog, throughput or complete-answer p95 latency.</p>
+<h2 id="matched-experiments-that-distinguish-update-mechanisms">Matched experiments that distinguish update mechanisms</h2>
+<p>Fix the retriever, original text and generator. Compare no index changes, one offline rewrite and iterative-feedback rewrites across real/simulated and stationary/drifting queries. Retain failed/rejected changes and measure old-task regressions, index growth, rollback success and amortized cost. This separates additional generation, simulation fit and accumulating index experience.</p>
+<p>For video, independently fix visible frames, preprocessing-accessible frames and answer-input frames, then control ASR, official subtitles and caption sources. Compare fixed versus per-chunk representations on the same evidence, followed by prefix-only tests of graph fusion, event updates and temporal filtering. These controls separate representation gains, extra information and time consistency.</p>
+<p><a href="README.html">Papers</a> · <a href="data/papers.json">Structured index</a> · <a href="privacy-and-dynamics.html">Dynamic benchmarks and privacy</a></p>
+</main></body></html>

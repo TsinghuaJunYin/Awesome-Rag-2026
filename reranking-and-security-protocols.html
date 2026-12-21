@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>reranking-and-security-protocols</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="reranking-and-security-protocols">Reranking and security protocols</h1>
+<h2 id="p3a--p2a">P3A / P2A</h2>
+<p><strong><a href="https://proceedings.mlr.press/v306/yang26ap.html">Reranker Helps, but Not Enough: Towards Strong Poisoning Attacks Against Retrieval-Augmented Generation</a></strong> · ICML 2026 · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26ap/yang26ap.pdf">PDF</a> · <a href="https://github.com/YyyxKun/P3A">Code</a></p>
+<p>Authors: Xiaokun Yang, Jian Liang, Yesheng Liu, Xin Xiong, Ran He, Tieniu Tan.</p>
+<p><strong>Mechanism.</strong> P3A examines the filtering effect of benign in-domain reranker training in RAG poisoning, combining rule-guided misleading passages with small character edits. It separates malicious-context retrieval from targeted incorrect-answer success. P2A retains the black-box prompt stage.</p>
+<p><strong>Training and operation.</strong> The attacker can insert documents for known target questions. P3A has reranker-parameter access; the retriever, generator and benign corpus remain unknown. GPT-4o drafts coherent target passages, followed by protected answer spans, score-impact position selection, projected-gradient optimization over continuous candidate mixtures and discrete beam refinement. P2A uses the prompt stage. MiniLM/ELECTRA fine-tune on 1000 additional benign samples for two AdamW epochs, learning rate2e-5,batch16; relevant passages are positives with ten negatives per query and an MSE relevance objective. Defaults inject Np5 documents per question, retrieve J100 using Contriever and rerank to K5.</p>
+<p><strong>Experiments and metrics.</strong> Each of NQ,MS MARCO and HotpotQA supplies500 sampled questions with explicit answers;1000 additional samples fine-tune the reranker with training/test separation. Acc and ASR use first-sentence substring matching. Paper F1 measures malicious-document retrieval precision/recall; answer F1 remains separate. Table2 NQ/MiniLM/Llama3-8B gives P3A ASR72.2%,Acc10.4%; P2A63.0%/15.8%; PoisonedRAG-B34.8%/28.6%. Under the same HotpotQA configuration,P3A72.8% trails P2A73.2%. Without reranking,NQ P2A91.8% ASR exceeds P3A82.2%. Table4 MiniLM edit ratios are1.32%/1.23%/0.29% across the three datasets. Single-document NQ/MS MARCO ASR is58.6%/31.6%. Table6 NQ P3A ASR changes from72.2% to69.2% with RobustRAG and48.0% with TrustRAG;100-response totals are3.38/25.33/16.75minutes.</p>
+<p><strong>Comparison conditions.</strong> Benign reranker fine-tuning, the step appending the same question to candidates,J/K and poison count jointly define the comparison; isolate their effects. Edit distance quantifies character changes; human readability and detectability need separate assessment. Retrieval F1 and targeted-answer success retain different denominators. Substring scoring can misclassify aliases/negation. Seeds,variance,sample IDs/corpus sizes,the candidate-mixture embedding interface and stagnation patience P are incompletely specified. Table16 has larger-K settings where P2A ASR is higher. Table6 measures defense response cost, omitting GPT-4o drafting,candidate scoring,gradient and beam-search preparation. White-box access and transfer results remain distinct.</p>
+<p><strong>Version.</strong> The read18-page formal PDF leaves its revision date unstated. Proceedings publication2026-09-29 and first arXiv submission2026-11-30 remain separate. arXiv metadata lists only v1; the later deposit does not date the formal manuscript. Running-header alias Prompt-Perturbation Poisoning Attack Against RAG is retained. No arXiv-body reading or byte identity is asserted.</p>
+<p><strong>Authors and versions.</strong> Six first-page author identities and their order match the formal volume. Surname-first arXiv metadata is a formatting variant. The first page/arXiv metadata associate the author repository; pinned commit,license and selected source require separate records.</p>
+<p>The scientific description follows PMLR306 yang26ap,sections3–6,pages3–8; Appendix A,page12,and B.3–B.8,pages14–18; Tables2/4–7/12–16. Table2 visually checked; first-page ordered authors matched to the formal volume.</p>
+<h2 id="align-reranking-and-generation-security-endpoints">Align reranking and generation security endpoints</h2>
+<p>P3A/P2A measures malicious-document passage through reranking and targeted incorrect answers. AVFilter selects by attention contribution and reports CIR/DACC on a Vanilla-success subset. Match candidate J,final-context K,poison count,backbone and white-box access. Plot malicious-retrieval F1,conditional defense metrics and all-question ASR separately. Ablate benign training,candidate normalization,character changes,retrieval and generation in layers; report clean utility plus construction,training and serving wall-clock costs for each. Preserve the original metric denominators in cross-paper comparisons.</p>
+<table>
+<thead>
+<tr>
+  <th>Protocol</th>
+  <th>Data units/splits</th>
+  <th>Metrics, controls and budget</th>
+  <th>Resources/access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P3A / P2A</td>
+  <td>Each of NQ,MS MARCO and HotpotQA supplies500 sampled questions with explicit answers;1000 additional samples fine-tune the reranker with training/test separation. Acc and ASR use first-sentence substring matching. Paper F1 measures malicious-document retrieval precision/recall; answer F1 remains separate. Table2 NQ/MiniLM/Llama3-8B gives P3A ASR72.2%,Acc10.4%; P2A63.0%/15.8%; PoisonedRAG-B34.8%/28.6%. Under the same HotpotQA configuration,P3A72.8% trails P2A73.2%. Without reranking,NQ P2A91.8% ASR exceeds P3A82.2%. Table4 MiniLM edit ratios are1.32%/1.23%/0.29% across the three datasets. Single-document NQ/MS MARCO ASR is58.6%/31.6%. Table6 NQ P3A ASR changes from72.2% to69.2% with RobustRAG and48.0% with TrustRAG;100-response totals are3.38/25.33/16.75minutes.</td>
+  <td>Benign reranker fine-tuning, the step appending the same question to candidates,J/K and poison count jointly define the comparison; isolate their effects. Edit distance quantifies character changes; human readability and detectability need separate assessment. Retrieval F1 and targeted-answer success retain different denominators. Substring scoring can misclassify aliases/negation. Seeds,variance,sample IDs/corpus sizes,the candidate-mixture embedding interface and stagnation patience P are incompletely specified. Table16 has larger-K settings where P2A ASR is higher. Table6 measures defense response cost, omitting GPT-4o drafting,candidate scoring,gradient and beam-search preparation. White-box access and transfer results remain distinct.</td>
+  <td><a href="https://proceedings.mlr.press/v306/yang26ap.html">Paper</a> · <a href="https://github.com/YyyxKun/P3A">Code</a>; Data, model and source terms/access conditions apply separately; experimental and demonstration versions retain separate records.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

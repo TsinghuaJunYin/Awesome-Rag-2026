@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>reflection-and-answer-control</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="reflection-sufficiency-and-conflict-when-to-retrieve-and-how-to-answer">Reflection, sufficiency and conflict: when to retrieve and how to answer</h1>
+<p>Continuing retrieval, evidence support, conflict between sources and long-answer coverage are different decisions. Self-RAG, CWM, RioRAG and CoMMA supply reflection, prompt control, information coverage and memory-version handling at these respective levels.</p>
+<table>
+<thead>
+<tr>
+  <th>Work</th>
+  <th>Controlled object</th>
+  <th>Feedback and deployment access</th>
+  <th>Output or evaluation unit</th>
+  <th>Interpretation boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/25f7be9694d7b32d5cc670927b8091e1-Abstract-Conference.html">Self-RAG</a></td>
+  <td>Retrieval/relevance/support/utility tokens and segmented beam search</td>
+  <td>GPT-4 labels, critic and150k augmented supervision; inference uses learned reflection</td>
+  <td>Six-task answer hits, FactScore and citation precision/recall</td>
+  <td>Learned judgments;50k ablation differs from150k main training</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.56/">CWM</a></td>
+  <td>Self-PPL-guided keyword embedding scaling/direction</td>
+  <td>No parameter training; white-box probabilities/embeddings; triggered gold context</td>
+  <td>100questions per set; hyperparameter Best/AVG; three complete-pipeline calls</td>
+  <td>Ideal evidence access differs from live retrieval; Qwen retrieves100%</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.612/">RioRAG</a></td>
+  <td>GRPO coverage reward and final-answer length decay</td>
+  <td>ELI5 questions without human training answers; model-extracted/merged web nuggets</td>
+  <td>Fact recall/density and RAGChecker</td>
+  <td>Nugget provenance, source truth and completeness are separate; domain/subset scope uncertain</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.aacl-long.88/">CoMMA</a></td>
+  <td>Version clusters, intent and four answer modes</td>
+  <td>Heuristics then optional LLM; stored memory stays intact</td>
+  <td>Answerable-question lexical scores, all-question actions and conflict objects</td>
+  <td>Oracle sessions, one backbone/run; structured-conflict F1 is5.3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="retrieval-frequency-and-knowledge">Retrieval frequency and knowledge</h2>
+<p>Self-RAG’s threshold controls retrieval frequency, with PopQA more sensitive to reduced retrieval than PubHealth. CWM uses question perplexity as a control signal. Low perplexity can accompany a recently changed fact; unfamiliar wording can raise perplexity while leaving the underlying answer unchanged. Its full procedure includes module choice, meta-prompting and answer generation. The single Self-PPL forward pass measures one component of that procedure.</p>
+<h2 id="training-feedback-and-reward-semantics">Training feedback and reward semantics</h2>
+<p>Self-RAG uses supervised reflection-token learning. RioRAG removes human answer labels from training, while extraction, deduplication and coverage assessment still depend on models. Traceable nuggets make rewards inspectable; web errors, omitted claims and conflict merging can enter the target list. Verify both the original source and the nugget-to-source mapping when using coverage as a training signal.</p>
+<p>RioRAG’s information density divides fact count by answer length. Values138.8 or224.6 retain that scale. Serial reward evaluation takes2.32s versus1.19s for a generative reward; parallel/asynchronous figures depend on execution choices. Length decay applies to the final answer, so total reasoning tokens and wall-clock cost require direct measurement.</p>
+<h2 id="missing-evidence-and-conflicting-versions">Missing evidence and conflicting versions</h2>
+<p>CoMMA controls different versions of the same entity-slot according to question intent. A current-state question can adopt a correction, a historical question can preserve an earlier value, and a source question can explain who said what and when. Additional retrieval addresses missing information; intent and provenance govern which version answers the question. Action evaluation merges direct and qualified responses into answer, leaving qualification quality as a separate outcome.</p>
+<p>The50-question conflict diagnostic gives answer F1 57.2, while structured-conflict F1 is5.3 and overwrite EM31.3 exceeds CoMMA27.1. Both methods reach95 on the20-case external diagnostic. Baselines returning no structured conflict object have a different output interface from the explicit conflict scorer. These settings support bounded read-time control claims; larger-history retrieval and write-time maintenance need their own comparisons.</p>
+<h2 id="hyperparameters-uncertainty-and-endpoints">Hyperparameters, uncertainty and endpoints</h2>
+<p>CWM’s Best denotes the highest hyperparameter setting and AVG averages settings. Seed uncertainty needs repeated runs with fixed settings. Qwen’s100% retrieval rate describes a configuration that performs retrieval throughout. Evaluate retrieval utility, incorrect stopping, redundant calls, answer quality and full cost together, using the same evidence permissions and final-answer scorer.</p>
+<h2 id="method-profiles-and-experimental-conditions">Method profiles and experimental conditions</h2>
+<h3 id="self-rag">Self-RAG</h3>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/25f7be9694d7b32d5cc670927b8091e1-Abstract-Conference.html">Self-RAG</a> — Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</p>
+<p>GPT-4 labels retrieval, relevance, support and utility. A distilled 7B critic augments 150k instruction pairs offline. Llama2-7B/13B learns text and reflection tokens with next-token loss while masking retrieved-text loss. Retrieve-probability thresholds trigger retrieval; parallel document continuations and segment beam 2 combine relevance/support/utility scores with adjustable weights.</p>
+<p>Six tasks cover long-tail PopQA 1,399, Trivia 11,313, PubHealth, ARC, Bio and ASQA.13B PopQA 55.8/Trivia 69.3 use gold-substring hits. ASQA citation precision/recall 70.3/71.3 compare with Ret-ChatGPT65.1/76.6. Default five documents sometimes add five web pages. In50k ablations, removing the critic changes ASQA str-em 32.1 to 18.1; greater support weight improves citation precision while reducing MAUVE.</p>
+<p>GPT-4 and critic outputs supply supervision. Citation support remains separate from external factual truth and unsupported outputs remain. Multi-segment/document beams add compute; lowering retrieval particularly harms PopQA. Task-specific corpora and search access must be matched, and 50k ablations have a different training scale from 150k main results.</p>
+<h3 id="cwm">CWM</h3>
+<p><a href="https://aclanthology.org/2026.findings-emnlp.56/">CWM</a> — CWM: Controllable White-Box Meta-Prompting for Adaptive Retrieval-Augmented Generation and Reasoning Ability</p>
+<p>Pre-generation NLL/Self-PPL maps through three thresholds and smoothed pieces to a signed control. Retrieval-keyword spans receive scaling and orthogonal-direction changes to avoid normalization cancellation. A subset of forty atomic modules forms the meta-prompt. No training is required, but logits and embeddings need white-box access.</p>
+<p>HotpotQA, MuSiQue and StrategyQA each use 100 questions with GPT-oss20B, Qwen3-14B and Llama3.1-8B. Triggered methods receive identical gold contexts. Qwen Hotpot best/mean F1 is 84.96/84.26 versus direct gold-context81.95; Qwen retrieves100% on all three sets. The complete workflow makes three generation calls. Hotpot time36.23s versus Self-Discover37.34 uses neither vLLM nor FlashAttention. BBH/T4D/MATH500 are additional tests.</p>
+<p>Gold-context routing is distinct from real end-to-end retrieval. Best/AVG summarize hyperparameter settings, not independent training seeds. A Self-PPL forward is only one component of the pipeline. Familiar-looking fresh questions may still need evidence. Router saturation exposes model dependence; text-only black-box APIs lack required access.</p>
+<h3 id="riorag">RioRAG</h3>
+<p><a href="https://aclanthology.org/2026.acl-long.612/">RioRAG</a> — Reinforced Informativeness Optimization for Long-Form Retrieval-Augmented Generation</p>
+<p>Ten thousand ELI5 questions are retained while human answers are discarded. Extract extracts page nuggets and MergeCluster deduplicates them while retaining stances. GRPO rewards the fraction covered by the final answer and exponentially penalizes its length; reasoning tokens are outside that length penalty.</p>
+<p>Qwen2.5-1.5B, 7B and 14B support initialization analyses. Across eight LongFact categories, mean factual recall/information density is 72.8/138.8 versus 63.2/119.7 for SFT Gopher. RAGChecker reports factual recall 66.3, information density 224.6 and faithfulness 58.2. Reward, decomposition, length and off-policy ablations are included. Serial reward time is 2.32 seconds versus 1.19 for a generation judge; parallel and asynchronous variants are 0.98 and 0.72 seconds.</p>
+<p>LLM-derived nuggets can contain errors and are not a count of independent sources. Information density is a facts-per-length measure, not a percentage. The text describes ten RAGChecker domains while appendix results show four subsets, and some metric definitions remain unclear. Hardware, seeds and future-tense implementation wording leave reproduction details incomplete.</p>
+<h3 id="comma">CoMMA</h3>
+<p><a href="https://aclanthology.org/2026.aacl-long.88/">CoMMA</a> — CoMMA: Conflict-Aware Read-Time Control for Conversational Memory QA</p>
+<p>Retrieved turns yield entity-slot-value claims with time/source metadata and conflict clusters. Current/historical/source intent guides correction, temporal and speaker heuristics, then optional LLM resolution. The system returns an action and conflict trace without overwriting stored memory.</p>
+<p>LongMemEval-Oracle first narrows500 questions to gold-evidence sessions, then retrieves five turns. A single GPT-4.1-mini run has EM/F1 29.8/48.8 versus full-context28.4/44.7 and action accuracy 87/79.2. Fifty conflict-focused questions give F1 57.2 but structured-conflict F1 5.3; overwrite EM 31.3 exceeds 27.1. On twenty FactConsolidation cases both reach95.</p>
+<p>Oracle-session preselection differs from full-history retrieval. One backbone/run and small diagnostics limit uncertainty claims; MemR3-style is a local approximation. Lexical metrics count answerable questions while action accuracy counts all, merging direct/qualified as answer. Zero structured-conflict output from baselines does not establish no implicit conflict handling.</p>
+</main></body></html>

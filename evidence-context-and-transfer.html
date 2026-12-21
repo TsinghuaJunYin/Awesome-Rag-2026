@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>evidence-context-and-transfer</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="evidence-representations-constraints-and-downstream-utility">Evidence representations, constraints and downstream utility</h1>
+<p>Retrieving evidence, finding relevant text, supporting an answer and improving the final response are distinct claims. These six studies change visual units, helpfulness proxies, language, temporal constraints, training data or evaluation. Each interpretation of better retrieval needs its own observations.</p>
+<table>
+<thead>
+<tr>
+  <th>Work and scientific body</th>
+  <th>Intervention</th>
+  <th>Metrics and controls</th>
+  <th>Interpretation boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://arxiv.org/html/2505.14381v3">SCAN</a></td>
+  <td>Semantic page units to OCR or visual indexing</td>
+  <td>Retrieval, gold-page generation and end-to-end; text and visual paths</td>
+  <td>Better OCR/answering can accompany lower recall; token cost and batched time can move oppositely</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1620/">Utility-MRAG</a></td>
+  <td>Small-model single-image helpfulness to top-K selection</td>
+  <td>Same candidate pool; main-table GT injection, appendix pure retrieval and cross-family transfer</td>
+  <td>Raw True logits need calibration; single-image ranking leaves set synergy open</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-eacl.35/">CrossRAG</a></td>
+  <td>Multilingual retrieval to English evidence translation and original-language answers</td>
+  <td>mono/t/Multi/CrossRAG, translator choice and output language</td>
+  <td>English-origin benchmarks and unequal language corpora limit transfer; flexible substring matching has its own definition</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2611/">Q-TIE</a></td>
+  <td>Time-window extraction to soft temporal kernel and semantic PoE</td>
+  <td>Retrieval P/R/NDCG, expression OOD, answers and time</td>
+  <td>Soft temporal penalties permit out-of-window evidence; answer and retrieval rankings can differ</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-eacl.56/">DRAGON</a></td>
+  <td>Clue mappings to domain QA synthesis and retriever fine-tuning</td>
+  <td>Expert evaluation, logic/completeness ablations, transfer and CSG</td>
+  <td>Independent expert tests still reflect selected domains and structured question construction</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/html/2608.26379v1">Evidence Utility</a></td>
+  <td>Answer-support qrels and evidence substitution</td>
+  <td>Matched random deletion, cross-fitting, fixed tokens and two judges</td>
+  <td>Changed retrieval leaderboards alone leave downstream selection gains unresolved; judges can reverse conclusions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="evidence-units-determine-what-survives">Evidence units determine what survives</h2>
+<p>SCAN groups text, tables and figures on one subtopic into relatively coarse rectangles and retains global units such as headings. Its textual route applies VLM OCR per block, then reconstructs page text in coordinate order. The visual route retrieves blocks directly. OHR textual end-to-end performance changes from 31.1 to 33.8 while retrieval changes from 59.6 to 58.9. A reader-friendly representation can therefore have a less effective retrieval interface. Document processing needs recall, conversion fidelity and answers alongside isolated OCR/layout metrics.</p>
+<p>Utility-MRAG asks a small model whether each image helps answer the question and uses its raw True logit. This differs from confidence estimated by answer sampling. The information-gain/helpfulness argument assumes conditions including non-harmful candidates and a mixture model; interpreting the practical logits probabilistically needs further calibration. Equation 6 retains its raw-logit definition. Ground-truth injection in the main candidate pools makes the main table a conditional selection experiment. Appendices D.1/E.2 also test BGE-VL pure retrieval and noisy pools. Their more deployment-oriented conditions should accompany the main scores.</p>
+<h2 id="language-and-time-change-evidence-usability">Language and time change evidence usability</h2>
+<p>CrossRAG translates evidence already retrieved by MultiRAG into English. In tRAG, the question is translated first and only the English corpus is searched. These routes change different stages: CrossRAG preserves broader corpus access, while tRAG restricts the retrieval domain. Output-language accuracy and flexible answer-substring hits measure different behavior. Changing translators shows that intermediate translation quality affects gains. English-origin and translation-derived benchmarks constrain extrapolation to low-resource knowledge.</p>
+<p>Q-TIE normalizes temporal intent into month-level intervals and combines a Gaussian temporal kernel with semantic scores through a product of experts. Its soft kernel leaves some out-of-window documents eligible. On TempRAGEval, answer F1/accuracy are 24.80/45.07 versus the 4B reranker's 26.88/49.76; reported times are 154.64 versus 2924.31 seconds. This is a quality–speed tradeoff. Implicit event dates, missing timestamps and within-month changes are separate extensions.</p>
+<h2 id="synthesis-and-evaluation-define-utility">Synthesis and evaluation define utility</h2>
+<p>DRAGON maps answer sentences to clues and clues to source sentences to synthesize questions at varying logical complexity and evidence completeness. It trains retrievers for domain terminology and incomplete subquestions. Independent expert QA and two rounds of rubric review reduce direct synthetic-test reuse, while clue mappings, domain selection and question construction still shape transfer. CSG's improved agreement with humans was validated under the tested Zelda conditions. Table 6 metric labels and the prose description of complete-system scores remain distinct; its values cannot all be interpreted as standard answer EM.</p>
+<p>Evidence Utility asks directly whether replacing relevance labels with answer-support labels improves RAG retriever selection. All five retrieval leaderboards change, but only TREC-COVID clearly exceeds the matched random-deletion control. Reranking-training intervals leave reliable aggregate improvement unresolved. Query-wise cross-fitted selection on eighteen held-out evaluation questions has no stable downstream gain with the standard prompt; a coverage-oriented prompt changes the direction. The evaluation procedure itself is an experimental variable.</p>
+<p>A particularly diagnostic intervention filters evidence and fills the budget back to twenty passages and 12,000 tokens. The Qwen judge finds positive effects on 13/18 questions; independent Claude judgments give eight wins, one tie and nine losses. The answers are the same, while the judge changes the conclusion. Human review covers 107 independent texts with 93.5% agreement on double-coded items and calibrates support filtering, leaving final-answer quality a separate assessment. Eighteen questions with one generator also bound broad claims about evidence utility.</p>
+<h2 id="match-cost-and-statistical-units-to-the-mechanism">Match cost and statistical units to the mechanism</h2>
+<p>SCAN's ten-page cost experiment increases input tokens from about 1,320 to 9,683 while four-GPU batched time falls from 68.0 to 56.3 seconds. Token billing and local batch latency can favor different choices. Utility-MRAG still makes N small-model probes; CrossRAG adds translation, Q-TIE adds temporal-extractor inference, and DRAGON shifts expenditure into synthesis and fine-tuning. Generator-call counts alone omit these costs.</p>
+<p>A controlled comparison first fixes evidence-access permissions and candidate recall, then the reader and budget, and finally measures support labels, answers, time/language compliance and complete cost separately. Relevance, single-unit helpfulness, set completeness and downstream answer utility retain their own counting units. Establishing the chain between them needs interventions at the relevant stages.</p>
+</main></body></html>

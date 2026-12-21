@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>implementation-interfaces</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="implementation-interfaces-and-comparison-objects">Implementation interfaces and comparison objects</h1>
+<p>Revision-specific interfaces locate inputs, outputs and control points in each method. Parameters, data and hardware follow the corresponding experimental protocol.</p>
+<table>
+<thead>
+<tr>
+  <th>Work</th>
+  <th>Inspected interface</th>
+  <th>Revision-specific files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/junger26a.html">SARDI</a></td>
+  <td>Draft-retrieval inference wrapper, evaluation entry and configuration guards</td>
+  <td><a href="https://github.com/pauljngr/SARDI/blob/15497cba62209a93a9ab511cfb80123065c2aeac/evaluate.py">evaluate.py</a> · <a href="https://github.com/pauljngr/SARDI/blob/15497cba62209a93a9ab511cfb80123065c2aeac/example.py">example.py</a> · <a href="https://github.com/pauljngr/SARDI/blob/15497cba62209a93a9ab511cfb80123065c2aeac/sardi/__init__.py">sardi/<strong>init</strong>.py</a> · <a href="https://github.com/pauljngr/SARDI/blob/15497cba62209a93a9ab511cfb80123065c2aeac/sardi/config.py">sardi/config.py</a> · <a href="https://github.com/pauljngr/SARDI/blob/15497cba62209a93a9ab511cfb80123065c2aeac/sardi/inference.py">sardi/inference.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/chen26gh.html">JADE</a></td>
+  <td>Joint-training launcher and Apache-2.0 license</td>
+  <td><a href="https://github.com/chenyiqun/JADE/blob/5dae72423fbbd30a22b49b494398818e7699d195/run_without_debugger.sh">run_without_debugger.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wei26ae.html">SeRAG</a></td>
+  <td>Main dispatch for hierarchical indexing, retrieval and evaluation</td>
+  <td><a href="https://github.com/weiyifan1023/SeRAG/blob/d5188180c8028f8a629f9d466d7a1444570fcce4/run.py">run.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhou26bk.html">HGMem</a></td>
+  <td>Author dependency configuration</td>
+  <td><a href="https://github.com/Encyclomen/HGMem/blob/1cd9ca4d7498ff7cbf1727957ff40d7e9c44942f/requirements.txt">requirements.txt</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/sun26p.html">BAR-RAG</a></td>
+  <td>Boundary filtering, QA inference and EM/F1 evaluation</td>
+  <td><a href="https://github.com/GasolSun36/BAR-RAG/blob/6ced1ab283509b41636db573e43fb8ae71d1e121/filter.py">filter.py</a> · <a href="https://github.com/GasolSun36/BAR-RAG/blob/6ced1ab283509b41636db573e43fb8ae71d1e121/qa_inference.py">qa_inference.py</a> · <a href="https://github.com/GasolSun36/BAR-RAG/blob/6ced1ab283509b41636db573e43fb8ae71d1e121/eval.py">eval.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/chen26cw.html">RADAR</a></td>
+  <td>Static and Dynamic defense dispatch entries</td>
+  <td><a href="https://github.com/Etherealllllll/RADAR_code/blob/0e2da5498b1f9a95daa593cdc060e68b8c124032/Static/main.py">Static/main.py</a> · <a href="https://github.com/Etherealllllll/RADAR_code/blob/0e2da5498b1f9a95daa593cdc060e68b8c124032/Dynamic/main.py">Dynamic/main.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/saxena26a.html">METEORA</a></td>
+  <td>Evidence selection/verification call examples and API documentation</td>
+  <td><a href="https://github.com/YashSaxena21/METEORA/blob/9b68bc3b4dbb363cfac23f99179c39cd5f76b75f/examples/return_policy.py">examples/return_policy.py</a> · <a href="https://github.com/YashSaxena21/METEORA/blob/9b68bc3b4dbb363cfac23f99179c39cd5f76b75f/examples/verify_evidence.py">examples/verify_evidence.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/ki26a.html">Linguistic Nepotism</a></td>
+  <td>Single-token citation probabilities, scoring and layerwise logit probes</td>
+  <td><a href="https://github.com/dayeonki/lang_preference/blob/ec34a1c3c44480b8c567a7d967687cff06263f2d/code/main_run.py">code/main_run.py</a> · <a href="https://github.com/dayeonki/lang_preference/blob/ec34a1c3c44480b8c567a7d967687cff06263f2d/code/evaluate.py">code/evaluate.py</a> · <a href="https://github.com/dayeonki/lang_preference/blob/ec34a1c3c44480b8c567a7d967687cff06263f2d/analysis/logitlens.py">analysis/logitlens.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/lee26u.html">EPIC</a></td>
+  <td>Preference-memory orchestration, indexing and evaluation</td>
+  <td><a href="https://github.com/UbiquitousAILab/EPIC/blob/ee63fff6fe5c00b1cb65d6f6a1ab4fa2e1f4338c/EPIC_main.py">EPIC_main.py</a> · <a href="https://github.com/UbiquitousAILab/EPIC/blob/ee63fff6fe5c00b1cb65d6f6a1ab4fa2e1f4338c/EPIC_indexing.py">EPIC_indexing.py</a> · <a href="https://github.com/UbiquitousAILab/EPIC/blob/ee63fff6fe5c00b1cb65d6f6a1ab4fa2e1f4338c/EPIC_evaluation.py">EPIC_evaluation.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/wu26ba.html">MA-RAG</a></td>
+  <td>Entropy/extrinsic-score inference, retrieval and evaluator-service interfaces</td>
+  <td><a href="https://github.com/NJU-RL/MA-RAG/blob/423f031cc0ffca679a047c885be999b9604100a9/ma_rag_entropy.py">ma_rag_entropy.py</a> · <a href="https://github.com/NJU-RL/MA-RAG/blob/423f031cc0ffca679a047c885be999b9604100a9/ma_rag_evaluator.py">ma_rag_evaluator.py</a> · <a href="https://github.com/NJU-RL/MA-RAG/blob/423f031cc0ffca679a047c885be999b9604100a9/utils.py">utils.py</a> · <a href="https://github.com/NJU-RL/MA-RAG/blob/423f031cc0ffca679a047c885be999b9604100a9/microservice/RetrievalSystem.py">microservice/RetrievalSystem.py</a> · <a href="https://github.com/NJU-RL/MA-RAG/blob/423f031cc0ffca679a047c885be999b9604100a9/microservice/EvaluatorSystem.py">microservice/EvaluatorSystem.py</a></td>
+</tr>
+</tbody>
+</table>
+<p>The listed JADE revision includes Apache-2.0 licensing; METEORA LICENSE/ATTRIBUTION specify CC-BY-4.0. Dependencies, models and data retain their source-specific terms.</p>
+</main></body></html>

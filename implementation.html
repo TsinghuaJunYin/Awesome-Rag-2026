@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>implementation</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><h1 id="author-implementations">Author implementations</h1>
+<p><a href="README.html">Papers</a></p>
+<p>The table preserves author implementation entries, fixed source revisions and file-level navigation. A revision identifies a source state and allows version differences to be inspected. Models, data, backend services and licenses follow the original projects. Research results, source availability and an independently reproduced environment are separate properties.</p>
+<h2 id="source-navigation">Source navigation</h2>
+<table>
+<thead>
+<tr>
+  <th>Work</th>
+  <th>Author implementation / fixed revision</th>
+  <th>Source navigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2020.emnlp-main.550/">DPR</a></td>
+  <td><a href="https://github.com/facebookresearch/DPR">Code</a> · <a href="https://github.com/facebookresearch/DPR/tree/a31212dc0a54dfa85d8bfa01e1669f149ac832b7">a31212dc0a</a></td>
+  <td><a href="https://github.com/facebookresearch/DPR/blob/a31212dc0a54dfa85d8bfa01e1669f149ac832b7/dense_retriever.py">dense_retriever.py</a> / <a href="https://github.com/facebookresearch/DPR/blob/a31212dc0a54dfa85d8bfa01e1669f149ac832b7/train_dense_encoder.py">train_dense_encoder.py</a> / <a href="https://github.com/facebookresearch/DPR/blob/a31212dc0a54dfa85d8bfa01e1669f149ac832b7/train_extractive_reader.py">train_extractive_reader.py</a> / <a href="https://github.com/facebookresearch/DPR/blob/a31212dc0a54dfa85d8bfa01e1669f149ac832b7/dpr/data/retriever_data.py">dpr/data/retriever_data.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.neurips.cc/paper/2020/hash/6b493230-Abstract.html">RAG</a></td>
+  <td><a href="https://github.com/huggingface/transformers">Code</a> · <a href="https://github.com/huggingface/transformers/tree/d5b3e56de5376aa85ef46e7f0325139d9e299a41">d5b3e56de5</a></td>
+  <td><a href="https://github.com/huggingface/transformers/blob/d5b3e56de5376aa85ef46e7f0325139d9e299a41/src/transformers/retrieval_rag.py">src/transformers/retrieval_rag.py</a> / <a href="https://github.com/huggingface/transformers/blob/d5b3e56de5376aa85ef46e7f0325139d9e299a41/examples/rag/distributed_retriever.py">examples/rag/distributed_retriever.py</a> / <a href="https://github.com/huggingface/transformers/blob/d5b3e56de5376aa85ef46e7f0325139d9e299a41/examples/rag/eval_rag.py">examples/rag/eval_rag.py</a> / <a href="https://github.com/huggingface/transformers/blob/d5b3e56de5376aa85ef46e7f0325139d9e299a41/examples/rag/test_distributed_retriever.py">examples/rag/test_distributed_retriever.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/25f7be9694d7b32d5cc670927b8091e1-Abstract-Conference.html">Self-RAG</a></td>
+  <td><a href="https://github.com/AkariAsai/self-rag">Code</a> · <a href="https://github.com/AkariAsai/self-rag/tree/1fcdc420e48f50a7d7ab1ece5494221b93252e99">1fcdc420e4</a></td>
+  <td><a href="https://github.com/AkariAsai/self-rag/blob/1fcdc420e48f50a7d7ab1ece5494221b93252e99/retrieval_lm/run_baseline_lm.py">retrieval_lm/run_baseline_lm.py</a> / <a href="https://github.com/AkariAsai/self-rag/blob/1fcdc420e48f50a7d7ab1ece5494221b93252e99/retrieval_lm/run_long_form_static.py">retrieval_lm/run_long_form_static.py</a> / <a href="https://github.com/AkariAsai/self-rag/blob/1fcdc420e48f50a7d7ab1ece5494221b93252e99/retrieval_lm/run_short_form.py">retrieval_lm/run_short_form.py</a> / <a href="https://github.com/AkariAsai/self-rag/blob/1fcdc420e48f50a7d7ab1ece5494221b93252e99/retrieval_lm/download_demo_corpus.sh">retrieval_lm/download_demo_corpus.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/8a2acd174940dbca361a6398a4f9df91-Abstract-Conference.html">RAPTOR</a></td>
+  <td><a href="https://github.com/parthsarthi03/raptor">Code</a> · <a href="https://github.com/parthsarthi03/raptor/tree/7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767">7da1d48a7e</a></td>
+  <td><a href="https://github.com/parthsarthi03/raptor/blob/7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767/raptor/RetrievalAugmentation.py">raptor/RetrievalAugmentation.py</a> / <a href="https://github.com/parthsarthi03/raptor/blob/7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767/raptor/FaissRetriever.py">raptor/FaissRetriever.py</a> / <a href="https://github.com/parthsarthi03/raptor/blob/7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767/raptor/Retrievers.py">raptor/Retrievers.py</a> / <a href="https://github.com/parthsarthi03/raptor/blob/7da1d48a7e1d7dec61a63c9d9aae84e2dfaa5767/raptor/tree_retriever.py">raptor/tree_retriever.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/3640a1997a4c9571cea9db2c82e1fc35-Abstract-Conference.html">VisRAG</a></td>
+  <td><a href="https://github.com/OpenBMB/VisRAG">Code</a> · <a href="https://github.com/OpenBMB/VisRAG/tree/56f9785bf8385bce0c220f19ba7c82ddddc89ba0">56f9785bf8</a></td>
+  <td><a href="https://github.com/OpenBMB/VisRAG/blob/56f9785bf8385bce0c220f19ba7c82ddddc89ba0/visrag_scripts/eval_retriever/eval.sh">visrag_scripts/eval_retriever/eval.sh</a> / <a href="https://github.com/OpenBMB/VisRAG/blob/56f9785bf8385bce0c220f19ba7c82ddddc89ba0/visrag_scripts/train_retriever/train.sh">visrag_scripts/train_retriever/train.sh</a> / <a href="https://github.com/OpenBMB/VisRAG/blob/56f9785bf8385bce0c220f19ba7c82ddddc89ba0/evisrag_scripts/eval.sh">evisrag_scripts/eval.sh</a> / <a href="https://github.com/OpenBMB/VisRAG/blob/56f9785bf8385bce0c220f19ba7c82ddddc89ba0/evisrag_scripts/run_rsgrpo.sh">evisrag_scripts/run_rsgrpo.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/064aae662bdd38d031e33596b215d50c-Abstract-Conference.html">OSCAR</a></td>
+  <td><a href="https://github.com/naver/pisco">Code</a> · <a href="https://github.com/naver/pisco/tree/e1250cc5512c6b5bea498eb496b9c26599888cc2">e1250cc551</a></td>
+  <td><a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/train.py">pisco/train.py</a> / <a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/__init__.py">pisco/<strong>init</strong>.py</a> / <a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/collator.py">pisco/collator.py</a> / <a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/collator_utils.py">pisco/collator_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2025.findings-acl.1096/">VideoRAG</a></td>
+  <td><a href="https://github.com/starsuzi/VideoRAG">Code</a> · <a href="https://github.com/starsuzi/VideoRAG/tree/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4">cd4faac2b6</a></td>
+  <td><a href="https://github.com/starsuzi/VideoRAG/blob/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4/retrieval/inference.py">retrieval/inference.py</a> / <a href="https://github.com/starsuzi/VideoRAG/blob/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4/retrieval/models/InternVideo2/tasks/pretrain.py">retrieval/models/InternVideo2/tasks/pretrain.py</a> / <a href="https://github.com/starsuzi/VideoRAG/blob/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4/retrieval/models/InternVideo2/tasks/pretrain_eval.py">retrieval/models/InternVideo2/tasks/pretrain_eval.py</a> / <a href="https://github.com/starsuzi/VideoRAG/blob/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4/retrieval/models/InternVideo2/tasks_clip/pretrain.py">retrieval/models/InternVideo2/tasks_clip/pretrain.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/bdff657cb9351656c025da8e1dc538a4-Abstract-Conference.html">DeepRAG</a></td>
+  <td><a href="https://github.com/icip-cas/DeepRAG">Code</a> · <a href="https://github.com/icip-cas/DeepRAG/tree/26e5fcdccfe249d9611b465fdb5c358c3226e658">26e5fcdccf</a></td>
+  <td><a href="https://github.com/icip-cas/DeepRAG/blob/26e5fcdccfe249d9611b465fdb5c358c3226e658/retriever_tools/emb_index.py">retriever_tools/emb_index.py</a> / <a href="https://github.com/icip-cas/DeepRAG/blob/26e5fcdccfe249d9611b465fdb5c358c3226e658/retriever_tools/prep_elastic.py">retriever_tools/prep_elastic.py</a> / <a href="https://github.com/icip-cas/DeepRAG/blob/26e5fcdccfe249d9611b465fdb5c358c3226e658/retriever_tools/sentence_split.py">retriever_tools/sentence_split.py</a> / <a href="https://github.com/icip-cas/DeepRAG/blob/26e5fcdccfe249d9611b465fdb5c358c3226e658/src/evaluate_ans.py">src/evaluate_ans.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2502.01549">VideoRAG</a></td>
+  <td><a href="https://github.com/HKUDS/VideoRAG">Code</a> · <a href="https://github.com/HKUDS/VideoRAG/tree/c412a093a820ef7a0e0dda31076ed871136198b3">c412a093a8</a></td>
+  <td><a href="https://github.com/HKUDS/VideoRAG/blob/c412a093a820ef7a0e0dda31076ed871136198b3/VideoRAG-algorithm/reproduce/quantitative_comparison/batch_quant_eval_calculate.py">VideoRAG-algorithm/reproduce/quantitative_comparison/batch_quant_eval_calculate.py</a> / <a href="https://github.com/HKUDS/VideoRAG/blob/c412a093a820ef7a0e0dda31076ed871136198b3/VideoRAG-algorithm/reproduce/quantitative_comparison/batch_quant_eval_download.py">VideoRAG-algorithm/reproduce/quantitative_comparison/batch_quant_eval_download.py</a> / <a href="https://github.com/HKUDS/VideoRAG/blob/c412a093a820ef7a0e0dda31076ed871136198b3/VideoRAG-algorithm/reproduce/quantitative_comparison/batch_quant_eval_parse.py">VideoRAG-algorithm/reproduce/quantitative_comparison/batch_quant_eval_parse.py</a> / <a href="https://github.com/HKUDS/VideoRAG/blob/c412a093a820ef7a0e0dda31076ed871136198b3/VideoRAG-algorithm/reproduce/quantitative_comparison/batch_quant_eval_upload.py">VideoRAG-algorithm/reproduce/quantitative_comparison/batch_quant_eval_upload.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/136729ae4b0fee25a0d28077442506da-Abstract-Conference.html">ImageRAG</a></td>
+  <td><a href="https://github.com/rotem-shalev/ImageRAG">Code</a> · <a href="https://github.com/rotem-shalev/ImageRAG/tree/16c9502a09b5a049f7c30f39b7f48998fd1e2526">16c9502a09</a></td>
+  <td><a href="https://github.com/rotem-shalev/ImageRAG/blob/16c9502a09b5a049f7c30f39b7f48998fd1e2526/retrieval.py">retrieval.py</a> / <a href="https://github.com/rotem-shalev/ImageRAG/blob/16c9502a09b5a049f7c30f39b7f48998fd1e2526/imageRAG_OmniGen.py">imageRAG_OmniGen.py</a> / <a href="https://github.com/rotem-shalev/ImageRAG/blob/16c9502a09b5a049f7c30f39b7f48998fd1e2526/imageRAG_SDXL.py">imageRAG_SDXL.py</a> / <a href="https://github.com/rotem-shalev/ImageRAG/blob/16c9502a09b5a049f7c30f39b7f48998fd1e2526/utils.py">utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2341b14df6b4f684a30eb4e99807bea6-Abstract-Conference.html">RAS</a></td>
+  <td><a href="https://github.com/pat-jj/RAS">Code</a> · <a href="https://github.com/pat-jj/RAS/tree/cdab3f81213c4e5d274be9f82e0164d08ef9c53b">cdab3f8121</a></td>
+  <td><a href="https://github.com/pat-jj/RAS/blob/cdab3f81213c4e5d274be9f82e0164d08ef9c53b/baselines/run_retrieval.sh">baselines/run_retrieval.sh</a> / <a href="https://github.com/pat-jj/RAS/blob/cdab3f81213c4e5d274be9f82e0164d08ef9c53b/archived/test_retrieval_efficiency.py">archived/test_retrieval_efficiency.py</a> / <a href="https://github.com/pat-jj/RAS/blob/cdab3f81213c4e5d274be9f82e0164d08ef9c53b/baselines/start_knowtrace_retrieval_server_cpu.py">baselines/start_knowtrace_retrieval_server_cpu.py</a> / <a href="https://github.com/pat-jj/RAS/blob/cdab3f81213c4e5d274be9f82e0164d08ef9c53b/llm_training_data_process/dense_retrieve.sh">llm_training_data_process/dense_retrieve.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ae82a60c5ce50b5c4d18cfe3214eb684-Abstract-Conference.html">CK-PLUG</a></td>
+  <td><a href="https://github.com/byronBBL/CK-PLUG">Code</a> · <a href="https://github.com/byronBBL/CK-PLUG/tree/4af30ead210cbefbd6e74a89d97b7c6774ab9c5f">4af30ead21</a></td>
+  <td><a href="https://github.com/byronBBL/CK-PLUG/blob/4af30ead210cbefbd6e74a89d97b7c6774ab9c5f/retrieval/main.py">retrieval/main.py</a> / <a href="https://github.com/byronBBL/CK-PLUG/blob/4af30ead210cbefbd6e74a89d97b7c6774ab9c5f/transformers-4.49/examples/research_projects/rag-end2end-retriever/eval_rag.py">transformers-4.49/examples/research_projects/rag-end2end-retriever/eval_rag.py</a> / <a href="https://github.com/byronBBL/CK-PLUG/blob/4af30ead210cbefbd6e74a89d97b7c6774ab9c5f/transformers-4.49/src/transformers/models/rag/retrieval_rag.py">transformers-4.49/src/transformers/models/rag/retrieval_rag.py</a> / <a href="https://github.com/byronBBL/CK-PLUG/blob/4af30ead210cbefbd6e74a89d97b7c6774ab9c5f/eval_rag.py">eval_rag.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.177/">UniversalRAG</a></td>
+  <td><a href="https://github.com/wgcyeo/UniversalRAG">Code</a> · <a href="https://github.com/wgcyeo/UniversalRAG/tree/d29ab3acaebfbaebdc7f095457076585bec88065">d29ab3acae</a></td>
+  <td><a href="https://github.com/wgcyeo/UniversalRAG/blob/d29ab3acaebfbaebdc7f095457076585bec88065/src/universalrag/embedding/VLM2Vec/adhoc/eval_mteb/run_mteb.py">src/universalrag/embedding/VLM2Vec/adhoc/eval_mteb/run_mteb.py</a> / <a href="https://github.com/wgcyeo/UniversalRAG/blob/d29ab3acaebfbaebdc7f095457076585bec88065/src/universalrag/embedding/VLM2Vec/experiments/examples/llava_next/run_eval.sh">src/universalrag/embedding/VLM2Vec/experiments/examples/llava_next/run_eval.sh</a> / <a href="https://github.com/wgcyeo/UniversalRAG/blob/d29ab3acaebfbaebdc7f095457076585bec88065/src/universalrag/embedding/VLM2Vec/experiments/examples/llava_next/run_eval_flickr_llava_next.sh">src/universalrag/embedding/VLM2Vec/experiments/examples/llava_next/run_eval_flickr_llava_next.sh</a> / <a href="https://github.com/wgcyeo/UniversalRAG/blob/d29ab3acaebfbaebdc7f095457076585bec88065/src/universalrag/embedding/VLM2Vec/experiments/examples/phi3_v/run_eval.sh">src/universalrag/embedding/VLM2Vec/experiments/examples/phi3_v/run_eval.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/1f2dbafda518a76a57381548453f337a-Abstract-Conference.html">RAVENEA</a></td>
+  <td><a href="https://github.com/yfyuan01/RAVENEA">Code</a> · <a href="https://github.com/yfyuan01/RAVENEA/tree/b7b3c290b3ad2c9caf17f28fefebfd9b912170ec">b7b3c290b3</a></td>
+  <td><a href="https://github.com/yfyuan01/RAVENEA/blob/b7b3c290b3ad2c9caf17f28fefebfd9b912170ec/src/gdeval.py">src/gdeval.py</a> / <a href="https://github.com/yfyuan01/RAVENEA/blob/b7b3c290b3ad2c9caf17f28fefebfd9b912170ec/src/inference.py">src/inference.py</a> / <a href="https://github.com/yfyuan01/RAVENEA/blob/b7b3c290b3ad2c9caf17f28fefebfd9b912170ec/src/finetune/train.py">src/finetune/train.py</a> / <a href="https://github.com/yfyuan01/RAVENEA/blob/b7b3c290b3ad2c9caf17f28fefebfd9b912170ec/src/finetune/trainer.py">src/finetune/trainer.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2110/">SPLIT-RAG</a></td>
+  <td><a href="https://github.com/cruiseresearchgroup/SPLIT-RAG">Code</a> · <a href="https://github.com/cruiseresearchgroup/SPLIT-RAG/tree/f1d2a974eb98c6898494424e95e669e48cfc9fae">f1d2a974eb</a></td>
+  <td><a href="https://github.com/cruiseresearchgroup/SPLIT-RAG/blob/f1d2a974eb98c6898494424e95e669e48cfc9fae/src/splitrag/cli/eval_all.py">src/splitrag/cli/eval_all.py</a> / <a href="https://github.com/cruiseresearchgroup/SPLIT-RAG/blob/f1d2a974eb98c6898494424e95e669e48cfc9fae/src/splitrag/eval/metrics.py">src/splitrag/eval/metrics.py</a> / <a href="https://github.com/cruiseresearchgroup/SPLIT-RAG/blob/f1d2a974eb98c6898494424e95e669e48cfc9fae/src/splitrag/eval/runner.py">src/splitrag/eval/runner.py</a> / <a href="https://github.com/cruiseresearchgroup/SPLIT-RAG/blob/f1d2a974eb98c6898494424e95e669e48cfc9fae/src/splitrag/retriever/gather.py">src/splitrag/retriever/gather.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ed67dff7cb96e7e86c4d91c0d5db49bb-Abstract-Conference.html">ARC-JSD</a></td>
+  <td><a href="https://github.com/ruizheliUOA/ARC_JSD">Code</a> · <a href="https://github.com/ruizheliUOA/ARC_JSD/tree/6572d3be974c6eca69d9754d360756a5e6397dae">6572d3be97</a></td>
+  <td><a href="https://github.com/ruizheliUOA/ARC_JSD/blob/6572d3be974c6eca69d9754d360756a5e6397dae/ARC_JSD.py">ARC_JSD.py</a> / <a href="https://github.com/ruizheliUOA/ARC_JSD/blob/6572d3be974c6eca69d9754d360756a5e6397dae/demos/ARC_JSD.ipynb">demos/ARC_JSD.ipynb</a> / <a href="https://github.com/ruizheliUOA/ARC_JSD/blob/6572d3be974c6eca69d9754d360756a5e6397dae/llm_models/modeling_gemma2.py">llm_models/modeling_gemma2.py</a> / <a href="https://github.com/ruizheliUOA/ARC_JSD/blob/6572d3be974c6eca69d9754d360756a5e6397dae/llm_models/modeling_qwen2.py">llm_models/modeling_qwen2.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.612/">RioRAG</a></td>
+  <td><a href="https://github.com/RUCAIBox/RioRAG">Code</a> · <a href="https://github.com/RUCAIBox/RioRAG/tree/55fbb9c7aeacd0c7cb56538fbc186b78ce78a720">55fbb9c7ae</a></td>
+  <td><a href="https://github.com/RUCAIBox/RioRAG/blob/55fbb9c7aeacd0c7cb56538fbc186b78ce78a720/train/verl/verl/trainer/main_eval.py">train/verl/verl/trainer/main_eval.py</a> / <a href="https://github.com/RUCAIBox/RioRAG/blob/55fbb9c7aeacd0c7cb56538fbc186b78ce78a720/train/verl/build/lib/verl/trainer/main_eval.py">train/verl/build/lib/verl/trainer/main_eval.py</a> / <a href="https://github.com/RUCAIBox/RioRAG/blob/55fbb9c7aeacd0c7cb56538fbc186b78ce78a720/train/verl/scripts/run_checklist.sh">train/verl/scripts/run_checklist.sh</a> / <a href="https://github.com/RUCAIBox/RioRAG/blob/55fbb9c7aeacd0c7cb56538fbc186b78ce78a720/train/verl/examples/split_placement/main_ppo_split.py">train/verl/examples/split_placement/main_ppo_split.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/529b876b5d87f997e98ed925a3ce9f01-Abstract-Conference.html">VRAG-RL</a></td>
+  <td><a href="https://github.com/Alibaba-NLP/VRAG">Code</a> · <a href="https://github.com/Alibaba-NLP/VRAG/tree/3cc25fb43f4eaca99b7cf78ee05ca7ef54540776">3cc25fb43f</a></td>
+  <td><a href="https://github.com/Alibaba-NLP/VRAG/blob/3cc25fb43f4eaca99b7cf78ee05ca7ef54540776/VRAG-RL/verl/trainer/main_eval.py">VRAG-RL/verl/trainer/main_eval.py</a> / <a href="https://github.com/Alibaba-NLP/VRAG/blob/3cc25fb43f4eaca99b7cf78ee05ca7ef54540776/VRAG-RL/verl/trainer/main_generation.py">VRAG-RL/verl/trainer/main_generation.py</a> / <a href="https://github.com/Alibaba-NLP/VRAG/blob/3cc25fb43f4eaca99b7cf78ee05ca7ef54540776/VRAG-RL/verl/trainer/main_ppo.py">VRAG-RL/verl/trainer/main_ppo.py</a> / <a href="https://github.com/Alibaba-NLP/VRAG/blob/3cc25fb43f4eaca99b7cf78ee05ca7ef54540776/VRAG-RL/train_grpo_qwen2_5_vl_7b.sh">VRAG-RL/train_grpo_qwen2_5_vl_7b.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/4dbcd4ba82866fdefc7ea0d15e9a72f2-Abstract-Conference.html">Knowledgeable-R1</a></td>
+  <td><a href="https://github.com/lcy80366872/knowledgeable-R1">Code</a> · <a href="https://github.com/lcy80366872/knowledgeable-R1/tree/1a01cbad65529ac5c8585813ba03bbabeed92c01">1a01cbad65</a></td>
+  <td><a href="https://github.com/lcy80366872/knowledgeable-R1/blob/1a01cbad65529ac5c8585813ba03bbabeed92c01/eval_query_with_rag.sh">eval_query_with_rag.sh</a> / <a href="https://github.com/lcy80366872/knowledgeable-R1/blob/1a01cbad65529ac5c8585813ba03bbabeed92c01/verl/trainer/main.py">verl/trainer/main.py</a> / <a href="https://github.com/lcy80366872/knowledgeable-R1/blob/1a01cbad65529ac5c8585813ba03bbabeed92c01/eval_ours.sh">eval_ours.sh</a> / <a href="https://github.com/lcy80366872/knowledgeable-R1/blob/1a01cbad65529ac5c8585813ba03bbabeed92c01/eval_query_only.sh">eval_query_only.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6c9e01d6cefbbf4cdd265032550e767f-Abstract-Conference.html">GraphRAG-Bench</a></td>
+  <td><a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark">Code</a> · <a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark/tree/fdbab5959b18c96532580877ffe27d112bccc0ec">fdbab5959b</a></td>
+  <td><a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark/blob/fdbab5959b18c96532580877ffe27d112bccc0ec/Evaluation/retrieval_eval.py">Evaluation/retrieval_eval.py</a> / <a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark/blob/fdbab5959b18c96532580877ffe27d112bccc0ec/Examples/run_fast-graphrag.py">Examples/run_fast-graphrag.py</a> / <a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark/blob/fdbab5959b18c96532580877ffe27d112bccc0ec/Examples/run_hipporag2.py">Examples/run_hipporag2.py</a> / <a href="https://github.com/GraphRAG-Bench/GraphRAG-Benchmark/blob/fdbab5959b18c96532580877ffe27d112bccc0ec/Examples/run_lightrag.py">Examples/run_lightrag.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/114273bb8d7969c60ab2a97adad609e1-Abstract-Conference.html">CompactDS</a></td>
+  <td><a href="https://github.com/Alrope123/compactds-retrieval">Code</a> · <a href="https://github.com/Alrope123/compactds-retrieval/tree/69921183d504d5038871163ded94be3072363bca">69921183d5</a></td>
+  <td><a href="https://github.com/Alrope123/compactds-retrieval/blob/69921183d504d5038871163ded94be3072363bca/contriever/evaluate_retrieved_passages.py">contriever/evaluate_retrieved_passages.py</a> / <a href="https://github.com/Alrope123/compactds-retrieval/blob/69921183d504d5038871163ded94be3072363bca/contriever/passage_retrieval.py">contriever/passage_retrieval.py</a> / <a href="https://github.com/Alrope123/compactds-retrieval/blob/69921183d504d5038871163ded94be3072363bca/contriever/eval_beir.py">contriever/eval_beir.py</a> / <a href="https://github.com/Alrope123/compactds-retrieval/blob/69921183d504d5038871163ded94be3072363bca/contriever/train.py">contriever/train.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.661/">SARA</a></td>
+  <td><a href="https://github.com/Ahren09/SARA">Code</a> · <a href="https://github.com/Ahren09/SARA/tree/639f5f48b86672c270046141f44a1b5eab6c8b96">639f5f48b8</a></td>
+  <td><a href="https://github.com/Ahren09/SARA/blob/639f5f48b86672c270046141f44a1b5eab6c8b96/src/rag_retrieval/train/optim_utils.py">src/rag_retrieval/train/optim_utils.py</a> / <a href="https://github.com/Ahren09/SARA/blob/639f5f48b86672c270046141f44a1b5eab6c8b96/src/rag_retrieval/train/colbert/data.py">src/rag_retrieval/train/colbert/data.py</a> / <a href="https://github.com/Ahren09/SARA/blob/639f5f48b86672c270046141f44a1b5eab6c8b96/src/rag_retrieval/train/colbert/model.py">src/rag_retrieval/train/colbert/model.py</a> / <a href="https://github.com/Ahren09/SARA/blob/639f5f48b86672c270046141f44a1b5eab6c8b96/src/rag_retrieval/train/colbert/train_colbert.py">src/rag_retrieval/train/colbert/train_colbert.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ede6f43d254731152970009c172d5561-Abstract-Conference.html">FrugalRAG</a></td>
+  <td><a href="https://github.com/microsoft/FrugalRAG">Code</a> · <a href="https://github.com/microsoft/FrugalRAG/tree/3056d6275d6415489ce4567c0269eccfecb71faa">3056d6275d</a></td>
+  <td><a href="https://github.com/microsoft/FrugalRAG/blob/3056d6275d6415489ce4567c0269eccfecb71faa/helper_scripts/eval.sh">helper_scripts/eval.sh</a> / <a href="https://github.com/microsoft/FrugalRAG/blob/3056d6275d6415489ce4567c0269eccfecb71faa/helper_scripts/run_grpo.sh">helper_scripts/run_grpo.sh</a> / <a href="https://github.com/microsoft/FrugalRAG/blob/3056d6275d6415489ce4567c0269eccfecb71faa/src/evaluation/__init__.py">src/evaluation/<strong>init</strong>.py</a> / <a href="https://github.com/microsoft/FrugalRAG/blob/3056d6275d6415489ce4567c0269eccfecb71faa/src/evaluation/base_eval.py">src/evaluation/base_eval.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.899/">GraphRAG Privacy</a></td>
+  <td><a href="https://github.com/liule66/ACL26-GraphRAG-Privacy">Code</a> · <a href="https://github.com/liule66/ACL26-GraphRAG-Privacy/tree/3d707ee0763c5e4a3ad6b7fffc6e3138f9973595">3d707ee076</a></td>
+  <td><a href="https://github.com/liule66/ACL26-GraphRAG-Privacy/blob/3d707ee0763c5e4a3ad6b7fffc6e3138f9973595/graphrag-main/enron_graph_project_5k/target_attack_eval.py">graphrag-main/enron_graph_project_5k/target_attack_eval.py</a> / <a href="https://github.com/liule66/ACL26-GraphRAG-Privacy/blob/3d707ee0763c5e4a3ad6b7fffc6e3138f9973595/graphrag-main/enron_graph_project_5k/target_attack_eval_basic.py">graphrag-main/enron_graph_project_5k/target_attack_eval_basic.py</a> / <a href="https://github.com/liule66/ACL26-GraphRAG-Privacy/blob/3d707ee0763c5e4a3ad6b7fffc6e3138f9973595/graphrag-main/enron_graph_project_5k/untarget_attack_eval.py">graphrag-main/enron_graph_project_5k/untarget_attack_eval.py</a> / <a href="https://github.com/liule66/ACL26-GraphRAG-Privacy/blob/3d707ee0763c5e4a3ad6b7fffc6e3138f9973595/graphrag-main/enron_graph_project_5k/untarget_attack_eval_basic.py">graphrag-main/enron_graph_project_5k/untarget_attack_eval_basic.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2508.19113">HybridDeepSearcher</a></td>
+  <td><a href="https://github.com/dayoon-ko/HybridDeepSearcher">Code</a> · <a href="https://github.com/dayoon-ko/HybridDeepSearcher/tree/dff0f4920b74571e030d9fe902b6def80a9bfcf4">dff0f4920b</a></td>
+  <td><a href="https://github.com/dayoon-ko/HybridDeepSearcher/blob/dff0f4920b74571e030d9fe902b6def80a9bfcf4/infer/eval.py">infer/eval.py</a> / <a href="https://github.com/dayoon-ko/HybridDeepSearcher/blob/dff0f4920b74571e030d9fe902b6def80a9bfcf4/infer/inference.py">infer/inference.py</a> / <a href="https://github.com/dayoon-ko/HybridDeepSearcher/blob/dff0f4920b74571e030d9fe902b6def80a9bfcf4/infer/inference.sh">infer/inference.sh</a> / <a href="https://github.com/dayoon-ko/HybridDeepSearcher/blob/dff0f4920b74571e030d9fe902b6def80a9bfcf4/scripts_local/run_infer.sh">scripts_local/run_infer.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e8618f2038b0209705e4d5e3cd496e1d-Abstract-Conference.html">Youtu-GraphRAG</a></td>
+  <td><a href="https://github.com/TencentCloudADP/Youtu-GraphRAG">Code</a> · <a href="https://github.com/TencentCloudADP/Youtu-GraphRAG/tree/d982b5a8df1a269ee0e57a1d0ebd55feb719832c">d982b5a8df</a></td>
+  <td><a href="https://github.com/TencentCloudADP/Youtu-GraphRAG/blob/d982b5a8df1a269ee0e57a1d0ebd55feb719832c/main.py">main.py</a> / <a href="https://github.com/TencentCloudADP/Youtu-GraphRAG/blob/d982b5a8df1a269ee0e57a1d0ebd55feb719832c/utils/eval.py">utils/eval.py</a> / <a href="https://github.com/TencentCloudADP/Youtu-GraphRAG/blob/d982b5a8df1a269ee0e57a1d0ebd55feb719832c/models/retriever/agentic_decomposer.py">models/retriever/agentic_decomposer.py</a> / <a href="https://github.com/TencentCloudADP/Youtu-GraphRAG/blob/d982b5a8df1a269ee0e57a1d0ebd55feb719832c/models/retriever/enhanced_kt_retriever.py">models/retriever/enhanced_kt_retriever.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/b8c194e385f1d116710e24c30315dd2f-Abstract-Conference.html">RGS</a></td>
+  <td><a href="https://github.com/xuhaike/Reranker-Guided-Search">Code</a> · <a href="https://github.com/xuhaike/Reranker-Guided-Search/tree/357a08575dfcd101af535e56b15e9b02ec874e71">357a08575d</a></td>
+  <td><a href="https://github.com/xuhaike/Reranker-Guided-Search/blob/357a08575dfcd101af535e56b15e9b02ec874e71/run_retrieval.py">run_retrieval.py</a> / <a href="https://github.com/xuhaike/Reranker-Guided-Search/blob/357a08575dfcd101af535e56b15e9b02ec874e71/run_retrieval_single.py">run_retrieval_single.py</a> / <a href="https://github.com/xuhaike/Reranker-Guided-Search/blob/357a08575dfcd101af535e56b15e9b02ec874e71/test_retrieval.sh">test_retrieval.sh</a> / <a href="https://github.com/xuhaike/Reranker-Guided-Search/blob/357a08575dfcd101af535e56b15e9b02ec874e71/run_embeddings.py">run_embeddings.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f5846131aa6a72d1df3bd6d43a4a960b-Abstract-Conference.html">LUMINA</a></td>
+  <td><a href="https://github.com/deeplearning-wisc/LUMINA">Code</a> · <a href="https://github.com/deeplearning-wisc/LUMINA/tree/c43ff41d872b05f659dcb3ad3a6dd78226954319">c43ff41d87</a></td>
+  <td><a href="https://github.com/deeplearning-wisc/LUMINA/blob/c43ff41d872b05f659dcb3ad3a6dd78226954319/lumina.py">lumina.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c7201deff8d507a8fe2e86d34094e154-Abstract-Conference.html">LDAR</a></td>
+  <td><a href="https://github.com/ku-dmlab/LDAR">Code</a> · <a href="https://github.com/ku-dmlab/LDAR/tree/9d5548921819def08bfa0e0c4706f3b12e325b07">9d55489218</a></td>
+  <td><a href="https://github.com/ku-dmlab/LDAR/blob/9d5548921819def08bfa0e0c4706f3b12e325b07/evaluation/train_ldar.py">evaluation/train_ldar.py</a> / <a href="https://github.com/ku-dmlab/LDAR/blob/9d5548921819def08bfa0e0c4706f3b12e325b07/evaluation/train_ldar_close.py">evaluation/train_ldar_close.py</a> / <a href="https://github.com/ku-dmlab/LDAR/blob/9d5548921819def08bfa0e0c4706f3b12e325b07/evaluation/search/simpleHybridRetriever.py">evaluation/search/simpleHybridRetriever.py</a> / <a href="https://github.com/ku-dmlab/LDAR/blob/9d5548921819def08bfa0e0c4706f3b12e325b07/evaluation/eval_utils.py">evaluation/eval_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/cba5f2c37ed6599fb9338e470a05e05a-Abstract-Conference.html">TTS</a></td>
+  <td><a href="https://github.com/jeffjiang1204/incentive-aligned-multi-source-LLM-summaries">Code</a> · <a href="https://github.com/jeffjiang1204/incentive-aligned-multi-source-LLM-summaries/tree/d8407cf1f350a263fb651402b1b0904c9930efdf">d8407cf1f3</a></td>
+  <td><a href="https://github.com/jeffjiang1204/incentive-aligned-multi-source-LLM-summaries/blob/d8407cf1f350a263fb651402b1b0904c9930efdf/result1_clasheval_experiments.ipynb">result1_clasheval_experiments.ipynb</a> / <a href="https://github.com/jeffjiang1204/incentive-aligned-multi-source-LLM-summaries/blob/d8407cf1f350a263fb651402b1b0904c9930efdf/result1_natural_questions_experiments.ipynb">result1_natural_questions_experiments.ipynb</a> / <a href="https://github.com/jeffjiang1204/incentive-aligned-multi-source-LLM-summaries/blob/d8407cf1f350a263fb651402b1b0904c9930efdf/result2_against_uninformative.ipynb">result2_against_uninformative.ipynb</a> / <a href="https://github.com/jeffjiang1204/incentive-aligned-multi-source-LLM-summaries/blob/d8407cf1f350a263fb651402b1b0904c9930efdf/appendix/appendix_additional_experiment.ipynb">appendix/appendix_additional_experiment.ipynb</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/67e2da8af2476c7441c881fc253042a6-Abstract-Conference.html">G-reasoner</a></td>
+  <td><a href="https://github.com/RManLuo/gfm-rag">Code</a> · <a href="https://github.com/RManLuo/gfm-rag/tree/b441d578f4853f7c149225eb9aeccc82fe69eb8d">b441d578f4</a></td>
+  <td><a href="https://github.com/RManLuo/gfm-rag/blob/b441d578f4853f7c149225eb9aeccc82fe69eb8d/gfmrag/evaluation/retrieval_evaluator.py">gfmrag/evaluation/retrieval_evaluator.py</a> / <a href="https://github.com/RManLuo/gfm-rag/blob/b441d578f4853f7c149225eb9aeccc82fe69eb8d/scripts/graphrag_benchmark_evaluation/scripts/stage2_retrieval.sh">scripts/graphrag_benchmark_evaluation/scripts/stage2_retrieval.sh</a> / <a href="https://github.com/RManLuo/gfm-rag/blob/b441d578f4853f7c149225eb9aeccc82fe69eb8d/scripts/graphrag_benchmark_evaluation/scripts/stage3_qa_inference_graphrag_bench.sh">scripts/graphrag_benchmark_evaluation/scripts/stage3_qa_inference_graphrag_bench.sh</a> / <a href="https://github.com/RManLuo/gfm-rag/blob/b441d578f4853f7c149225eb9aeccc82fe69eb8d/scripts/graphrag_benchmark_evaluation/scripts/stage3_qa_inference_graphrag_benchmark.sh">scripts/graphrag_benchmark_evaluation/scripts/stage3_qa_inference_graphrag_benchmark.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/015d6a156390d23c19d17651d60b3db6-Abstract-Conference.html">GQR</a></td>
+  <td><a href="https://github.com/IBM/test-time-hybrid-retrieval">Code</a> · <a href="https://github.com/IBM/test-time-hybrid-retrieval/tree/3e152544e278dd57e2ec0f083999656c6a78baa8">3e152544e2</a></td>
+  <td><a href="https://github.com/IBM/test-time-hybrid-retrieval/blob/3e152544e278dd57e2ec0f083999656c6a78baa8/paper-repro/retriever.py">paper-repro/retriever.py</a> / <a href="https://github.com/IBM/test-time-hybrid-retrieval/blob/3e152544e278dd57e2ec0f083999656c6a78baa8/paper-repro/run_experiments.py">paper-repro/run_experiments.py</a> / <a href="https://github.com/IBM/test-time-hybrid-retrieval/blob/3e152544e278dd57e2ec0f083999656c6a78baa8/paper-repro/run_reranker.py">paper-repro/run_reranker.py</a> / <a href="https://github.com/IBM/test-time-hybrid-retrieval/blob/3e152544e278dd57e2ec0f083999656c6a78baa8/GQR-Tutorial/GQR_Tutorial.ipynb">GQR-Tutorial/GQR_Tutorial.ipynb</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/85255cf8f2d2318cc7cffd0b1bc66625-Abstract-Conference.html">HiPRAG</a></td>
+  <td><a href="https://github.com/qualidea1217/HiPRAG">Code</a> · <a href="https://github.com/qualidea1217/HiPRAG/tree/3e64036521a02128fc5eebda8c65fe1ea5326ef5">3e64036521</a></td>
+  <td><a href="https://github.com/qualidea1217/HiPRAG/blob/3e64036521a02128fc5eebda8c65fe1ea5326ef5/verl/trainer/main_eval.py">verl/trainer/main_eval.py</a> / <a href="https://github.com/qualidea1217/HiPRAG/blob/3e64036521a02128fc5eebda8c65fe1ea5326ef5/retrieval_launch.sh">retrieval_launch.sh</a> / <a href="https://github.com/qualidea1217/HiPRAG/blob/3e64036521a02128fc5eebda8c65fe1ea5326ef5/example/retriever/retrieval_launch_ann.sh">example/retriever/retrieval_launch_ann.sh</a> / <a href="https://github.com/qualidea1217/HiPRAG/blob/3e64036521a02128fc5eebda8c65fe1ea5326ef5/example/retriever/retrieval_launch_bm25.sh">example/retriever/retrieval_launch_bm25.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ee1955739b91db042e659b6f782a5e79-Abstract-Conference.html">LinearRAG</a></td>
+  <td><a href="https://github.com/DEEP-PolyU/LinearRAG">Code</a> · <a href="https://github.com/DEEP-PolyU/LinearRAG/tree/bcc94e66c221f798801255efba09311d6fbcd8d6">bcc94e66c2</a></td>
+  <td><a href="https://github.com/DEEP-PolyU/LinearRAG/blob/bcc94e66c221f798801255efba09311d6fbcd8d6/src/LinearRAG.py">src/LinearRAG.py</a> / <a href="https://github.com/DEEP-PolyU/LinearRAG/blob/bcc94e66c221f798801255efba09311d6fbcd8d6/src/evaluate.py">src/evaluate.py</a> / <a href="https://github.com/DEEP-PolyU/LinearRAG/blob/bcc94e66c221f798801255efba09311d6fbcd8d6/run.py">run.py</a> / <a href="https://github.com/DEEP-PolyU/LinearRAG/blob/bcc94e66c221f798801255efba09311d6fbcd8d6/scripts/run.sh">scripts/run.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ad922aa85d4027ff3502e8e5f406e828-Abstract-Conference.html">WebSeer</a></td>
+  <td><a href="https://github.com/99hgz/WebSeer">Code</a> · <a href="https://github.com/99hgz/WebSeer/tree/33efdcdb452ecfcd67665f7829e3cf6053474f4b">33efdcdb45</a></td>
+  <td><a href="https://github.com/99hgz/WebSeer/blob/33efdcdb452ecfcd67665f7829e3cf6053474f4b/demo_inference.py">demo_inference.py</a> / <a href="https://github.com/99hgz/WebSeer/blob/33efdcdb452ecfcd67665f7829e3cf6053474f4b/executor.py">executor.py</a> / <a href="https://github.com/99hgz/WebSeer/blob/33efdcdb452ecfcd67665f7829e3cf6053474f4b/manage_server.py">manage_server.py</a> / <a href="https://github.com/99hgz/WebSeer/blob/33efdcdb452ecfcd67665f7829e3cf6053474f4b/run.py">run.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/7eb9349690db0925a9fb09dbe2ee7cf0-Abstract-Conference.html">RESCUE</a></td>
+  <td><a href="https://github.com/steven1518/RESCUE">Code</a> · <a href="https://github.com/steven1518/RESCUE/tree/d15e47b2074f03a5cfc0578f8edd6b7b78da8beb">d15e47b207</a></td>
+  <td><a href="https://github.com/steven1518/RESCUE/blob/d15e47b2074f03a5cfc0578f8edd6b7b78da8beb/src/rescue/retrieval/hmr.py">src/rescue/retrieval/hmr.py</a> / <a href="https://github.com/steven1518/RESCUE/blob/d15e47b2074f03a5cfc0578f8edd6b7b78da8beb/src/benchmarks/cgp/evaluate/main.py">src/benchmarks/cgp/evaluate/main.py</a> / <a href="https://github.com/steven1518/RESCUE/blob/d15e47b2074f03a5cfc0578f8edd6b7b78da8beb/scripts/evaluate.sh">scripts/evaluate.sh</a> / <a href="https://github.com/steven1518/RESCUE/blob/d15e47b2074f03a5cfc0578f8edd6b7b78da8beb/src/benchmarks/cweval/__init__.py">src/benchmarks/cweval/<strong>init</strong>.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e54a9889f1048526365ed8fb56c8c8cd-Abstract-Conference.html">Tool-REX</a></td>
+  <td><a href="https://github.com/EIT-NLP/Tool-REX">Code</a> · <a href="https://github.com/EIT-NLP/Tool-REX/tree/7ac8eac8215efc4d743e0b0247a3b94577d02d28">7ac8eac821</a></td>
+  <td><a href="https://github.com/EIT-NLP/Tool-REX/blob/7ac8eac8215efc4d743e0b0247a3b94577d02d28/example/eval-BM25.py">example/eval-BM25.py</a> / <a href="https://github.com/EIT-NLP/Tool-REX/blob/7ac8eac8215efc4d743e0b0247a3b94577d02d28/tool_de/eval.py">tool_de/eval.py</a> / <a href="https://github.com/EIT-NLP/Tool-REX/blob/7ac8eac8215efc4d743e0b0247a3b94577d02d28/example/embedding.py">example/embedding.py</a> / <a href="https://github.com/EIT-NLP/Tool-REX/blob/7ac8eac8215efc4d743e0b0247a3b94577d02d28/example/embedding_single_task.py">example/embedding_single_task.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/b213d870740582dd6af77bbdaed900c9-Abstract-Conference.html">SynthWorlds</a></td>
+  <td><a href="https://github.com/behavioral-data/synthworlds">Code</a> · <a href="https://github.com/behavioral-data/synthworlds/tree/8997fe15d3e692ecd2df9f96c58775e336fb3481">8997fe15d3</a></td>
+  <td><a href="https://github.com/behavioral-data/synthworlds/blob/8997fe15d3e692ecd2df9f96c58775e336fb3481/run_scripts/run_nav.py">run_scripts/run_nav.py</a> / <a href="https://github.com/behavioral-data/synthworlds/blob/8997fe15d3e692ecd2df9f96c58775e336fb3481/run_scripts/run_nav.sh">run_scripts/run_nav.sh</a> / <a href="https://github.com/behavioral-data/synthworlds/blob/8997fe15d3e692ecd2df9f96c58775e336fb3481/run_scripts/run_qa.py">run_scripts/run_qa.py</a> / <a href="https://github.com/behavioral-data/synthworlds/blob/8997fe15d3e692ecd2df9f96c58775e336fb3481/run_scripts/run_qa.sh">run_scripts/run_qa.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/372dee09e0c3c17df69d990b4735adac-Abstract-Conference.html">Q-RAG</a></td>
+  <td><a href="https://github.com/griver/Q-RAG">Code</a> · <a href="https://github.com/griver/Q-RAG/tree/42358d78ac491843763b90677f07237471c97086">42358d78ac</a></td>
+  <td><a href="https://github.com/griver/Q-RAG/blob/42358d78ac491843763b90677f07237471c97086/eval_retriever.py">eval_retriever.py</a> / <a href="https://github.com/griver/Q-RAG/blob/42358d78ac491843763b90677f07237471c97086/eval_retriever_babilong.sh">eval_retriever_babilong.sh</a> / <a href="https://github.com/griver/Q-RAG/blob/42358d78ac491843763b90677f07237471c97086/train_q_rag.py">train_q_rag.py</a> / <a href="https://github.com/griver/Q-RAG/blob/42358d78ac491843763b90677f07237471c97086/scripts/eval_retriever_babilong.sh">scripts/eval_retriever_babilong.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.113/">A³</a></td>
+  <td><a href="https://github.com/yczhounlp/ragkv">Code</a> · <a href="https://github.com/yczhounlp/ragkv/tree/8f3a3252510cad19325cceff4ff55f3be1862dc8">8f3a325251</a></td>
+  <td><a href="https://github.com/yczhounlp/ragkv/blob/8f3a3252510cad19325cceff4ff55f3be1862dc8/eval_longbench.py">eval_longbench.py</a> / <a href="https://github.com/yczhounlp/ragkv/blob/8f3a3252510cad19325cceff4ff55f3be1862dc8/eval_needle.py">eval_needle.py</a> / <a href="https://github.com/yczhounlp/ragkv/blob/8f3a3252510cad19325cceff4ff55f3be1862dc8/eval_ruler.py">eval_ruler.py</a> / <a href="https://github.com/yczhounlp/ragkv/blob/8f3a3252510cad19325cceff4ff55f3be1862dc8/scripts/eval_longbench.sh">scripts/eval_longbench.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.371/">ARK</a></td>
+  <td><a href="https://github.com/valleysprings/ARK">Code</a> · <a href="https://github.com/valleysprings/ARK/tree/a5c127b06182f33880cb23d47104713773dea977">a5c127b061</a></td>
+  <td><a href="https://github.com/valleysprings/ARK/blob/a5c127b06182f33880cb23d47104713773dea977/src/inference/run_pairwise_eval.py">src/inference/run_pairwise_eval.py</a> / <a href="https://github.com/valleysprings/ARK/blob/a5c127b06182f33880cb23d47104713773dea977/experiments/3-eval/base/run_no_retrieval.sh">experiments/3-eval/base/run_no_retrieval.sh</a> / <a href="https://github.com/valleysprings/ARK/blob/a5c127b06182f33880cb23d47104713773dea977/src/inference/run_inference.py">src/inference/run_inference.py</a> / <a href="https://github.com/valleysprings/ARK/blob/a5c127b06182f33880cb23d47104713773dea977/src/inference/unified_retriever.py">src/inference/unified_retriever.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-eacl.145/">EPD</a></td>
+  <td><a href="https://github.com/RageFu2004/Ensemble-Privacy-Defense">Code</a> · <a href="https://github.com/RageFu2004/Ensemble-Privacy-Defense/tree/88706259542cb0387b62b8a5e211be6adecd4829">8870625954</a></td>
+  <td><a href="https://github.com/RageFu2004/Ensemble-Privacy-Defense/blob/88706259542cb0387b62b8a5e211be6adecd4829/eval.py">eval.py</a> / <a href="https://github.com/RageFu2004/Ensemble-Privacy-Defense/blob/88706259542cb0387b62b8a5e211be6adecd4829/ragllama.py">ragllama.py</a> / <a href="https://github.com/RageFu2004/Ensemble-Privacy-Defense/blob/88706259542cb0387b62b8a5e211be6adecd4829/ft_travia_qa.py">ft_travia_qa.py</a> / <a href="https://github.com/RageFu2004/Ensemble-Privacy-Defense/blob/88706259542cb0387b62b8a5e211be6adecd4829/llm_judge.py">llm_judge.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2512.08892">RAGLens</a></td>
+  <td><a href="https://github.com/Teddy-XiongGZ/RAGLens">Code</a> · <a href="https://github.com/Teddy-XiongGZ/RAGLens/tree/e10ed5824ae35bac4957dfe13615d9e40c0555cf">e10ed5824a</a></td>
+  <td><a href="https://github.com/Teddy-XiongGZ/RAGLens/blob/e10ed5824ae35bac4957dfe13615d9e40c0555cf/src/RAGLens.py">src/RAGLens.py</a> / <a href="https://github.com/Teddy-XiongGZ/RAGLens/blob/e10ed5824ae35bac4957dfe13615d9e40c0555cf/src/llm_inference.py">src/llm_inference.py</a> / <a href="https://github.com/Teddy-XiongGZ/RAGLens/blob/e10ed5824ae35bac4957dfe13615d9e40c0555cf/src/sparsify/__main__.py">src/sparsify/<strong>main</strong>.py</a> / <a href="https://github.com/Teddy-XiongGZ/RAGLens/blob/e10ed5824ae35bac4957dfe13615d9e40c0555cf/src/sparsify/trainer.py">src/sparsify/trainer.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f7bf351cd45a377901780e90a4bc0897-Abstract-Conference.html">MergePRAG</a></td>
+  <td><a href="https://github.com/Liu-Xuebing/MhQA_hypernetwork">Code</a> · <a href="https://github.com/Liu-Xuebing/MhQA_hypernetwork/tree/74f14b41732b008434958fd95f52dfe30cbfce5b">74f14b4173</a></td>
+  <td><a href="https://github.com/Liu-Xuebing/MhQA_hypernetwork/blob/74f14b41732b008434958fd95f52dfe30cbfce5b/KV_inference.py">KV_inference.py</a> / <a href="https://github.com/Liu-Xuebing/MhQA_hypernetwork/blob/74f14b41732b008434958fd95f52dfe30cbfce5b/KV_inference_BM25.py">KV_inference_BM25.py</a> / <a href="https://github.com/Liu-Xuebing/MhQA_hypernetwork/blob/74f14b41732b008434958fd95f52dfe30cbfce5b/KV_train.py">KV_train.py</a> / <a href="https://github.com/Liu-Xuebing/MhQA_hypernetwork/blob/74f14b41732b008434958fd95f52dfe30cbfce5b/pre_train.py">pre_train.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/823e0a705f4661a8901ec0dd95429eba-Abstract-Conference.html">CFT-RAG</a></td>
+  <td><a href="https://github.com/TUPYP7180/CFT-RAG-2025">Code</a> · <a href="https://github.com/TUPYP7180/CFT-RAG-2025/tree/c460fa37aa0526074826d923eba042ed9d3938e8">c460fa37aa</a></td>
+  <td><a href="https://github.com/TUPYP7180/CFT-RAG-2025/blob/c460fa37aa0526074826d923eba042ed9d3938e8/main.py">main.py</a> / <a href="https://github.com/TUPYP7180/CFT-RAG-2025/blob/c460fa37aa0526074826d923eba042ed9d3938e8/grag_graph/graph.py">grag_graph/graph.py</a> / <a href="https://github.com/TUPYP7180/CFT-RAG-2025/blob/c460fa37aa0526074826d923eba042ed9d3938e8/grag_graph/node.py">grag_graph/node.py</a> / <a href="https://github.com/TUPYP7180/CFT-RAG-2025/blob/c460fa37aa0526074826d923eba042ed9d3938e8/rag_base/build_index.py">rag_base/build_index.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/1f49b7fbd7c7afc52c1db0d4ed1a338d-Abstract-Conference.html">GPS</a></td>
+  <td><a href="https://github.com/lrq111/GPS">Code</a> · <a href="https://github.com/lrq111/GPS/tree/cb9fcceb16f19b496bc8c8598408932603ad0861">cb9fcceb16</a></td>
+  <td><a href="https://github.com/lrq111/GPS/blob/cb9fcceb16f19b496bc8c8598408932603ad0861/verl/trainer/main_eval.py">verl/trainer/main_eval.py</a> / <a href="https://github.com/lrq111/GPS/blob/cb9fcceb16f19b496bc8c8598408932603ad0861/eval/oracle_retriever.py">eval/oracle_retriever.py</a> / <a href="https://github.com/lrq111/GPS/blob/cb9fcceb16f19b496bc8c8598408932603ad0861/eval/run_dev_dag_qwen_7b.sh">eval/run_dev_dag_qwen_7b.sh</a> / <a href="https://github.com/lrq111/GPS/blob/cb9fcceb16f19b496bc8c8598408932603ad0861/examples/gmpo_trainer/run_qwen2_5-7b_math.sh">examples/gmpo_trainer/run_qwen2_5-7b_math.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6529ad2d7e2cf7bbc76785684b794d57-Abstract-Conference.html">Pisces</a></td>
+  <td><a href="https://github.com/liang-xiaojian/Pisces">Code</a> · <a href="https://github.com/liang-xiaojian/Pisces/tree/a581a5e932501867871f9374c61e97db34775f7d">a581a5e932</a></td>
+  <td><a href="https://github.com/liang-xiaojian/Pisces/blob/a581a5e932501867871f9374c61e97db34775f7d/baseline/dp-rag/dp-rag.py">baseline/dp-rag/dp-rag.py</a> / <a href="https://github.com/liang-xiaojian/Pisces/blob/a581a5e932501867871f9374c61e97db34775f7d/baseline/remoteRAG/parameter.py">baseline/remoteRAG/parameter.py</a> / <a href="https://github.com/liang-xiaojian/Pisces/blob/a581a5e932501867871f9374c61e97db34775f7d/baseline/remoteRAG/remote_rag.py">baseline/remoteRAG/remote_rag.py</a> / <a href="https://github.com/liang-xiaojian/Pisces/blob/a581a5e932501867871f9374c61e97db34775f7d/.reformat.sh">.reformat.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/78abb5f1206ca54c375084223de9c2ef-Abstract-Conference.html">ChronoPlay</a></td>
+  <td><a href="https://github.com/hly1998/ChronoPlay">Code</a> · <a href="https://github.com/hly1998/ChronoPlay/tree/3b30e9b94320824f9aa40516ef61a93ec4277cfe">3b30e9b943</a></td>
+  <td><a href="https://github.com/hly1998/ChronoPlay/blob/3b30e9b94320824f9aa40516ef61a93ec4277cfe/evaluation/run_retrieval.sh">evaluation/run_retrieval.sh</a> / <a href="https://github.com/hly1998/ChronoPlay/blob/3b30e9b94320824f9aa40516ef61a93ec4277cfe/evaluation/run_retrieval_evaluator.sh">evaluation/run_retrieval_evaluator.sh</a> / <a href="https://github.com/hly1998/ChronoPlay/blob/3b30e9b94320824f9aa40516ef61a93ec4277cfe/evaluation/retrieval_evaluator.py">evaluation/retrieval_evaluator.py</a> / <a href="https://github.com/hly1998/ChronoPlay/blob/3b30e9b94320824f9aa40516ef61a93ec4277cfe/evaluation/retrieval_runner.py">evaluation/retrieval_runner.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/788eacd23404e97282e465be89cf7a99-Abstract-Conference.html">Reaction-Thinker</a></td>
+  <td><a href="https://github.com/GuliGuli-Boom/Reaction-Thinker">Code</a> · <a href="https://github.com/GuliGuli-Boom/Reaction-Thinker/tree/0d91d01d36f0ad87776759ec60b3bca536263c0c">0d91d01d36</a></td>
+  <td><a href="https://github.com/GuliGuli-Boom/Reaction-Thinker/blob/0d91d01d36f0ad87776759ec60b3bca536263c0c/Code_and_Data/RAG-Qwen-32B.sh">Code_and_Data/RAG-Qwen-32B.sh</a> / <a href="https://github.com/GuliGuli-Boom/Reaction-Thinker/blob/0d91d01d36f0ad87776759ec60b3bca536263c0c/Code_and_Data/Classifier.py">Code_and_Data/Classifier.py</a> / <a href="https://github.com/GuliGuli-Boom/Reaction-Thinker/blob/0d91d01d36f0ad87776759ec60b3bca536263c0c/Code_and_Data/CoT-Gen.py">Code_and_Data/CoT-Gen.py</a> / <a href="https://github.com/GuliGuli-Boom/Reaction-Thinker/blob/0d91d01d36f0ad87776759ec60b3bca536263c0c/Code_and_Data/GRPO-DeepSeek-32B-1.sh">Code_and_Data/GRPO-DeepSeek-32B-1.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.785/">Agentic-R</a></td>
+  <td><a href="https://github.com/8421BCD/Agentic-R">Code</a> · <a href="https://github.com/8421BCD/Agentic-R/tree/2b13559ce95d36069907e59e3b680ad2fbea6380">2b13559ce9</a></td>
+  <td><a href="https://github.com/8421BCD/Agentic-R/blob/2b13559ce95d36069907e59e3b680ad2fbea6380/FlashRAG/flashrag/retriever/__main__.py">FlashRAG/flashrag/retriever/<strong>main</strong>.py</a> / <a href="https://github.com/8421BCD/Agentic-R/blob/2b13559ce95d36069907e59e3b680ad2fbea6380/Search-R1/verl/trainer/main_eval.py">Search-R1/verl/trainer/main_eval.py</a> / <a href="https://github.com/8421BCD/Agentic-R/blob/2b13559ce95d36069907e59e3b680ad2fbea6380/Search-R1/retrieval_launch.sh">Search-R1/retrieval_launch.sh</a> / <a href="https://github.com/8421BCD/Agentic-R/blob/2b13559ce95d36069907e59e3b680ad2fbea6380/FlashRAG/examples/run_refiner.py">FlashRAG/examples/run_refiner.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1399/">SDAG</a></td>
+  <td><a href="https://github.com/sagie-dekel/Sparse-Document-Attention-RAG">Code</a> · <a href="https://github.com/sagie-dekel/Sparse-Document-Attention-RAG/tree/4271227a2fc4b47b7cbcea59bb5d2f0846f19bc7">4271227a2f</a></td>
+  <td><a href="https://github.com/sagie-dekel/Sparse-Document-Attention-RAG/blob/4271227a2fc4b47b7cbcea59bb5d2f0846f19bc7/src/pipeline/retrieval/dense.py">src/pipeline/retrieval/dense.py</a> / <a href="https://github.com/sagie-dekel/Sparse-Document-Attention-RAG/blob/4271227a2fc4b47b7cbcea59bb5d2f0846f19bc7/src/pipeline/retrieval/hybrid.py">src/pipeline/retrieval/hybrid.py</a> / <a href="https://github.com/sagie-dekel/Sparse-Document-Attention-RAG/blob/4271227a2fc4b47b7cbcea59bb5d2f0846f19bc7/src/pipeline/retrieval/retriever.py">src/pipeline/retrieval/retriever.py</a> / <a href="https://github.com/sagie-dekel/Sparse-Document-Attention-RAG/blob/4271227a2fc4b47b7cbcea59bb5d2f0846f19bc7/src/pipeline/retrieval/sparse.py">src/pipeline/retrieval/sparse.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.2157/">CoRAG</a></td>
+  <td><a href="https://github.com/CoderrrSong/CoRAG">Code</a> · <a href="https://github.com/CoderrrSong/CoRAG/tree/bd7e051310c91c82b2eed847fef3e4eaa68276b9">bd7e051310</a></td>
+  <td><a href="https://github.com/CoderrrSong/CoRAG/blob/bd7e051310c91c82b2eed847fef3e4eaa68276b9/run_train.py">run_train.py</a> / <a href="https://github.com/CoderrrSong/CoRAG/blob/bd7e051310c91c82b2eed847fef3e4eaa68276b9/run_test.py">run_test.py</a> / <a href="https://github.com/CoderrrSong/CoRAG/blob/bd7e051310c91c82b2eed847fef3e4eaa68276b9/llm_local_prompt.py">llm_local_prompt.py</a> / <a href="https://github.com/CoderrrSong/CoRAG/blob/bd7e051310c91c82b2eed847fef3e4eaa68276b9/utils.py">utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0d46e6f166d05ce51bad7fa42ad9cdd5-Abstract-Conference.html">MC-Search</a></td>
+  <td><a href="https://github.com/YennNing/MC-Search">Code</a> · <a href="https://github.com/YennNing/MC-Search/tree/da9fe096592ec3555b3d3c9afe284c939c257458">da9fe09659</a></td>
+  <td><a href="https://github.com/YennNing/MC-Search/blob/da9fe096592ec3555b3d3c9afe284c939c257458/src/gemini/agent_local_retrieval_gemini_multi.py">src/gemini/agent_local_retrieval_gemini_multi.py</a> / <a href="https://github.com/YennNing/MC-Search/blob/da9fe096592ec3555b3d3c9afe284c939c257458/src/gemini/agent_local_retrieval_gemini_text.py">src/gemini/agent_local_retrieval_gemini_text.py</a> / <a href="https://github.com/YennNing/MC-Search/blob/da9fe096592ec3555b3d3c9afe284c939c257458/src/gpt/agent_local_retrieval_gpt_multi.py">src/gpt/agent_local_retrieval_gpt_multi.py</a> / <a href="https://github.com/YennNing/MC-Search/blob/da9fe096592ec3555b3d3c9afe284c939c257458/src/gpt/agent_local_retrieval_gpt_text.py">src/gpt/agent_local_retrieval_gpt_text.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2083/">NeuRIT</a></td>
+  <td><a href="https://github.com/HYU-ARK-Lab/NeuRIT">Code</a> · <a href="https://github.com/HYU-ARK-Lab/NeuRIT/tree/e8f3ad4c1d93c8e4228fc47cf10ea182f647d18d">e8f3ad4c1d</a></td>
+  <td><a href="https://github.com/HYU-ARK-Lab/NeuRIT/blob/e8f3ad4c1d93c8e4228fc47cf10ea182f647d18d/Phase1/src/3_run_train_topbottom_llama3-8b.sh">Phase1/src/3_run_train_topbottom_llama3-8b.sh</a> / <a href="https://github.com/HYU-ARK-Lab/NeuRIT/blob/e8f3ad4c1d93c8e4228fc47cf10ea182f647d18d/Phase2/train_neuron-Denoise/visualization/main.py">Phase2/train_neuron-Denoise/visualization/main.py</a> / <a href="https://github.com/HYU-ARK-Lab/NeuRIT/blob/e8f3ad4c1d93c8e4228fc47cf10ea182f647d18d/Phase1/src/1_run_calculate_bottom_llama3-8b.sh">Phase1/src/1_run_calculate_bottom_llama3-8b.sh</a> / <a href="https://github.com/HYU-ARK-Lab/NeuRIT/blob/e8f3ad4c1d93c8e4228fc47cf10ea182f647d18d/Phase1/src/1_run_calculate_top_llama3-8b.sh">Phase1/src/1_run_calculate_top_llama3-8b.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.546/">Chronos</a></td>
+  <td><a href="https://github.com/hbing-l/chronos">Code</a> · <a href="https://github.com/hbing-l/chronos/tree/7f22387488ba01c6af8c948e6f5b9804b5b44d2a">7f22387488</a></td>
+  <td><a href="https://github.com/hbing-l/chronos/blob/7f22387488ba01c6af8c948e6f5b9804b5b44d2a/baselines/rag.py">baselines/rag.py</a> / <a href="https://github.com/hbing-l/chronos/blob/7f22387488ba01c6af8c948e6f5b9804b5b44d2a/chronos.py">chronos.py</a> / <a href="https://github.com/hbing-l/chronos/blob/7f22387488ba01c6af8c948e6f5b9804b5b44d2a/llm_api.py">llm_api.py</a> / <a href="https://github.com/hbing-l/chronos/blob/7f22387488ba01c6af8c948e6f5b9804b5b44d2a/utils.py">utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.172/">Corpus2Skill</a></td>
+  <td><a href="https://github.com/dukesun99/Corpus2Skill">Code</a> · <a href="https://github.com/dukesun99/Corpus2Skill/tree/b0108ce22d434983cf97abc2ca455aebc6b625dd">b0108ce22d</a></td>
+  <td><a href="https://github.com/dukesun99/Corpus2Skill/blob/b0108ce22d434983cf97abc2ca455aebc6b625dd/corpus2skill/__main__.py">corpus2skill/<strong>main</strong>.py</a> / <a href="https://github.com/dukesun99/Corpus2Skill/blob/b0108ce22d434983cf97abc2ca455aebc6b625dd/corpus2skill/eval.py">corpus2skill/eval.py</a> / <a href="https://github.com/dukesun99/Corpus2Skill/blob/b0108ce22d434983cf97abc2ca455aebc6b625dd/corpus2skill/__init__.py">corpus2skill/<strong>init</strong>.py</a> / <a href="https://github.com/dukesun99/Corpus2Skill/blob/b0108ce22d434983cf97abc2ca455aebc6b625dd/corpus2skill/clustering.py">corpus2skill/clustering.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1399/">AutoSearch</a></td>
+  <td><a href="https://github.com/bofusun/AutoSearch">Code</a> · <a href="https://github.com/bofusun/AutoSearch/tree/75ce1c5aba097ded06318a2b1347f02175452eec">75ce1c5aba</a></td>
+  <td><a href="https://github.com/bofusun/AutoSearch/blob/75ce1c5aba097ded06318a2b1347f02175452eec/retrieval_launch.sh">retrieval_launch.sh</a> / <a href="https://github.com/bofusun/AutoSearch/blob/75ce1c5aba097ded06318a2b1347f02175452eec/search_r1/search/retrieval.py">search_r1/search/retrieval.py</a> / <a href="https://github.com/bofusun/AutoSearch/blob/75ce1c5aba097ded06318a2b1347f02175452eec/search_r1/search/retrieval.sh">search_r1/search/retrieval.sh</a> / <a href="https://github.com/bofusun/AutoSearch/blob/75ce1c5aba097ded06318a2b1347f02175452eec/search_r1/search/retrieval_bm25.py">search_r1/search/retrieval_bm25.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1620/">Utility-MRAG</a></td>
+  <td><a href="https://github.com/Hcnaeg/utility-mrag">Code</a> · <a href="https://github.com/Hcnaeg/utility-mrag/tree/d5b9e573ece689dc1293220f659c6c1b0f1a5d16">d5b9e573ec</a></td>
+  <td><a href="https://github.com/Hcnaeg/utility-mrag/blob/d5b9e573ece689dc1293220f659c6c1b0f1a5d16/scripts/run_eval.py">scripts/run_eval.py</a> / <a href="https://github.com/Hcnaeg/utility-mrag/blob/d5b9e573ece689dc1293220f659c6c1b0f1a5d16/utility_mrag/evaluation/__init__.py">utility_mrag/evaluation/<strong>init</strong>.py</a> / <a href="https://github.com/Hcnaeg/utility-mrag/blob/d5b9e573ece689dc1293220f659c6c1b0f1a5d16/utility_mrag/evaluation/llm_judge.py">utility_mrag/evaluation/llm_judge.py</a> / <a href="https://github.com/Hcnaeg/utility-mrag/blob/d5b9e573ece689dc1293220f659c6c1b0f1a5d16/utility_mrag/evaluation/metrics.py">utility_mrag/evaluation/metrics.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-short.47/">HoG-GRAG</a></td>
+  <td><a href="https://github.com/CyberScienceLab/HoG-GRAG">Code</a> · <a href="https://github.com/CyberScienceLab/HoG-GRAG/tree/b3197f5cb03b161ce4d29365ab73f1b3ed3adb02">b3197f5cb0</a></td>
+  <td><a href="https://github.com/CyberScienceLab/HoG-GRAG/blob/b3197f5cb03b161ce4d29365ab73f1b3ed3adb02/Src/evaluation.py">Src/evaluation.py</a> / <a href="https://github.com/CyberScienceLab/HoG-GRAG/blob/b3197f5cb03b161ce4d29365ab73f1b3ed3adb02/Baselines/Perplexity_based.py">Baselines/Perplexity_based.py</a> / <a href="https://github.com/CyberScienceLab/HoG-GRAG/blob/b3197f5cb03b161ce4d29365ab73f1b3ed3adb02/Baselines/Query_Paraphrasing.py">Baselines/Query_Paraphrasing.py</a> / <a href="https://github.com/CyberScienceLab/HoG-GRAG/blob/b3197f5cb03b161ce4d29365ab73f1b3ed3adb02/Src/detection.py">Src/detection.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1823/">ConvX</a></td>
+  <td><a href="https://github.com/NLPlab-skku/ConvX">Code</a> · <a href="https://github.com/NLPlab-skku/ConvX/tree/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d">a2255bc660</a></td>
+  <td><a href="https://github.com/NLPlab-skku/ConvX/blob/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d/scripts/inference.sh">scripts/inference.sh</a> / <a href="https://github.com/NLPlab-skku/ConvX/blob/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d/src/stage_1/train.py">src/stage_1/train.py</a> / <a href="https://github.com/NLPlab-skku/ConvX/blob/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d/src/stage_2/train.py">src/stage_2/train.py</a> / <a href="https://github.com/NLPlab-skku/ConvX/blob/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d/src/stage_3/train.py">src/stage_3/train.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2608.07006">ECF</a></td>
+  <td><a href="https://github.com/wjkuser/ECF">Code</a> · <a href="https://github.com/wjkuser/ECF/tree/bf1c62c17025f2373079a2fb3b977f0bc2fedefd">bf1c62c170</a></td>
+  <td><a href="https://github.com/wjkuser/ECF/blob/bf1c62c17025f2373079a2fb3b977f0bc2fedefd/ecf/data/retrieval.py">ecf/data/retrieval.py</a> / <a href="https://github.com/wjkuser/ECF/blob/bf1c62c17025f2373079a2fb3b977f0bc2fedefd/evaluate/run.sh">evaluate/run.sh</a> / <a href="https://github.com/wjkuser/ECF/blob/bf1c62c17025f2373079a2fb3b977f0bc2fedefd/ecf/data/visrag.py">ecf/data/visrag.py</a> / <a href="https://github.com/wjkuser/ECF/blob/bf1c62c17025f2373079a2fb3b977f0bc2fedefd/ecf/evaluation/__init__.py">ecf/evaluation/<strong>init</strong>.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1681/">Agent to Blame</a></td>
+  <td><a href="https://github.com/eranhirs/who-is-the-agent-to-blame">Code</a> · <a href="https://github.com/eranhirs/who-is-the-agent-to-blame/tree/43a78363d4d710a16a5665a7cb42291de736136a">43a78363d4</a></td>
+  <td><a href="https://github.com/eranhirs/who-is-the-agent-to-blame/blob/43a78363d4d710a16a5665a7cb42291de736136a/src/eval_invocation/__init__.py">src/eval_invocation/<strong>init</strong>.py</a> / <a href="https://github.com/eranhirs/who-is-the-agent-to-blame/blob/43a78363d4d710a16a5665a7cb42291de736136a/src/eval_invocation/evaluate_invocation.py">src/eval_invocation/evaluate_invocation.py</a> / <a href="https://github.com/eranhirs/who-is-the-agent-to-blame/blob/43a78363d4d710a16a5665a7cb42291de736136a/src/eval_invocation/span_extraction.py">src/eval_invocation/span_extraction.py</a> / <a href="https://github.com/eranhirs/who-is-the-agent-to-blame/blob/43a78363d4d710a16a5665a7cb42291de736136a/src/eval_invocation/types.py">src/eval_invocation/types.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.477/">CamoDocs</a></td>
+  <td><a href="https://github.com/jaewonalive/CamoDocs">Code</a> · <a href="https://github.com/jaewonalive/CamoDocs/tree/ccb1e8af17e561a7b8c3dd40c8aa41b8dacf2ce5">ccb1e8af17</a></td>
+  <td><a href="https://github.com/jaewonalive/CamoDocs/blob/ccb1e8af17e561a7b8c3dd40c8aa41b8dacf2ce5/scripts/eval_robustrag.sh">scripts/eval_robustrag.sh</a> / <a href="https://github.com/jaewonalive/CamoDocs/blob/ccb1e8af17e561a7b8c3dd40c8aa41b8dacf2ce5/scripts/eval_trustrag.sh">scripts/eval_trustrag.sh</a> / <a href="https://github.com/jaewonalive/CamoDocs/blob/ccb1e8af17e561a7b8c3dd40c8aa41b8dacf2ce5/evaluate.py">evaluate.py</a> / <a href="https://github.com/jaewonalive/CamoDocs/blob/ccb1e8af17e561a7b8c3dd40c8aa41b8dacf2ce5/scripts/eval_divide_and_vote.sh">scripts/eval_divide_and_vote.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/chen26et.html">Critic–Reasoner</a></td>
+  <td><a href="https://github.com/Attention-1999/From-Extraction-to-Deduction">Code</a> · <a href="https://github.com/Attention-1999/From-Extraction-to-Deduction/tree/7b243f265af79e0979903d009ea5c72bc1d3d93e">7b243f265a</a></td>
+  <td><a href="https://github.com/Attention-1999/From-Extraction-to-Deduction/blob/7b243f265af79e0979903d009ea5c72bc1d3d93e/src/evaluator.py">src/evaluator.py</a> / <a href="https://github.com/Attention-1999/From-Extraction-to-Deduction/blob/7b243f265af79e0979903d009ea5c72bc1d3d93e/run.py">run.py</a> / <a href="https://github.com/Attention-1999/From-Extraction-to-Deduction/blob/7b243f265af79e0979903d009ea5c72bc1d3d93e/src/__init__.py">src/<strong>init</strong>.py</a> / <a href="https://github.com/Attention-1999/From-Extraction-to-Deduction/blob/7b243f265af79e0979903d009ea5c72bc1d3d93e/src/datasets.py">src/datasets.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.11390">VikingRAG</a></td>
+  <td><a href="https://github.com/rucdatascience/VikingRAG">Code</a> · <a href="https://github.com/rucdatascience/VikingRAG/tree/365d2adc00c8f42517aaef1dd037e0d6f9b58263">365d2adc00</a></td>
+  <td><a href="https://github.com/rucdatascience/VikingRAG/blob/365d2adc00c8f42517aaef1dd037e0d6f9b58263/openviking/storage/observers/retrieval_observer.py">openviking/storage/observers/retrieval_observer.py</a> / <a href="https://github.com/rucdatascience/VikingRAG/blob/365d2adc00c8f42517aaef1dd037e0d6f9b58263/openviking/retrieve/retrieval_stats.py">openviking/retrieve/retrieval_stats.py</a> / <a href="https://github.com/rucdatascience/VikingRAG/blob/365d2adc00c8f42517aaef1dd037e0d6f9b58263/benchmark/RAG/scripts/run_benchmark.py">benchmark/RAG/scripts/run_benchmark.py</a> / <a href="https://github.com/rucdatascience/VikingRAG/blob/365d2adc00c8f42517aaef1dd037e0d6f9b58263/openviking/eval/ragas/__init__.py">openviking/eval/ragas/<strong>init</strong>.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.56/">CWM</a></td>
+  <td><a href="https://github.com/JeongEunhye00/CWM">Code</a> · <a href="https://github.com/JeongEunhye00/CWM/tree/8a4cd8b1273d242f32cc0742ea9793385519b1cc">8a4cd8b127</a></td>
+  <td><a href="https://github.com/JeongEunhye00/CWM/blob/8a4cd8b1273d242f32cc0742ea9793385519b1cc/src/run_main.py">src/run_main.py</a> / <a href="https://github.com/JeongEunhye00/CWM/blob/8a4cd8b1273d242f32cc0742ea9793385519b1cc/src/__init__.py">src/<strong>init</strong>.py</a> / <a href="https://github.com/JeongEunhye00/CWM/blob/8a4cd8b1273d242f32cc0742ea9793385519b1cc/src/prompts.py">src/prompts.py</a> / <a href="https://github.com/JeongEunhye00/CWM/blob/8a4cd8b1273d242f32cc0742ea9793385519b1cc/src/self-discover.py">src/self-discover.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.2026/">ORDER</a></td>
+  <td><a href="https://github.com/atomegoyan/ORDER_EMNLP2026">Code</a> · <a href="https://github.com/atomegoyan/ORDER_EMNLP2026/tree/6c9c605e93f2c4e6150084cdb9eec6118d4ca898">6c9c605e93</a></td>
+  <td><a href="https://github.com/atomegoyan/ORDER_EMNLP2026/blob/6c9c605e93f2c4e6150084cdb9eec6118d4ca898/notebooks/10_retriever_evaluation.ipynb">notebooks/10_retriever_evaluation.ipynb</a> / <a href="https://github.com/atomegoyan/ORDER_EMNLP2026/blob/6c9c605e93f2c4e6150084cdb9eec6118d4ca898/notebooks/11_bm25_retrieval_evaluation.ipynb">notebooks/11_bm25_retrieval_evaluation.ipynb</a> / <a href="https://github.com/atomegoyan/ORDER_EMNLP2026/blob/6c9c605e93f2c4e6150084cdb9eec6118d4ca898/notebooks/12_retrieval_evaluation_generic.ipynb">notebooks/12_retrieval_evaluation_generic.ipynb</a> / <a href="https://github.com/atomegoyan/ORDER_EMNLP2026/blob/6c9c605e93f2c4e6150084cdb9eec6118d4ca898/notebooks/13_linearRAG_evaluation.ipynb">notebooks/13_linearRAG_evaluation.ipynb</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.19656">SELF-INDEX</a></td>
+  <td><a href="https://github.com/augustinLib/Self-Index">Code</a> · <a href="https://github.com/augustinLib/Self-Index/tree/3edf73b40c900af14187cb9fe86570c36a729e1d">3edf73b40c</a></td>
+  <td><a href="https://github.com/augustinLib/Self-Index/blob/3edf73b40c900af14187cb9fe86570c36a729e1d/adapters/longmem/adapter/retrieval.py">adapters/longmem/adapter/retrieval.py</a> / <a href="https://github.com/augustinLib/Self-Index/blob/3edf73b40c900af14187cb9fe86570c36a729e1d/adapters/longmem/adapter/run_eval.py">adapters/longmem/adapter/run_eval.py</a> / <a href="https://github.com/augustinLib/Self-Index/blob/3edf73b40c900af14187cb9fe86570c36a729e1d/src/selfindex/retrieval/__init__.py">src/selfindex/retrieval/<strong>init</strong>.py</a> / <a href="https://github.com/augustinLib/Self-Index/blob/3edf73b40c900af14187cb9fe86570c36a729e1d/src/selfindex/retrieval/bm25.py">src/selfindex/retrieval/bm25.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1990/">SparsePay-RAG</a></td>
+  <td><a href="https://github.com/szzhh/SparsePay-RAG">Code</a> · <a href="https://github.com/szzhh/SparsePay-RAG/tree/f6285092fabacd118d0da4df083622b66bfee6d0">f6285092fa</a></td>
+  <td><a href="https://github.com/szzhh/SparsePay-RAG/blob/f6285092fabacd118d0da4df083622b66bfee6d0/run/run_chatdoctor.sh">run/run_chatdoctor.sh</a> / <a href="https://github.com/szzhh/SparsePay-RAG/blob/f6285092fabacd118d0da4df083622b66bfee6d0/run/run_nq.sh">run/run_nq.sh</a> / <a href="https://github.com/szzhh/SparsePay-RAG/blob/f6285092fabacd118d0da4df083622b66bfee6d0/run/run_triviaqa.sh">run/run_triviaqa.sh</a> / <a href="https://github.com/szzhh/SparsePay-RAG/blob/f6285092fabacd118d0da4df083622b66bfee6d0/scripts/retrieve_chatdoctor.py">scripts/retrieve_chatdoctor.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.09360">TopoGraphRAG-Bench</a></td>
+  <td><a href="https://github.com/RichardLRC/TopoGraphRAG-Bench">Code</a> · <a href="https://github.com/RichardLRC/TopoGraphRAG-Bench/tree/699ef8c49ca69876aa0c7a1ccb4dfca19debf93e">699ef8c49c</a></td>
+  <td><a href="https://github.com/RichardLRC/TopoGraphRAG-Bench/blob/699ef8c49ca69876aa0c7a1ccb4dfca19debf93e/evaluation/eval_ragas_retrieval.py">evaluation/eval_ragas_retrieval.py</a> / <a href="https://github.com/RichardLRC/TopoGraphRAG-Bench/blob/699ef8c49ca69876aa0c7a1ccb4dfca19debf93e/evaluation/eval_ragas.py">evaluation/eval_ragas.py</a> / <a href="https://github.com/RichardLRC/TopoGraphRAG-Bench/blob/699ef8c49ca69876aa0c7a1ccb4dfca19debf93e/evaluation/run_baselines.sh">evaluation/run_baselines.sh</a> / <a href="https://github.com/RichardLRC/TopoGraphRAG-Bench/blob/699ef8c49ca69876aa0c7a1ccb4dfca19debf93e/construction/extract_captions.py">construction/extract_captions.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.40409">On-policy State Training</a></td>
+  <td><a href="https://github.com/yausankit/on-policy-state-training">Code</a> · <a href="https://github.com/yausankit/on-policy-state-training/tree/2a160ca4efa83ffefd96375f941c7226b36d95ac">2a160ca4ef</a></td>
+  <td><a href="https://github.com/yausankit/on-policy-state-training/blob/2a160ca4efa83ffefd96375f941c7226b36d95ac/experiments/baselines/linearrag/eval69.py">experiments/baselines/linearrag/eval69.py</a> / <a href="https://github.com/yausankit/on-policy-state-training/blob/2a160ca4efa83ffefd96375f941c7226b36d95ac/experiments/baselines/qrag/qrag_corpus_eval.py">experiments/baselines/qrag/qrag_corpus_eval.py</a> / <a href="https://github.com/yausankit/on-policy-state-training/blob/2a160ca4efa83ffefd96375f941c7226b36d95ac/experiments/baselines/qrag/run_released.sh">experiments/baselines/qrag/run_released.sh</a> / <a href="https://github.com/yausankit/on-policy-state-training/blob/2a160ca4efa83ffefd96375f941c7226b36d95ac/src/evaluate.py">src/evaluate.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-aacl.155/">SAFE-KV</a></td>
+  <td><a href="https://github.com/XingjianZhang-dev/safe-kv">Code</a> · <a href="https://github.com/XingjianZhang-dev/safe-kv/tree/b2180343e3329caf7d4df333e15cd02090fbb5f5">b2180343e3</a></td>
+  <td><a href="https://github.com/XingjianZhang-dev/safe-kv/blob/b2180343e3329caf7d4df333e15cd02090fbb5f5/code/scripts/run_answer_eval.py">code/scripts/run_answer_eval.py</a> / <a href="https://github.com/XingjianZhang-dev/safe-kv/blob/b2180343e3329caf7d4df333e15cd02090fbb5f5/code/scripts/run_budget_gate_eval.py">code/scripts/run_budget_gate_eval.py</a> / <a href="https://github.com/XingjianZhang-dev/safe-kv/blob/b2180343e3329caf7d4df333e15cd02090fbb5f5/code/scripts/run_latency_eval.py">code/scripts/run_latency_eval.py</a> / <a href="https://github.com/XingjianZhang-dev/safe-kv/blob/b2180343e3329caf7d4df333e15cd02090fbb5f5/code/scripts/run_rebuttal_frontier_eval.py">code/scripts/run_rebuttal_frontier_eval.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.22179">BRIDGE</a></td>
+  <td><a href="https://github.com/Jingyu6/rag-in-a-trenchcoat">Code</a> · <a href="https://github.com/Jingyu6/rag-in-a-trenchcoat/tree/e9652c4984880787599df3117fde8fd5a0c0af46">e9652c4984</a></td>
+  <td><a href="https://github.com/Jingyu6/rag-in-a-trenchcoat/blob/e9652c4984880787599df3117fde8fd5a0c0af46/bridge/retrieval.py">bridge/retrieval.py</a> / <a href="https://github.com/Jingyu6/rag-in-a-trenchcoat/blob/e9652c4984880787599df3117fde8fd5a0c0af46/scripts/run_longmemeval.sh">scripts/run_longmemeval.sh</a> / <a href="https://github.com/Jingyu6/rag-in-a-trenchcoat/blob/e9652c4984880787599df3117fde8fd5a0c0af46/eval/common_logging.py">eval/common_logging.py</a> / <a href="https://github.com/Jingyu6/rag-in-a-trenchcoat/blob/e9652c4984880787599df3117fde8fd5a0c0af46/eval/prepare.sh">eval/prepare.sh</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="reading-a-source-entry">Reading a source entry</h2>
+<p>Start with the paper’s actual scientific version and the linked revision. Locate the training objective, retrieval interface and evaluation runner separately. A file path is a navigation pointer; its presence alone establishes neither that all dependencies are available nor that a published result has been reproduced. For wrappers around a general framework, identify which files implement the paper-specific change and which belong to the upstream backend.</p>
+<p>When comparing implementations, fix the corpus snapshot, chunking, embedding model, index parameters, candidate count, answer model and inference budget. Report query rewriting, reranking, tool calls and judging as separate components. Offline construction and training can be amortized only over a stated workload; online latency should include the operations a deployed user waits for.</p>
+<p>Preserve original source and model licenses, data access conditions and submodule revisions when preparing an environment. Selected files give a bounded source view. Downloaded code, a complete dependency environment and a successful experimental run require their own evidence. The <a href="resources.html">resource directory</a> also links author projects whose interfaces and released models may evolve beyond the scientific versions described here.</p>
+</main></body></html>

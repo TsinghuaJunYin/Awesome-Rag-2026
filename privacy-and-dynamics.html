@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>privacy-and-dynamics</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}li+li{margin-top:.3em}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="privacy-and-dynamic-updates-define-the-protected-object-before-comparing-effects">Privacy and dynamic updates: define the protected object before comparing effects</h1>
+<p>Knowledge-base origin, membership, entity information, private queries and time-varying facts define different risks. These seven works measure or protect different layers. Literal copying, membership inference, encrypted computation and record-level differential privacy each require their own criterion.</p>
+<h2 id="protection-scope-and-evidence-across-seven-works">Protection scope and evidence across seven works</h2>
+<table>
+<thead>
+<tr>
+  <th>Work</th>
+  <th>Object and mechanism</th>
+  <th>Main experiment/metric</th>
+  <th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/dc0397f6e6269018ebb8d5b56595ad90-Abstract-Conference.html">Knowledge Asymmetry</a></td>
+  <td>RAG/base-LLM differences and NLI identify knowledge-base-origin sentences</td>
+  <td>Three corpora, thirty queries per corpus; ESR/F1/AUC, sentence-level 7:3 labelled split</td>
+  <td>ESR measures localization among actual private segments; source origin and PII differ; the classifier needs supervision</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.899/">GraphRAG Privacy</a></td>
+  <td>Separate original text, graph entities/relations and generated descriptions</td>
+  <td>Two 5,000-document corpora; 250 main-table queries, leakage among returned items; separate cumulative unique-graph coverage</td>
+  <td>Text paraphrase, graph disclosure and generated descriptions have different objects/denominators</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6529ad2d7e2cf7bbc76785684b794d57-Abstract-Conference.html">Pisces</a></td>
+  <td>Private semantic/BM25 retrieval in a semi-honest two-party protocol; MPC/PIR/multi-instance PSI</td>
+  <td>Three QA corpora, top-5/10; plaintext-set agreement, relevance quality, time and communication</td>
+  <td>Protocol outputs remain explicitly defined; secure generation is a separate integration; coarse filtering can slow small corpora</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.62/">DP-SynRAG</a></td>
+  <td>Publish a record-level DP synthetic corpus; subsequent queries depend only on it</td>
+  <td>Medical Synth, MovieLens and SearchQA subsets; five runs, accuracy/privacy budget/query count</td>
+  <td>Default epsilon 10 and delta 10^-3; record-level protection and person-level multi-record protection differ; refreshed releases need accounting</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-eacl.145/">EPD</a></td>
+  <td>A judge combines knowledge-enhanced/base answers and losses to weaken membership signals</td>
+  <td>Seven MIA attacks; AUC, ASR and TPR at 1% FPR; TriviaQA RAG and other SFT settings separated</td>
+  <td>There is no formal DP guarantee; AUC below 0.5 calls for score-flip analysis; Table 3 utility uses SFT; three-model computation has cost</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1857/">ABack</a></td>
+  <td>Extract PII, detect output matches, infer a prompted state and backtrack/rewrite</td>
+  <td>PriGenQA 5,000 questions, four models, combined privacy/utility, three-person assessment and alternate leakage detectors</td>
+  <td>Prompted state inference is operational; the attacker was trained against system prompts rather than adapting to ABack; disabled-KV timing defines a particular serving condition</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/78abb5f1206ca54c375084223de9c2ef-Abstract-Conference.html">ChronoPlay</a></td>
+  <td>Announcement entities and community-interest drift maintain temporal benchmark slices</td>
+  <td>Three games, four retrievers and six generators; retrieval, judged answer quality and synthesis-authenticity ablations</td>
+  <td>Updating a benchmark and training a continually evolving policy are separate operations; slice changes mix knowledge and demand shifts</td>
+</tr>
+</tbody>
+</table>
+<h2 id="three-metric-traps">Three metric traps</h2>
+<p><strong>Local recall and complete-corpus coverage use different denominators.</strong> Knowledge Asymmetry's ESR measures correctly located private segments among private segments that actually appear. GraphRAG Privacy's main table averages query-level entity/relation disclosure among returned items. Its query-count study instead measures unique entities/relations against the entire graph. A main-table value above 70% therefore describes the returned-item denominator. Generated entity descriptions also need separation from verbatim source repetition.</p>
+<p><strong>Relative improvements and absolute risk changes require different units.</strong> EPD's abstract multiplier of 526.3% should be interpreted through the underlying AUC/ASR/TPR values. An attacker can reverse the direction of scores with AUC below 0.5. ABack's 0.74 to 0.88 is a 0.14 increase in a composite score: privacy and utility are normalized between no-retrieval and unprotected-RAG reference conditions before combination. This score change leaves the leakage-rate change to its own measurement.</p>
+<p><strong>A common budget needs a common time horizon.</strong> DP-SynRAG Table 1 labels the synthetic method's total budget separately from DP-RAG's per-query budget. Figure 3 varies query count under a fixed total budget. Post-processing one published DP corpus can be reused, while new private-data access and repeated publication require further accounting. Pisces' PSI-subprotocol speed ratio has a narrower timing scope than encrypted end-to-end answering.</p>
+<h2 id="layers-of-protection">Layers of protection</h2>
+<table>
+<thead>
+<tr>
+  <th>Layer</th>
+  <th>Evidence supplied by these works</th>
+  <th>Independent checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Protocol/transport</td>
+  <td>Pisces specifies semi-honest parties and a private-retrieval functionality</td>
+  <td>Malicious parties, allowed output leakage, secure generation and protocol composition</td>
+</tr>
+<tr>
+  <td>Data publication</td>
+  <td>DP-SynRAG accounts for adding/removing one record</td>
+  <td>Multiple records per person, refreshes, continual releases, provider trust and rare-fact utility</td>
+</tr>
+<tr>
+  <td>Retrieval/graphs</td>
+  <td>Entities, relations and descriptions expose disclosure beyond text copying</td>
+  <td>Matched context/utility, entity access control and cross-hop inference</td>
+</tr>
+<tr>
+  <td>Generation/output</td>
+  <td>ABack backtracks PII; EPD reduces specified membership signals</td>
+  <td>Unseen PII, inferred disclosure, adaptive attackers and accumulated queries</td>
+</tr>
+<tr>
+  <td>Measurement</td>
+  <td>Asymmetric responses support source localization with explicit denominators</td>
+  <td>Hallucination/source distinction, document-separated splits and sensitivity/authorization labels</td>
+</tr>
+<tr>
+  <td>Temporal change</td>
+  <td>ChronoPlay separates knowledge and interest dynamics</td>
+  <td>Changing permissions, stale-evidence withdrawal, historical/current validity, DP release budgets and long-term utility</td>
+</tr>
+</tbody>
+</table>
+<p>Layers can be combined, but their composition needs testing. Encrypted retrieval controls what the computing parties observe; an authorized recipient may still receive another person's PII. Conversely, removing names from output leaves a retrieval server's visibility of the query as a separate question.</p>
+<h2 id="experiments-suggested-by-these-comparisons">Experiments suggested by these comparisons</h2>
+<p>First, fix corpus, generator, evidence tokens and ordinary QA utility while measuring source text, entities and relations separately. Add aliases, negation, cross-hop inference and repeated queries. Report both returned-item disclosure and unique-corpus coverage.</p>
+<p>Second, use source labels separated by document and question. Add relevant/public evidence, private evidence already overlapping with the base LM's knowledge and fabricated model details. This tests whether a knowledge-asymmetry classifier detects provenance, style or novelty.</p>
+<p>Third, jointly evaluate membership inference, direct PII, paraphrased disclosure and authorized task completion. Let the attacker observe defended outputs and adapt. Include score-flip controls, freeze thresholds on development data and count judges, prototypes, backtracking and additional generation.</p>
+<p>Fourth, compare frozen and repeatedly released synthetic corpora under knowledge/permission changes, accumulating privacy budgets explicitly. Mark changed facts/topics and unchanged questions so demand drift stays separate from learning degradation. ChronoPlay supplies temporal slicing; continual learning, experience transfer and skill evolution need their own experiments.</p>
+<p><a href="README.html">Papers</a> · <a href="data/papers.json">Structured catalogue</a> · <a href="paper-notes.html">Knowledge-control analyses</a></p>
+</main></body></html>

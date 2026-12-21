@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>compression-routing-and-credit</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="compression-reranking-and-retrieval-credit-interventions-and-cost-boundaries">Compression, reranking and retrieval credit: interventions and cost boundaries</h1>
+<p>Reducing tokens entering the reader, lowering candidate-scoring cost and learning to stop retrieval intervene on the generation interface, reranker and search policy, respectively. The comparison below follows the corresponding scientific bodies. F1, spanEM, nDCG and search efficiency have different denominators, so their magnitudes do not define a common ranking. An author-code link and an independently reproduced system are separate resource claims.</p>
+<h2 id="where-each-method-intervenes">Where each method intervenes</h2>
+<table>
+<thead>
+<tr>
+  <th>Work and scientific body</th>
+  <th>Object changed</th>
+  <th>Learning signal and inference interface</th>
+  <th>Informative experimental controls</th>
+  <th>Interpretation conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.661/">SARA</a></td>
+  <td>Raw/soft passage mixture and candidate selection</td>
+  <td>Wikipedia reconstruction and LoRA; retain k raw passages, compress others; EMB and CSI are distinct selectors</td>
+  <td>Fix n=10 and vary k; remove reconstruction, instruction training or reranking; 512/1,024-token budgets; separate OOD relevance and correctness</td>
+  <td>Inputs converge at k=10; details disappear; a new reader requires adaptation; S1 backends and timing definitions conflict</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1336/">RRK</a></td>
+  <td>Listwise candidate scoring</td>
+  <td>Eight offline memory tokens per document; joint RankNet distillation of compressor/scorer; cosine scores from one forward pass</td>
+  <td>Same-teacher text/compressed inputs, listwise/pointwise, frozen/trainable compressor, MS/E2Rank/BGE versions, BM25/SPLADE protocols</td>
+  <td>0.06 seconds measures query scoring and excludes offline compression; quality is not best everywhere; final QA is not evaluated</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1823/">ConvX</a></td>
+  <td>Retrieval-vector to reader-memory interface</td>
+  <td>Vocabulary recovery and alignment pretrain a converter; freeze it, adapt the reader and self-distill raw-RAG answers</td>
+  <td>Ideal/actual retrieval, removal of training stages, no-context/no-compression controls, 16-fold/128-fold compression</td>
+  <td>More slots do not recover every detail lost in one vector; actual retriever replacement is untested; compression loses answer quality</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.aacl-long.39/">EnComp</a></td>
+  <td>Query-aware selection of source sentences</td>
+  <td>Supporting-sentence supervision plus a soft target from answerability changes after deletion; one encoding amortizes scoring</td>
+  <td>Binary losses, smaller backbones, k=5/20/30, retriever changes, QASPER, retention/latency/quality together</td>
+  <td>Single-passage contributions do not establish cross-document causal credit; timing is compressor-only; retention differs from AttnComp</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.183/">Momoka-RAG</a></td>
+  <td>Offline within-document chunk paths and online candidate expansion</td>
+  <td>MCTS uses LLM completion judgments and sentence/passage distances without parameter updates; online cross-reranking</td>
+  <td>Four chunking approaches, path/retrieval components, rewards, expansions and iterations; separate indexing/query costs</td>
+  <td>Paths are query-independent and confined to one document; offline work still costs resources; some generation and retrieval metrics decline</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1399/">AutoSearch</a></td>
+  <td>Multi-step search depth</td>
+  <td>PPO intermediate answers; gold EM identifies sufficiency and gold-F1 changes shape rewards; GRPO tested separately</td>
+  <td>Remove three rewards, compare 3B/7B and question difficulty, report OSR and EM separately</td>
+  <td>Intermediate self-answering uses labels; EM/depth is not money or full latency; the search cap is low</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.2157/">CoRAG: cooperative reranking</a></td>
+  <td>Joint adaptation of reranker and reader</td>
+  <td>Answer-substring reward, historical-success preference sampling and pairwise-margin reranker training; reader GRPO</td>
+  <td>Separate training, cross-system replacement, shuffled order, top-N; distinguish training K=1 from inference K=3/7</td>
+  <td>The reranking proxy is not strictly equivalent to GRPO; single-passage training does not establish multi-evidence attribution; ASQA and citations degrade</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2108/">EviNoteRAG</a></td>
+  <td>Evidence notes in the generation trajectory</td>
+  <td>Important/uncertain markers; NLI entailment from final note to question-plus-gold proposition; GRPO</td>
+  <td>Forced/optional ordinary summaries, SEN marking, EQR, standard/expanded evaluations</td>
+  <td>Gold-answer support does not establish grounding in source evidence; EQR hurts PopQA; appendix statistics do not directly support significance claims</td>
+</tr>
+</tbody>
+</table>
+<h2 id="soft-compression-sentence-pruning-and-reranking-change-different-interfaces">Soft compression, sentence pruning and reranking change different interfaces</h2>
+<p>SARA and ConvX both alter reader input. SARA retains raw passages to preserve entities and numbers missing from vectors; ConvX emphasizes reuse of indexed representations. SARA's k sensitivity reveals loss of detail with fully soft input. Across five tasks, ConvX averages spanEM 0.508 at 16-fold compression and 0.505 at 128-fold, below raw RAG at 0.589 and PISCO at 0.542. These measurements express an answer-quality versus representation-cost trade-off.</p>
+<p>EnComp returns inspectable source sentences, which suit an unadapted reader, while requiring query-time encoding. Its counterfactual target is a change in a model answerability logit, accompanied by HotpotQA supporting-sentence labels. This supplies a model-based training signal; establishing causal effects on final answers requires an additional test. Aggregate EM is 34.3 versus AttnComp's 33.8, with retention of 19.2% versus 16.5%. Reporting speed alongside the longer retained input preserves the budget difference. Three timing runs with different batch sizes do not measure quality stability over three training seeds.</p>
+<p>RRK optimizes reranking and evaluates retrieval. Mean BEIR nDCG is 58.4, compared with Jina's 59.8 and Qwen-4B's 60.3, locating its main advantage in query cost. Training, storage and document-update recompression remain offline expenses. Table 7 includes timing estimates from other papers, which should remain distinct from measurements on the same machine. The body refers to 8B while a table names Qwen2.5-7B; the parameter-version discrepancy remains explicit.</p>
+<h2 id="feedback-source-and-granularity-of-credit">Feedback source and granularity of credit</h2>
+<p>AutoSearch generates intermediate answers with the current policy, but gold EM determines sufficiency and changes in gold F1 determine the quality reward. This is training-time reference access. At deployment the system has no corresponding gold correctness check. Against the reproduced Search-R1-base, 7B mean EM rises from 46.8 to 48.0 while depth falls from 2.36 to 1.27. The result supports a quality/search-count trade-off under that configuration; individual tasks differ. Appendix Table 4 places values matching main-table search depth in an OSR column. Use the defined main Table 2 OSR and retain the conflict.</p>
+<p>CoRAG assigns shared success feedback to documents. The authors describe it as a coarse proxy, and actual training uses K=1. Swapping the reranker into other readers produces small gains or losses; retaining the trained reader while removing its own reranker remains close to the full system. This pattern supports the value of joint adaptation. On ASQA, citation precision/recall changes from InstructRAG-FT's 65.7/70.5 to CoRAG's 54.9/48.9, motivating joint measurement of answer hits and citation reliability. This CoRAG is Song and colleagues' cooperative-decision work; same-name multi-hop retrieval systems have separate identities.</p>
+<p>EviNoteRAG moves the reward onto notes. EQR tests whether the final note entails the gold-answer proposition, without simultaneously checking that the retrieved passages entail the note. A correct conclusion may therefore earn reward even when source grounding fails. HotpotQA and 2Wiki improvements over Search-R1 coexist with PopQA results that worsen relative to SEN alone. Many interval endpoints in Appendix Tables 8/9 match main-table EM/F1 values; Appendix H mixes min/max and normal-CI definitions. These reports need clarification before a significance interpretation.</p>
+<h2 id="place-costs-on-the-complete-timeline">Place costs on the complete timeline</h2>
+<p>Momoka transfers MCTS to indexing. Appendix tables give 25.49–116.23 seconds per chunk for construction and 1.124–4.107 seconds per query online. The method shifts work away from query-time search while retaining total expense. Main-table recall, MRR, precision and F1 sum values at ranks 1, 3 and 5, with a mixture of percentage and 0–1 scales. Aggregates above 100 are not single recall rates. TriviaQA ROUGE and BLEU declines should remain visible alongside retrieval aggregates.</p>
+<p>SARA reports pretraining and online resources, but Table 11 gives k=5 TTFT 19.91 seconds and latency 1.98 seconds, describing the latter as mean response time. A complete timing account requires resolution of that inconsistency before a sub-two-second pipeline claim. S1 also names GPT-4o for some summary baselines while Table 1 has a common Mistral caption. Retaining the published configuration conflict preserves the evidence.</p>
+<p>A useful cross-method evaluation itemizes teacher data and training, index construction and updates, candidate scoring, reader prefill and decoding, and total waiting time. The current experiments use different interfaces, cost boundaries and feedback permissions; a common Pareto curve requires matched measurements.</p>
+</main></body></html>

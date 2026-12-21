@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visual grounding and context</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="visual-grounding-relevant-text-and-internal-intervention">Visual grounding, relevant text and internal intervention</h1>
+<h2 id="mad-rag">MAD-RAG</h2>
+<p><strong><a href="https://proceedings.mlr.press/v306/zhao26g.html">When RAG Hurts: Diagnosing and Mitigating Attention Distraction in Retrieval-Augmented LVLMs</a></strong> · ICML 2026 · <a href="https://arxiv.org/pdf/2602.00344">PDF</a> · <a href="https://github.com/ubc-tea/MAD-RAG">Code</a></p>
+<p>Authors: Beidi Zhao, Wenlong Deng, Xinting Liao, Yushu Li, Nazim Shaikh, Yao Nie, Xiaoxiao Li.</p>
+<p><strong>Mechanism.</strong> MAD-RAG places the question both after the image and after retrieved text, then mixes per-layer question attention outputs to preserve visual grounding when relevant context still degrades visual QA.</p>
+<p><strong>Training and operation.</strong> The input [I,QI,C,QC] gives the first question access to the image before context, while the second integrates text. Per-layer attention-output mixing uses alpha=0.5 in the main setting without fine-tuning. Equation 3 injects an image-attention subblock and Equation 5 mixes complete question outputs; their equivalence depends on contributions from other question tokens and needs an implementation check.</p>
+<p><strong>Experiments and metrics.</strong> LLaVA-1.5 7B/13B and Qwen2.5-VL 3B/7B use one A100, greedy decoding and seed zero. Test sets contain 5,046/3,750/4,708 questions with 110,000/50,000/100,000 knowledge passages. Main-table M2KR oracle context gives LLaVA-7B OK/E/Info accuracy 65.46/53.89/44.01 to 70.22/63.09/50.19. Separate controls test CLIP-L real retrieval at one/three/five chunks, question placement, removal of mixing and alpha.</p>
+<p><strong>Comparison conditions.</strong> Oracle sources use answer-string heuristics or construction/human associations, bounding main-table inference beyond natural retrieval. The 74.68% recovery rate conditions on closed-book-correct/RAG-wrong examples; some originally RAG-correct examples regress. Qwen-7B OK accuracy 64.91 is below CAD 65.45, so individual cells retain their comparators. Rounded 0.30-to-0.34-second values cannot reconstruct the exact listed 1.10x latency ratio; overhead is measurable under the stated inference setup. Weak initial visual grounding can make mixing harmful. One seed and internal-attention access constrain transfer.</p>
+<p><strong>Version.</strong> The PMLR identity and seven-author list are separate from the read arXiv v2. First submission is 2026-01-30, v2 is 2026-06-14, and PMLR volume publication is 2026-09-29; identical publisher bytes are not assumed.</p>
+<p><strong>Authors and versions.</strong> The seven first-page authors match the formal ordered list.</p>
+<p>The scientific description follows arXiv2602.00344v2, sections 3–6, PDF pages 3–8 and Tables 1–4; Appendices F/G, pages 13/16 for data/tuning, and J, pages 18–19 for failure conditions.</p>
+<h2 id="organize-comparisons-by-evidence-access-and-failure-subsets">Organize comparisons by evidence access and failure subsets</h2>
+<p>MAD-RAG changes how fixed context enters a generator. <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_MR-RAG_Multimodal_Relevance-Aware_Retrieval-Augmented_Generation_for_Medical_Visual_Question_Answering_CVPR_2026_paper.html">MR-RAG</a> changes ranking/injection, while <a href="https://arxiv.org/abs/2608.07006">ECF</a> selects visual candidates. Match candidate pools and models, then switch retrieval, representation, question position and internal mixing individually. Measure answers, source support, clean-sample regressions, abstention and every additional forward pass separately.</p>
+<table>
+<thead>
+<tr>
+  <th>Protocol</th>
+  <th>Task, input and output</th>
+  <th>Data and counting units</th>
+  <th>Metrics, controls and budget</th>
+  <th>Official resources and conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MAD-RAG</td>
+  <td>Image, question and retrieved text to dual-question/output mixing to answer</td>
+  <td>5,046 OK-VQA, 3,750 E-VQA and 4,708 InfoSeek test QA; 110,000/50,000/100,000 knowledge passages; oracle/real retrieval separate</td>
+  <td>Four models, greedy/seed zero, one A100; correctness transitions, accuracy and inference seconds/example; position, duplication, mixing, alpha and one/three/five-chunk controls</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhao26g.html">ICML record</a> · <a href="https://github.com/ubc-tea/MAD-RAG">Author code</a>; arXiv v2 scientific body, original dataset/source terms apply, pinned environment checked separately</td>
+</tr>
+</tbody>
+</table>
+<p>Relevant text can still displace image evidence. Oracle context isolates the generation stage; CLIP experiments add a different recall condition. Closed-book visual attention can itself be wrong, so report both originally correct and incorrect subsets when testing restoration.</p>
+</main></body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>graph-navigation-and-composition</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}li+li{margin-top:.3em}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="graphs-trees-and-directories-how-evidence-connects-and-reaches-the-reader">Graphs, trees and directories: how evidence connects and reaches the reader</h1>
+<p>RAG structures act at several stages. <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/8a2acd174940dbca361a6398a4f9df91-Abstract-Conference.html">RAPTOR</a> places source text and summaries at different abstraction levels; <a href="https://aclanthology.org/2026.emnlp-main.2110/">SPLIT-RAG</a> partitions an existing KG by question patterns; <a href="https://aclanthology.org/2026.emnlp-main.2210/">HEAR-RAG</a> preserves factual hyperedges and alias paths; <a href="https://aclanthology.org/2026.emnlp-main.2299/">PonsRAG</a> connects characters and events; <a href="https://aclanthology.org/2026.findings-emnlp.172/">Corpus2Skill</a> exposes a browsable corpus directory. The comparison concerns evidence reachability, the reader interface and cost location. Scores from different tasks retain their own evaluation conditions.</p>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>Offline structure and control</th>
+  <th>Query-time evidence</th>
+  <th>Direct experiment</th>
+  <th>Comparison conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/8a2acd174940dbca361a6398a4f9df91-Abstract-Conference.html">RAPTOR</a></td>
+  <td>100-token leaves, UMAP/GMM soft clustering and recursive LLM summaries</td>
+  <td>Collapsed-tree retrieval across all levels; usually 2,000 tokens, or 400 with UnifiedQA</td>
+  <td>With a matched GPT-4 reader on QASPER, F1 is 55.7 versus DPR at 53.0</td>
+  <td>Tree construction/summarization are offline costs; the 82.6 GPT-4 test result and 62.3 from a different complete system change more than the tree</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2110/">SPLIT-RAG</a></td>
+  <td>Question clusters and training relation paths partition the KG; agent co-occurrence guides assignment</td>
+  <td>Semantic/predicted-path subgraph routing followed by greedy filtering of incompatible triples</td>
+  <td>WebQSP H@1 89.2 and CWQ 69.1; merging agents into one reduces performance</td>
+  <td>Coverage assumes evidence lies in an activated region and local retrieval returns it; entity counts and edge counts differ</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2210/">HEAR-RAG</a></td>
+  <td>Source-sentence hyperedges and entity-equivalence clusters retain mentions/provenance</td>
+  <td>Query-dependency DAG and beam paths map back to top-5 passages</td>
+  <td>Mean F1 across three datasets: 52.2 versus HippoRAG 2 at 49.6; hyperedge/alias/DAG ablations</td>
+  <td>The corpus is the union of sampled supporting and distractor passages; five passages can have different token lengths</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2299/">PonsRAG</a></td>
+  <td>Character and multi-granularity event layers with semantic-times-inverse-frequency bridge weights</td>
+  <td>Co-HITS expansion, Hungarian matching and a temporal Flow Filter</td>
+  <td>Multiple-choice mean 74.98 versus 67.21 is an 11.56% relative gain; denser matching reduces performance</td>
+  <td>One-to-many matching also increases context, confounding an isolated matching-constraint interpretation; the pons is an analogy</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.172/">Corpus2Skill</a></td>
+  <td>Hierarchical clustering, summary cards, directories, entity indices and cross-references</td>
+  <td>Agent descent, backtracking and lateral navigation followed by source lookup</td>
+  <td>Across eleven datasets: five wins, three ties and three losses; entity-index/soft-assignment ablations</td>
+  <td>Wix cost is $0.153 per question versus RAPTOR at $0.012; directory navigation depends on corpus structure</td>
+</tr>
+</tbody>
+</table>
+<h2 id="from-storage-structures-to-reader-evidence">From storage structures to reader evidence</h2>
+<p>RAPTOR lets summaries enter answer context, exchanging detail for thematic coverage and introducing summarization omissions or hallucinations. HEAR-RAG returns to source passages; Corpus2Skill asks the agent to ground answers in original text. These interfaces reduce direct reliance on routing summaries while leaving extraction, clustering and navigation errors as possible causes of missing evidence. PonsRAG's aggregated character descriptions can flatten time-specific narrative information. A graph or provenance link therefore needs a separate claim-support evaluation.</p>
+<p>SPLIT-RAG partitions a supplied training KG using question types. HEAR-RAG extracts facts from open documents. A cross-task comparison should locate access to KG entity links, training relation paths, source extraction and answer labels. SPLIT-RAG predicts online paths and applies a greedy compatible-set filter; its reported algorithm should be evaluated in that form.</p>
+<h2 id="different-pressures-from-coverage-noise-and-sparsity">Different pressures from coverage, noise and sparsity</h2>
+<p>HEAR-RAG uses aliases/hyperedges to reconnect support chains; SPLIT-RAG restricts activated search regions; PonsRAG imposes sparse matching after expansion. The location of the noise intervention differs. Corpus2Skill's negative cases add a useful condition: homogeneous tables or mixed open-domain corpora can have generic top-level summaries that reduce F1.</p>
+<p>Budgets also differ. RAPTOR compares token limits with a matched reader. HEAR-RAG selects five original passages while baselines retain structure-specific budgets. PonsRAG's 6k evidence budget excludes some offline construction/filtering. Corpus2Skill incurs repeated navigation-context charges. A shared top-k alone leaves these costs unmatched.</p>
+<h2 id="strength-of-evidence-and-suitable-settings">Strength of evidence and suitable settings</h2>
+<p>Matched-reader/retriever ablations offer clearer mechanism tests: RAPTOR compares contiguous-chunk trees, SPLIT-RAG ablates routing signals, HEAR-RAG separates DAGs/hyperedges/entity clustering, and Corpus2Skill includes bidirectional-encoder matching. PonsRAG's matching-density test changes context quantity at the same time, supporting a system-configuration comparison.</p>
+<p>Together, these results show how structure changes whether necessary evidence reaches the reader. Benefits depend on thematic organization, extractable relations, alias quality and reader budget. A universal optimal index or lossless compression claim would require additional evidence.</p>
+</main></body></html>

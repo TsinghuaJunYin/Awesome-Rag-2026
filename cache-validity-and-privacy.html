@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cache-validity-and-privacy</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="reuse-privacy-and-representations-define-what-must-be-preserved">Reuse, privacy and representations: define what must be preserved</h1>
+<p>A3 reuses model KV states, SAFE-KV repairs cross-document causal history, SSC reuses authorized and versioned evidence, and SparsePay-RAG budgets private-information release. Visual-position research tests whether evidence remains retrievable after changing its input representation. Each protects or measures a different object.</p>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th>Changed or reused object</th>
+  <th>Preservation target</th>
+  <th>Experimental configuration and result</th>
+  <th>Cost and guarantee conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.113/">A3</a></td>
+  <td>Independent document KV; query attention selects 15% of tokens for recomputation</td>
+  <td>LongBench and other task scores, with separate TTFT/TPOT</td>
+  <td>Llama average 43.18 versus full prefill 44.93; roughly two-fold TTFT acceleration on RTX 3090</td>
+  <td>Similar mean quality does not imply per-question answer identity; memory reduction comes from additional eviction</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-aacl.155/">SAFE-KV</a></td>
+  <td>Continuous causal suffix of composed non-prefix KV</td>
+  <td>Normalized answer agreement with the same full prefill</td>
+  <td>Original K2 actual forwarding preserves 100%/98.4% with 94.8%/92.9% recomputation</td>
+  <td>None of five latency loads meets both agreement and speed criteria; the stated policy uses full prefill on all</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-industry.75/">SSC</a></td>
+  <td>Chunks carrying ACL, document ID and version hash</td>
+  <td>No unauthorized/stale evidence at serving time, with QA quality preserved</td>
+  <td>Private InternalQA reports latency -22%, retrieval -34%, invalid reuse 0%</td>
+  <td>Depends on correct metadata and consistent checks; public datasets exhibit almost no reuse</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1990/">SparsePay-RAG</a></td>
+  <td>Private-cluster accesses and clipped logit-increment releases</td>
+  <td>DP under specified adjacency/composition assumptions, plus task utility</td>
+  <td>Epsilon-1 Llama NQ matching 0.83; one MIA AUC 0.503</td>
+  <td>At most five accesses per cluster, then public fallback; sustained-traffic utility requires separate evaluation</td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.aacl-long.259/">Visual Position Bias</a></td>
+  <td>Text rendered as images, with evidence placed spatially</td>
+  <td>R@1, nDCG and PSI at retrieval</td>
+  <td>Eight visual models retain position bias; ColPali degrades substantially with increased image height</td>
+  <td>Pixel budget, font and height interact; final-answer preservation is not evaluated</td>
+</tr>
+</tbody>
+</table>
+<h2 id="distinguish-behavioral-authorization-and-distributional-guarantees">Distinguish behavioral, authorization and distributional guarantees</h2>
+<p>SAFE-KV preserves the original model's output behavior. Agreement still scores an answer when full prefill itself was wrong. SSC checks whether the current user may access the current evidence version; an authorized document may contain false information. SparsePay-RAG bounds the effect of neighboring private corpora on the release distribution under its stated assumptions. Factual correctness and prompt-injection resistance remain separate properties. A single combined safety-success number would hide these different failure modes.</p>
+<p>A3 optimizes local recomputation using task scores, while SAFE-KV selects a suffix to preserve per-example behavior. SAFE-KV does not run full CacheBlend or Cache-Craft systems. Its token-local baseline is a local operational control, so suffix-fidelity results do not establish a measured system-level win over A3.</p>
+<h2 id="causal-cache-history-and-document-freshness">Causal cache history and document freshness</h2>
+<p>In SAFE-KV, stale means a KV state was computed without preceding causal context. It does not refer to the publication age of a document. A single document can have internally correct states while later documents lack its influence. Recomputing selected document slices alone can leave downstream states affected. A suffix starting at the first document equals full prefill; later starting points require empirical agreement checks.</p>
+<p>SSC freshness instead means that the source version is unchanged. Hard gates precede utility ranking so relevance cannot override permissions. The published pseudocode always forms R union M; retrieval skipping and cost attribution are not fully expanded. The reported InternalQA reduction remains tied to that workload.</p>
+<h2 id="actual-forwarding-offline-diagnosis-and-complete-serving-time">Actual forwarding, offline diagnosis and complete serving time</h2>
+<p>SAFE-KV's donor-copy table takes slices directly from full-prefill states and diagnoses behavior offline. Actual forwarding recomputes from the retained composed prefix. The original external inputs also put gold supports first with high scores. Removing these clues substantially reduces high-fidelity behavior.</p>
+<p>The Noise64 configuration has a 1.149-fold median speedup while preserving 44% of answers and worsening p95 latency. Other loads recompute enough tokens to become slower. These results provide no operating point that simultaneously meets the stated fidelity and acceleration criteria. Resident-cache, batch-one first-logit timing excludes cache construction, transfer, scheduling and concurrency. A3's controlled loading constant, SSC service latency and SparsePay retrieval/generation timings use different boundaries.</p>
+<h2 id="privacy-budget-and-input-representation-assumptions">Privacy-budget and input-representation assumptions</h2>
+<p>SparsePay-RAG assumes add/remove adjacency, public fixed partitions, independent increments per private record, at most one swap in fixed-K top-k, clipping and reliable access counts. The per-step cost is 2C²/(K²τ²), composed over each cluster's access cap and private-token steps. Gating reads the public model and already released history, with no additional raw-private-data access. The privacy conclusion depends on these conditions; a near-random attack AUC tests one attacker rather than all possible disclosures.</p>
+<p>Visual-position research offers another preservation test. Rendering text as images leaves position bias and can reduce usability of very long inputs. PSI's denominator depends on accuracy at the best position. Within-model changes under matched fonts and pixel budgets are easier to interpret. Matched models show no general visual advantage on BEIR. The experiments measure retrieval and leave downstream answer quality and complete service cost for separate evaluation.</p>
+</main></body></html>

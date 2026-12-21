@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>faithfulness-and-control</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="retrieval-efficiency-and-faithfulness-control">Retrieval efficiency and faithfulness control</h1>
+<p>These seven studies change indexing, ranking, clarification, decoding or post-answer detection. Each can influence RAG quality, but retrieval nDCG, answer accuracy, knowledge-reliance ratios and hallucination AUROC evaluate different objects.</p>
+<h2 id="locate-the-intervention">Locate the intervention</h2>
+<table>
+<thead>
+<tr>
+  <th>Work</th>
+  <th>Operation and training</th>
+  <th>Direct evaluation</th>
+  <th>Budget components</th>
+  <th>Interpretation boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/823e0a705f4661a8901ec0dd95429eba-Abstract-Conference.html">CFT-RAG</a></td>
+  <td>Popularity-ordered probabilistic membership filters and entity-tree address chains</td>
+  <td>Entity/relation tree retrieval latency and model-judged answers</td>
+  <td>Trees, fingerprints, entity recognition and generation</td>
+  <td>Stage-specific retrieval speedup needs full-response accounting</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/html/2510.10114v1">LinearRAG</a></td>
+  <td>NER entity/sentence/passage links, semantic propagation and PPR without explicit relation extraction</td>
+  <td>Top-five answer Contain/GPT accuracy and evidence recall</td>
+  <td>NER, embeddings, sparse propagation, PPR and answering</td>
+  <td>Zero generative-LLM tokens at indexing/retrieval leaves final-answer cost separate</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/015d6a156390d23c19d17651d60b3db6-Abstract-Conference.html">GQR</a></td>
+  <td>Optimize the main query representation over two candidate lists' union with model weights frozen</td>
+  <td>ViDoRe nDCG@5, Recall@5 and retrieval time</td>
+  <td>Two indexes/searches, query gradients and optimization steps</td>
+  <td>Candidate reranking is bounded by union recall and requires separate answer tests</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/1f49b7fbd7c7afc52c1db0d4ed1a338d-Abstract-Conference.html">GPS</a></td>
+  <td>Train a conditional-DAG builder and clarify missing conditions with simulated users</td>
+  <td>Final SR, clarification-need F1 and WCT</td>
+  <td>Synthesis, GRPO, graph building and user turns</td>
+  <td>WCT combines success and interaction length</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/html/2503.15888v1">CK-PLUG</a></td>
+  <td>Reweight token decoding from entropy changes with/without context; no fine-tuning</td>
+  <td>Parametric/context hits and MR, plus six generation tasks</td>
+  <td>Two conditional distributions, conflict detection and reweighting</td>
+  <td>Context reliance and low entropy need independent factual validation</td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/f5846131aa6a72d1df3bd6d43a4a960b-Abstract-Conference.html">LUMINA</a></td>
+  <td>Relevant/random-document prediction differences and cross-layer information-processing rates</td>
+  <td>RAGTruth/HalluRAG AUROC, AUPRC and PCC</td>
+  <td>Two forwards, hidden-state access and MMD approximation</td>
+  <td>Detection and correction are separate outcomes; testable implications do not uniquely identify knowledge provenance</td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/html/2512.08892v1">RAGLens</a></td>
+  <td>SAE feature pooling, label-mutual-information selection and supervised GAM; explanation prompts for revision</td>
+  <td>Detection AUC, balanced accuracy and F1; separate revised hallucination rates</td>
+  <td>Matched SAE, labels, feature selection, GAM fitting and revision</td>
+  <td>Risk features require causal intervention evidence before being interpreted as error sources</td>
+</tr>
+</tbody>
+</table>
+<h2 id="keep-three-kinds-of-conclusions-separate">Keep three kinds of conclusions separate</h2>
+<p><strong>Give acceleration a stage boundary.</strong> CFT-RAG Table 1 reports DART retrieval time falling from 16.03 to 1.81 seconds; its response-time proportion uses a different denominator. Full-response latency must include the remaining stages. LinearRAG Table 2 separates indexing from average retrieval, and its final GPT answers still consume tokens. GQR's roughly fourteenfold comparison uses a lightweight hybrid retriever and a heavier Nemo model; applying GQR itself adds overhead to the main retriever. These speed ratios have different denominators.</p>
+<p><strong>Measure clarification and knowledge preference with their own outcomes.</strong> GPS WCT combines a weighted mean of turns among successes with the failure rate multiplied by the ten-turn cap. Better SR can lower WCT even without the same reduction in successful interaction length. Llama3/ShARC GPS SR is below Clarify-DPO. CK-PLUG MR describes preference between parametric and contextual answer hits. Counterfactual false context makes stronger context reliance harmful to factuality. Hits on either candidate answer help identify output collapse, leaving complete language fluency separate. The six-task adaptive-reweighting table also contains local regressions.</p>
+<p><strong>Require different evidence for signals, causes and useful revision.</strong> LUMINA tests four implications of its utilization interpretation. Observing those implications supports consistency with that account while leaving alternative explanations possible; tests over more than 65k tokens need attention to token dependence. Sentence deletion/mixing controls do not cover malicious fact replacement, and a high aggregate external-utilization score can obscure a locally hallucinated summary claim. RAGLens uses labels for mutual-information selection and GAM fitting. Its 450 revised outputs are predominantly model-judged; human review covers 45 with 78.3% two-person agreement. Local feature-intervention cases and aggregate revision results retain their distinct evidential roles.</p>
+<h2 id="design-comparisons-that-distinguish-explanations">Design comparisons that distinguish explanations</h2>
+<table>
+<thead>
+<tr>
+  <th>Question</th>
+  <th>Controlled experiment</th>
+  <th>Required observations</th>
+  <th>Strong interpretation under test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Does reduced relation extraction improve robustness or primarily reduce cost?</td>
+  <td>Match corpus, embeddings, reader, top-k and indexing budgets for Tri-Graph/relation graphs; inject entity-alias, relation and negation errors separately</td>
+  <td>Supporting recall, context precision, answers and build/update costs, stratified by error</td>
+  <td>Relation-free indexing consistently improves every multi-hop relational task</td>
+</tr>
+<tr>
+  <td>Does query optimization use complementary information or extra computation?</td>
+  <td>Fix the two-list union; compare GQR, weighted fusion and equal-step main-model query optimization</td>
+  <td>Union recall ceiling, within-pool ranking, steps, gradients and complete latency</td>
+  <td>Query adjustments recover evidence absent from both candidate lists</td>
+</tr>
+<tr>
+  <td>Does clarification learn rules or adapt to the simulated user?</td>
+  <td>Freeze the graph builder; swap simulators and add omissions, contradictions and refusals, then evaluate a small real-user sample</td>
+  <td>SR, clarification F1, success-conditional turns and complete interaction/compute</td>
+  <td>Low WCT transfers unconditionally to real users</td>
+</tr>
+<tr>
+  <td>Can knowledge preference adapt to evidence quality?</td>
+  <td>Cross correct/outdated parametric knowledge with correct/false/insufficient context on shared questions, comparing CK-PLUG and original decoding</td>
+  <td>Objective factuality, context faithfulness, abstention, MR and dual-branch cost</td>
+  <td>A fixed knowledge preference wins in all four quadrants</td>
+</tr>
+<tr>
+  <td>Are hallucination features causes or error correlates?</td>
+  <td>Hold context/prefix fixed; intervene across feature directions and strengths with random-feature controls</td>
+  <td>Completeness, error/abstention/vagueness, semantic drift and original probabilities</td>
+  <td>Lower detected risk establishes lower factual error</td>
+</tr>
+<tr>
+  <td>Which detection-guided revisions help?</td>
+  <td>Compare no prompt, instance prompts, token prompts and length-matched random prompts, with independent human judgments</td>
+  <td>Preset-threshold precision/recall, revision faithfulness, information deletion and latency</td>
+  <td>Deleting specific facts establishes better answers whenever hallucination rate falls</td>
+</tr>
+</tbody>
+</table>
+<h2 id="connect-control-to-evidence-and-retrieval">Connect control to evidence and retrieval</h2>
+<p><a href="protocol-comparison.html">Retrieval value, stopping and parametric evidence</a> covers when to search, how much and how to inject evidence. <a href="multimodal-graphs.html">Video and graph evidence</a> covers retrieved units and graph-construction stages. This page adds clarification, knowledge preference and output-faithfulness signals. Combined systems still need shared generators, indexes, evidence permissions and budgets; cross-paper comparison tables support experimental design, while combination gains require their own validation.</p>
+<p><a href="README.html">Awesome home</a> · <a href="data/papers.json">Structured index</a></p>
+</main></body></html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>benchmark-protocols</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a> · <a href="control-map.html">Control interfaces</a></p>
+<h1 id="data-and-experimental-protocols">Data and experimental protocols</h1>
+<p>These six protocol groups can each involve several datasets. Every scale field retains its counting unit.</p>
+<h2 id="multi-hop-qa-and-stopping">Multi-hop QA and stopping</h2>
+<table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Task and input/output</td>
+  <td>A question and searchable text corpus produce evidence sets, search trajectories and final answers.</td>
+</tr>
+<tr>
+  <td>Scale and units</td>
+  <td>HotpotQA, 2Wiki, MuSiQue and BrowseCompPlus are separate datasets. Search calls are counted per question. FrugalRAG stability uses three independent Stage 2 training runs; runs remain distinct from questions.</td>
+</tr>
+<tr>
+  <td>Sources and labels</td>
+  <td>HotpotQA supplies supporting facts. FrugalRAG stopping rewards use gold evidence; Q-RAG's reported experiments use supporting-fact signals.</td>
+</tr>
+<tr>
+  <td>Train/validation/test</td>
+  <td>Q-RAG trains on HotpotQA and transfers to MuSiQue. DeepRAG/Interact-RAG domain splits are specified in their detailed entries.</td>
+</tr>
+<tr>
+  <td>Generalization/leakage</td>
+  <td>Fix question splits, corpus snapshots and feedback permissions. Separate training gold access from deployment inputs; cross-dataset results also depend on reader/corpus coverage.</td>
+</tr>
+<tr>
+  <td>Metrics</td>
+  <td>Answer EM/F1, fact EM/F1, answer hits, title recall, MBE and search count retain separate definitions.</td>
+</tr>
+<tr>
+  <td>Baselines/budget</td>
+  <td>Match reader, top-k and maximum searches; include tokens, FLOPs, training/indexing and full latency. FrugalRAG Table 10 timings belong to that configuration.</td>
+</tr>
+<tr>
+  <td>Versions/dates</td>
+  <td>Read formal ICLR 2026 Q-RAG, FrugalRAG, DeepRAG and Interact-RAG bodies. First-submission and formal-publication dates remain separate; unknown months stay unspecified.</td>
+</tr>
+<tr>
+  <td>Official entry</td>
+  <td><a href="https://hotpotqa.github.io/">HotpotQA</a></td>
+</tr>
+<tr>
+  <td>License/access</td>
+  <td>The HotpotQA official page specifies CC BY-SA 4.0; other datasets retain their own terms. Links provide access routes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="synthetic-long-context-and-temporal-facts">Synthetic long context and temporal facts</h2>
+<table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Task and input/output</td>
+  <td>Long distractor contexts and questions produce needle values or answers requiring multiple facts.</td>
+</tr>
+<tr>
+  <td>Scale and units</td>
+  <td>Q-RAG RULER training uses 4K tokens and Table 1 extends to 1M. BabiLong separately reports 1–10M tokens. Context length and independent query counts remain separate.</td>
+</tr>
+<tr>
+  <td>Sources and labels</td>
+  <td>RULER synthesizes needles/key–value targets by task rules. BabiLong tests fact composition in long distractor contexts.</td>
+</tr>
+<tr>
+  <td>Train/validation/test</td>
+  <td>RULER NIAH training and HotpotQA training followed by transfer to multi-hop RULER are two protocols.</td>
+</tr>
+<tr>
+  <td>Generalization/leakage</td>
+  <td>Evaluate length, task and domain extrapolation separately, retaining templates, corpora and position sampling.</td>
+</tr>
+<tr>
+  <td>Metrics</td>
+  <td>NIAH task accuracy, single-/multi-hop QA and fact/answer quality remain separate.</td>
+</tr>
+<tr>
+  <td>Baselines/budget</td>
+  <td>Distinguish reproduced/quoted baselines and oracle hop access; count reader, embedding, retrieval steps and long-corpus construction.</td>
+</tr>
+<tr>
+  <td>Versions/dates</td>
+  <td>Q-RAG ICLR 2026 Table 1/section 4; resource entry updated 2026-12-09 without inferring a latest benchmark release number.</td>
+</tr>
+<tr>
+  <td>Official entry</td>
+  <td><a href="https://github.com/NVIDIA/RULER">RULER</a></td>
+</tr>
+<tr>
+  <td>License/access</td>
+  <td>RULER/BabiLong repositories and underlying corpora have separate terms; this protocol grants no redistribution rights.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="adaptive-granularity-and-compression">Adaptive granularity and compression</h2>
+<table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Task and input/output</td>
+  <td>Query, documents and metadata produce chunk-level ranges, retrieved sets and answers.</td>
+</tr>
+<tr>
+  <td>Scale and units</td>
+  <td>SmartChunk Table 1 lists five datasets: NarrativeQA, QASPER, QuALITY, NQ and NewsQA. Figure 3's roughly 2,000 is an amortization query count.</td>
+</tr>
+<tr>
+  <td>Sources and labels</td>
+  <td>Successful answers create chunk-range pseudo-labels; hard cases may use hints/multi-model traces. The compressor targets summary embeddings.</td>
+</tr>
+<tr>
+  <td>Train/validation/test</td>
+  <td>Tables specify four in-domain datasets plus NewsQA OOD; the abstract separately says five plus one.</td>
+</tr>
+<tr>
+  <td>Generalization/leakage</td>
+  <td>Check query/document/teacher-trace isolation together. Usable-range pseudo-labels leave global granularity optimality open.</td>
+</tr>
+<tr>
+  <td>Metrics</td>
+  <td>GPT-4o-judged answers, answer-span Recall@5, appendix ROUGE/F1 and costs/latency.</td>
+</tr>
+<tr>
+  <td>Baselines/budget</td>
+  <td>Fix reader and separately remove planner/compressor. Include teacher/planner training and hierarchy construction when computing amortization.</td>
+</tr>
+<tr>
+  <td>Versions/dates</td>
+  <td>SmartChunk ICLR 2026 sections 4–5, Tables 1–3 and Figure 3; unknown first-submission date stays blank.</td>
+</tr>
+<tr>
+  <td>Official entry</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/5c1ff00b27ba052039bb41531236baac-Abstract-Conference.html">SmartChunk</a></td>
+</tr>
+<tr>
+  <td>License/access</td>
+  <td>Open paper access and each QA dataset's license are separate. No author implementation link is verified in the current catalogue.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="caching-and-serving-prefill">Caching and serving prefill</h2>
+<table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Task and input/output</td>
+  <td>A query, once-retrieved top-k chunks and existing KV state produce progressive context processing and an answer.</td>
+</tr>
+<tr>
+  <td>Scale and units</td>
+  <td>AdaCache tests six datasets/three models; top-six and 512-token chunks specify retrieval limit and block length.</td>
+</tr>
+<tr>
+  <td>Sources and labels</td>
+  <td>Standard QA/knowledge tasks supply answers. Prefixes define cache keys; validation optimizes confidence thresholds.</td>
+</tr>
+<tr>
+  <td>Train/validation/test</td>
+  <td>Threshold optimization is separate from final tests. Cache temperature and cross-request reuse describe serving workloads.</td>
+</tr>
+<tr>
+  <td>Generalization/leakage</td>
+  <td>Fix request order, document versions and cache states; exclude test answers from threshold calibration.</td>
+</tr>
+<tr>
+  <td>Metrics</td>
+  <td>EM, TTFT, complete generation latency, cache hits and recomputation ratios remain separate.</td>
+</tr>
+<tr>
+  <td>Baselines/budget</td>
+  <td>RTX 6000 Ada 48GB, e5-base-v2 and stated models; Full Recomputation, Prefix Caching and CacheBlend controls.</td>
+</tr>
+<tr>
+  <td>Versions/dates</td>
+  <td>AdaCache ICLR 2026 sections 3–4, Algorithm 1 and Figures 5–8; unknown first date remains unspecified.</td>
+</tr>
+<tr>
+  <td>Official entry</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0c0d84e06a860e20ccd2907bff2b6339-Abstract-Conference.html">AdaCache</a></td>
+</tr>
+<tr>
+  <td>License/access</td>
+  <td>Paper access is verified; an author code entry is unverified. Models/datasets retain their own terms.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hybrid-visual-document-retrieval">Hybrid visual-document retrieval</h2>
+<table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Task and input/output</td>
+  <td>A textual question and page corpus containing charts/tables produce ranked pages.</td>
+</tr>
+<tr>
+  <td>Scale and units</td>
+  <td>ViDoRe 1/2/3 are versions/task collections. The union of two top-K lists contains at most 2K unique pages.</td>
+</tr>
+<tr>
+  <td>Sources and labels</td>
+  <td>ViDoRe query/document relevance labels; text/visual retrievers construct separate indexes.</td>
+</tr>
+<tr>
+  <td>Train/validation/test</td>
+  <td>ViDoRe 1/2 tuning is distinct from transferring ViDoRe 2 settings to ViDoRe 3.</td>
+</tr>
+<tr>
+  <td>Generalization/leakage</td>
+  <td>Compare fusion on a matched pool and measure its recall ceiling separately; fix versions/document splits.</td>
+</tr>
+<tr>
+  <td>Metrics</td>
+  <td>NDCG@5, Recall@5, online retrieval latency and index storage; downstream answer correctness needs separate evaluation.</td>
+</tr>
+<tr>
+  <td>Baselines/budget</td>
+  <td>GQR versus RRF, score fusion and reweighted variants; A100, two indexes, Adam steps and learning rates recorded.</td>
+</tr>
+<tr>
+  <td>Versions/dates</td>
+  <td>GQR ICLR 2026 sections 2–4, Tables 1–3 and Appendix F; resource entry updated 2026-12-09.</td>
+</tr>
+<tr>
+  <td>Official entry</td>
+  <td><a href="https://github.com/illuin-tech/vidore-benchmark">ViDoRe</a></td>
+</tr>
+<tr>
+  <td>License/access</td>
+  <td>Benchmark tools and document subsets have separate licenses. Repository access leaves document redistribution rights separate.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sentence-attribution-and-internal-intervention">Sentence attribution and internal intervention</h2>
+<table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Task and input/output</td>
+  <td>Context and a fixed generated response produce sentence-influence rankings, with separate attention-head/MLP interventions.</td>
+</tr>
+<tr>
+  <td>Scale and units</td>
+  <td>ARC-JSD v5 attribution samples 440 TyDi English, 1,000 HotpotQA and 1,000 MuSiQue development examples. Gating separately discusses 200 examples.</td>
+</tr>
+<tr>
+  <td>Sources and labels</td>
+  <td>Gold sentence-support labels evaluate top-one overlap; component interventions use activation/random controls.</td>
+</tr>
+<tr>
+  <td>Train/validation/test</td>
+  <td>Four 1.5B–9B instruction models are evaluated at inference; the 200-example Qwen2-7B selection text and Table 4 conditions remain distinct.</td>
+</tr>
+<tr>
+  <td>Generalization/leakage</td>
+  <td>Retain gold-context and sample-selection conditions; multi-hop joint evidence and single-sentence top-one evaluate different objects.</td>
+</tr>
+<tr>
+  <td>Metrics</td>
+  <td>Attribution hits, theoretical FLOPs, component-ablation JSD, conditional hallucination rate and factual F1.</td>
+</tr>
+<tr>
+  <td>Baselines/budget</td>
+  <td>ContextCite, gradient attribution and random gating; include every sentence-deletion forward and internal model access.</td>
+</tr>
+<tr>
+  <td>Versions/dates</td>
+  <td>Scientific analysis uses arXiv2505.16415v5; formal identity is ICLR 2026. The read v5 day/month has not been reconfirmed.</td>
+</tr>
+<tr>
+  <td>Official entry</td>
+  <td><a href="https://arxiv.org/html/2505.16415v5">ARC-JSD v5</a></td>
+</tr>
+<tr>
+  <td>License/access</td>
+  <td>Native open body and author code are separate entries; code licensing follows the fixed-commit resource record.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>latent-experience-and-retrieval-costs</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><p><a href="README.html">Papers</a></p>
+<h1 id="latent-experience-and-retrieval-costs">Latent experience and retrieval costs</h1>
+<h2 id="expweaver">ExpWeaver</h2>
+<p><strong><a href="https://proceedings.mlr.press/v306/feng26i.html">ExpWeaver: LLM Agents Learn from Experience via Latent RAG</a></strong> · ICML 2026 · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/feng26i/feng26i.pdf">PDF</a></p>
+<p>Authors: Tao Feng, Tianyang Luo, Jingjun Xu, Zhigang Hua, Yan Xie, Shuang Yang, Ge Liu, Jiaxuan You.</p>
+<p><strong>Mechanism.</strong> ExpWeaver encodes experience summaries as final-layer LLM vectors, retrieves at each decoding step and fuses the selected set through aggregation and gated residuals for generation and ranking.</p>
+<p><strong>Training and operation.</strong> The same LLM encodes successful/failed training summaries. FAISS inner-product search over normalized final-layer vectors retrieves K3, using the current hidden state for selection. Printed Equation9 aggregates the selected set with a learned fixed query u, then matches experience-vector magnitude to the current state before retention/input gating. State dependence enters through TopK, scaling and gates; fixed-set aggregation does not directly condition u on that state. Qwen2.5-3B uses LoRA rank32/alpha64, GRPO G4/KL0.005,1024-token prompt/completion limits and four A6000GPUs. LoRA/new modules update jointly; Generic/Sci/Rec train separate models.</p>
+<p><strong>Experiments and metrics.</strong> Thirteen tasks comprise ten generic QA/math/code, one chemistry and two recommendation tasks. Table25 uses750/300/450splits for seven generic sets,99/39/60for GPQA,65/26/39for HumanEval+and132/52/80for MBPP+; each recommendation set has329/131/197. Table2 average78.25 exceeds HRPO74.04, while HumanEval+72.00 trails74.36. Chemistry gives69.58 versus Search-R1 63.78. Zero-shot58.67 versus50.44 is8.23points or16.32%relative; few-shot62.44 versus54.20 is8.24points or15.20%relative. Recommendation NDCG/MRR remain distinct from QA hits. Figure2 QA token counts412 versus Search-R1 1210 leave full wall-clock costs separate.</p>
+<p><strong>Comparison conditions.</strong> Algorithm1 inserts all G experiences, while implementation prose randomly inserts one. Capacity/Mmin, old-key re-encoding, test-write freezing, seeds and duplicate isolation are incompletely specified. Tables25–27 qualify the1500-per-dataset summary; Table26 says PharmaBench while the main text says Chem-TDC, requiring dataset provenance. Roughly150000compound-property labels retain their original unit. Printed Equation12 generally lacks exact norm preservation: one-dimensional h=e=1,input gate0.5,a0.99 gives norm1.06053368. Report scale matching and gated retrieval without adopting that invariant. Discrete TopK and differentiability through historical representations need separate evidence. Token savings omit per-step retrieval, summary/encoding and training costs. Few-shot includes domain fine-tuning; pretraining overlap and long-term adaptation remain separate tests.</p>
+<p><strong>Version.</strong> First arXiv metadata dates2026-05-31. The read65-page formal PDF leaves manuscript revision date unstated; proceedings publication2026-09-29 is separate. First-page/formal title uses Latent RAG; the running-header Latent Reasoning title is retained as a variant. Historical arXiv and formal PDFs have different bytes and are not asserted identical.</p>
+<p><strong>Authors and versions.</strong> Eight ordered first-page author identities match the formal volume record.</p>
+<p>The scientific description follows PMLR306 feng26i, sections3–4, pages3–8; Appendices A/B/C, pages13–16; Tables24–27, pages29–30. Targeted full-text protocol search; Tables2/25 visually checked.</p>
+<h2 id="align-experience-representations-test-access-and-compute-interfaces">Align experience representations, test access and compute interfaces</h2>
+<p>ExpWeaver retrieves experience vectors outside the token interface; MergePRAG retains expert parameters/original text; EPIC filters preference-relevant storage. Match source experience, training references and test-write permissions, measuring representation distortion, selection, outputs and long-term updates separately. Report token reduction alongside retained source content, old-vector refresh, per-step similarity search and summary-model costs. Fixed selected sets separate aggregation from state gating.</p>
+<table>
+<thead>
+<tr>
+  <th>Protocol</th>
+  <th>Data units/splits</th>
+  <th>Metrics, controls and budget</th>
+  <th>Resources/access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ExpWeaver</td>
+  <td>Thirteen tasks comprise ten generic QA/math/code, one chemistry and two recommendation tasks. Table25 uses750/300/450splits for seven generic sets,99/39/60for GPQA,65/26/39for HumanEval+and132/52/80for MBPP+; each recommendation set has329/131/197. Table2 average78.25 exceeds HRPO74.04, while HumanEval+72.00 trails74.36. Chemistry gives69.58 versus Search-R1 63.78. Zero-shot58.67 versus50.44 is8.23points or16.32%relative; few-shot62.44 versus54.20 is8.24points or15.20%relative. Recommendation NDCG/MRR remain distinct from QA hits. Figure2 QA token counts412 versus Search-R1 1210 leave full wall-clock costs separate.</td>
+  <td>Algorithm1 inserts all G experiences, while implementation prose randomly inserts one. Capacity/Mmin, old-key re-encoding, test-write freezing, seeds and duplicate isolation are incompletely specified. Tables25–27 qualify the1500-per-dataset summary; Table26 says PharmaBench while the main text says Chem-TDC, requiring dataset provenance. Roughly150000compound-property labels retain their original unit. Printed Equation12 generally lacks exact norm preservation: one-dimensional h=e=1,input gate0.5,a0.99 gives norm1.06053368. Report scale matching and gated retrieval without adopting that invariant. Discrete TopK and differentiability through historical representations need separate evidence. Token savings omit per-step retrieval, summary/encoding and training costs. Few-shot includes domain fine-tuning; pretraining overlap and long-term adaptation remain separate tests.</td>
+  <td><a href="https://proceedings.mlr.press/v306/feng26i.html">Paper</a>; Data, model and source terms/access conditions apply separately; experimental and demonstration versions retain separate records.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>
